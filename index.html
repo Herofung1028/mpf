@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>全港強積金長線趨勢與轉勢決策系統</title>
+<title>強積金雷達 MPF Radar</title>
+<meta name="description" content="全港 11 大強積金受託人趨勢與轉勢診斷 · 技術面 × 宏觀推演">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MPF Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📡%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #0f172a; --surface: #1e293b; --surface-2: #0b1120;
@@ -123,6 +129,21 @@
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
   .legend i.dashed { background: transparent !important; border-top: 2px dashed var(--accent); height: 0; }
+  .shadow-b { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 5px; font-size: 0.66rem; font-weight: 600; color: #c4b5fd; background: rgba(139,92,246,0.14); border: 1px solid rgba(139,92,246,0.35); white-space: nowrap; }
+  .sh-list { display: grid; gap: 6px; margin-top: 10px; }
+  .sh-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; }
+  .sh-row:hover { border-color: rgba(139,92,246,0.45); }
+  .sh-name { font-size: 0.83rem; font-weight: 600; min-width: 0; }
+  .sh-tags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .sh-tag { font-size: 0.7rem; padding: 1px 7px; border-radius: 6px; background: rgba(139,92,246,0.14); border: 1px solid rgba(139,92,246,0.35); color: #c4b5fd; white-space: nowrap; }
+  @media (max-width: 640px) { .sh-row { padding: 7px 8px; } .sh-tags { justify-content: flex-start; } }
+  .sh-tag.near { background: rgba(148,163,184,0.08); border-color: rgba(148,163,184,0.25); color: var(--muted); }
+  .vol-info { margin-top: 8px; padding: 9px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.8rem; line-height: 1.6; }
+  .vol-info .vh { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .vol-info .vbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .vol-info .vbtns button { background: none; border: 1px solid rgba(139,92,246,0.45); color: #c4b5fd; border-radius: 999px; padding: 2px 10px; font-size: 0.74rem; cursor: pointer; }
+  .vol-info .vbtns button.on { background: rgba(139,92,246,0.18); }
+  .vol-info .diag { margin-top: 5px; }
   .k-tools { display: none; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
   .k-tools.on { display: flex; }
   .k-tools select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 0.8rem; max-width: 100%; }
@@ -177,48 +198,169 @@
     .m-only { display: inline-flex; margin-top: 3px; }
     .panel { padding: 13px; }
     .fund-table { font-size: 0.76rem; }
-    .fund-table td { padding: 8px 3px; }
+    .fund-table td { padding: 8px 2px; }
     .fname small { display: none; }
     .astack small { display: none; }
     .fund-table th { font-size: 0.7rem; padding: 6px 2px; }
     .dtag { display: table; margin: 2px 0 0; }
+    .shadow-b { display: table; font-size: 0.62rem; padding: 0 4px; white-space: normal; }
+    .ptag { font-size: 0.64rem; padding: 0 4px; }
+    .ptag { display: table; margin: 0 0 2px; }
     .ab { font-size: 0.66rem; padding: 1px 5px; }
     .pulse { grid-template-columns: 1fr 1fr; gap: 8px; }
     .pc-main { font-size: 1.1rem; }
     .pf-head, .pf-row { grid-template-columns: 1fr 84px 62px; gap: 6px; }
     .seg-btn { font-size: 0.76rem; }
   }
+
+  /* ====== MPF Radar：品牌、置頂組合、公司網格、第二層 ====== */
+  .brand h1 { font-size: 1.35rem; letter-spacing: .3px; }
+  .pf-top { border-color: rgba(245,158,11,0.28); }
+  .pf-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .pf-actions .btn-action { font-size: 0.76rem; padding: 6px 10px; }
+  .banner { border-radius: 10px; padding: 10px 12px; font-size: 0.86rem; line-height: 1.6; }
+  .banner.ok { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.35); }
+  .banner.risk { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.4); }
+  .banner.empty { background: var(--surface-2); border: 1px dashed var(--border); color: var(--muted); }
+  .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .pcell { height: 122px; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: border-color .15s, background .15s; text-align: left; color: var(--text); font: inherit; }
+  .pcell:hover { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.05); }
+  .pcell.all { background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(139,92,246,0.12)); border-color: rgba(56,189,248,0.3); }
+  .pcell.off { opacity: .45; cursor: default; }
+  .pcell .pn { font-size: 0.95rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pcell .pc { font-size: 0.74rem; color: var(--muted); }
+  .pcell .pc b { color: var(--up); }
+  .pcell .pb { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pcell .pb b { color: var(--text); }
+  .pcell .pd { font-size: 0.66rem; color: var(--muted); opacity: .8; }
+  .cv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .cv-head h2 { font-size: 1.1rem; flex: 1; min-width: 140px; }
+  .btn-back { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .btn-back:hover { border-color: rgba(245,158,11,0.5); }
+  /* 橫向長條圖 */
+  .bars { display: grid; gap: 4px; }
+  .bar-row { display: grid; grid-template-columns: minmax(0, 34%) 1fr 168px; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+  .bar-row:hover { background: rgba(255,255,255,0.03); }
+  .bar-row.sel { background: rgba(255,255,255,0.05); border-color: var(--border); }
+  .bar-name { font-size: 0.8rem; display: flex; gap: 6px; align-items: center; min-width: 0; }
+  .bar-name .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { position: relative; height: 16px; background: rgba(255,255,255,0.03); border-radius: 4px; }
+  .bar-zero { position: absolute; top: -2px; bottom: -2px; width: 1px; background: rgba(255,255,255,0.3); }
+  .bar-fill { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
+  .bar-fill.pos { background: linear-gradient(90deg, rgba(74,222,128,0.55), rgba(74,222,128,0.9)); }
+  .bar-fill.neg { background: linear-gradient(270deg, rgba(248,113,113,0.55), rgba(248,113,113,0.9)); }
+  .bar-val { display: flex; gap: 6px; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; font-size: 0.8rem; }
+  .bar-val .ab { font-size: 0.64rem; padding: 0 5px; }
+  /* 宏觀情境條 */
+  .macro-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.74rem; }
+  .macro-strip span { padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+  .macro-strip b { color: var(--text); }
+  /* 分析卡片 */
+  .an-list { display: grid; gap: 10px; }
+  .an-card { border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+  .an-card > summary { list-style: none; padding: 11px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+  .an-card > summary::-webkit-details-marker { display: none; }
+  .an-card[open] > summary { border-bottom: 1px solid var(--border); }
+  .an-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .an-name { font-size: 0.92rem; font-weight: 800; }
+  .an-name small { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+  .an-score { text-align: right; font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+  .an-score b { font-size: 1.05rem; display: block; }
+  .an-tags { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .an-verdict { font-size: 0.8rem; color: #cbd5e1; }
+  .an-body { padding: 4px 12px 12px; display: grid; gap: 10px; }
+  .an-sec h4 { font-size: 0.8rem; color: var(--accent); margin: 6px 0 3px; }
+  .an-sec p { font-size: 0.8rem; line-height: 1.65; color: #e2e8f0; }
+  .an-sec ul { margin: 3px 0 0 18px; font-size: 0.78rem; color: #cbd5e1; line-height: 1.6; }
+  .tchips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+  .tchip { font-size: 0.7rem; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); white-space: nowrap; }
+  .tchip.g { color: #4ade80; border-color: rgba(74,222,128,0.35); } .tchip.r { color: #f87171; border-color: rgba(248,113,113,0.35); } .tchip.y { color: #fbbf24; border-color: rgba(251,191,36,0.35); }
+  .tilt { font-weight: 700; }
+  .alt-box { border-radius: 8px; padding: 7px 9px; background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.25); font-size: 0.78rem; line-height: 1.6; margin-top: 4px; }
+  details.adv { margin-bottom: 14px; }
+  details.adv > summary { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; color: var(--text); font-weight: 600; font-size: 0.88rem; }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #020617; border: 1px solid rgba(245,158,11,0.5); color: var(--text);
+    padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: none; max-width: 90vw; text-align: center; }
+  @media (max-width: 640px) {
+    .pgrid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .pcell { height: 116px; padding: 12px; }
+    .pcell .pn { font-size: 0.88rem; }
+    .bar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n v" "t t"; gap: 4px 8px; padding: 6px 4px; }
+    .bar-name { grid-area: n; } .bar-val { grid-area: v; } .bar-track { grid-area: t; height: 12px; }
+    .cv-head h2 { order: 3; flex-basis: 100%; }
+  }
 </style>
 </head>
 <body>
+<div class="toast" id="toast"></div>
 <div class="container">
-  <header>
-    <h1>📈 全港強積金長線趨勢與轉勢決策系統</h1>
-    <div class="subtitle">11 大強積金公司切換 · 大市基準 Alpha 對比 · 風險性價比 · 轉強 / 轉差先行預警 · 雙軌再平衡</div>
+  <header class="brand">
+    <div class="brand-row">
+      <div>
+        <h1>📡 強積金雷達 MPF Radar</h1>
+        <div class="subtitle">全港 11 大受託人趨勢與轉勢診斷 · 技術面 × 宏觀推演</div>
+      </div>
+    </div>
+    <div id="status" class="hint" style="margin-top:6px;font-size:.76rem;">載入最新數據中…</div>
   </header>
 
-  <div class="panel">
-    <div id="status" class="hint" style="margin-bottom:10px;">載入最新數據中…</div>
-    <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">🏢 選擇強積金受託人公司（平時可單看自己公司，選「全部公司」可跨受託人比較）：</div>
-    <div class="chips" id="providerChips"></div>
-    <div class="prov-dates" id="provDates"></div>
-  </div>
-
-  <!-- 市場脈搏概覽 -->
-  <div class="pulse" id="pulse"></div>
-
-  <div class="panel" id="topPanel" style="display:none;">
-    <div class="panel-head">
-      <h2 id="topTitle">🏆 最強股票基金 Top 5 排行榜</h2>
-      <button class="btn-action" id="btnCompareTop">📊 一鍵將這 5 隻放入走勢圖比較</button>
+  <!-- 置頂：我的組合白話診斷 -->
+  <div class="panel pf-top" id="pfPanel">
+    <div class="panel-head"><h2>💼 我的組合白話診斷</h2><span class="hint" style="font-size:.72rem;">持倉只存於本機瀏覽器</span></div>
+    <div id="pfBanner"></div>
+    <div class="pf-actions">
+      <button class="btn-action" id="btnShareLink">🔗 複製專屬持倉連結</button>
+      <button class="btn-action" id="btnIcs">📅 加入下季檢視日曆</button>
+      <button class="btn-action" id="btnReport">📋 複製今日診斷報告</button>
     </div>
-    <div class="hint">綜合「6個月動能 (50%) ＋ 3個月動能 (30%) ＋ 10月均線偏離度 (20%)」選出當前表現最出眾的基金，點擊卡片可單獨加入/移出圖表。</div>
-    <div class="top-list" id="topList"></div>
+    <div class="tiles" id="pfTiles" style="margin-top:10px;"></div>
+    <details id="pfMore"><summary>⚖️ 再平衡計算與雙軌操作建議</summary>
+      <div class="advice" id="pfAdvice" style="margin-top:8px;"></div>
+      <div class="rb-list" id="pfRebal"></div>
+    </details>
+    <details id="pfDetails"><summary>✏️ 輸入 / 修改持有單位與目標佔比</summary><div id="pfInputs" style="margin-top:6px;"></div></details>
   </div>
 
-  <div class="panel">
+  <!-- 第一層：公司網格 -->
+  <section id="homeView">
+    <div class="panel">
+      <div class="panel-head"><h2>🏢 選擇強積金公司</h2><span class="hint" style="font-size:.74rem;">「強勢」＝🚀 加速轉強或 🟢 穩步強勢</span></div>
+      <div class="pgrid" id="providerGrid"></div>
+      <div class="prov-dates" id="provDates"></div>
+    </div>
+  </section>
+
+  <!-- 第二層：公司專屬全圖表視圖 -->
+  <section id="companyView" style="display:none;">
+    <div class="cv-head">
+      <button class="btn-back" id="btnBack">← 返回公司列表</button>
+      <h2 id="cvTitle"></h2>
+      <button class="btn-action cyan" id="btnCsv">📥 匯出本公司診斷 CSV</button>
+    </div>
+
+    <div class="pulse" id="pulse"></div>
+
+    <div class="panel" id="barPanel">
+      <div class="panel-head">
+        <h2>📊 模組一：旗下基金強弱排名</h2>
+        <div class="segmented" id="barSeg">
+          <button class="seg-btn" data-bp="mom3">3個月</button>
+          <button class="seg-btn active" data-bp="mom6">6個月</button>
+          <button class="seg-btn" data-bp="y1">1年</button>
+          <button class="seg-btn" data-bp="dev">偏離10月線</button>
+        </div>
+      </div>
+      <div class="chips" id="catChips" style="margin-bottom:6px;"></div>
+      <div class="chips" id="regionChips" style="margin-bottom:6px;"></div>
+      <div id="barNote"></div>
+      <div class="hint" style="font-size:.74rem;margin-bottom:6px;">點擊任何一條基金，即可加入／移出下方走勢圖（最多 5 隻）。綠色向右＝正回報／高於牛熊線；紅色向左＝負回報／跌穿牛熊線。</div>
+      <div class="bars" id="bars"></div>
+    </div>
+
+  <div class="panel" id="chartPanel">
     <div class="panel-head">
-      <h2>同圖走勢比較與 10個月牛熊線</h2>
+      <h2>📈 模組二：走勢對比 · 10個月牛熊線 · ETF 成交量</h2>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <div class="segmented" id="typeSeg">
           <button class="seg-btn active" data-type="line">📈 走勢線</button>
@@ -242,9 +384,10 @@
       <button class="seg-btn" data-r="1826">5年</button>
       <button class="seg-btn" data-r="all">全部</button>
     </div>
-    <div class="k-tools" id="kTools">
-      <select id="kFund" aria-label="選擇 K 線基金"></select>
-      <div class="segmented" id="kUnitSeg">
+    <div class="k-tools on" id="kTools">
+      <span style="font-size:.74rem;color:var(--muted);">🎯 主力基金（K線／成交量副圖）</span>
+      <select id="kFund" aria-label="選擇主力基金"></select>
+      <div class="segmented" id="kUnitSeg" style="display:none;">
         <button class="seg-btn active" data-k="auto">自動</button>
         <button class="seg-btn" data-k="W">週K</button>
         <button class="seg-btn" data-k="M">月K</button>
@@ -252,6 +395,7 @@
     </div>
     <div class="chart-wrap" id="chartWrap"><div class="chart-tip" id="tip"></div></div>
     <div class="legend" id="legend"></div>
+    <div class="vol-info" id="volInfo" style="display:none;"></div>
     <div class="chart-msg" id="chartMsg"></div>
     <div class="hint" style="margin-top:8px;">
       💡 <b>轉勢指標說明：</b>「🚀 加速轉強」代表近 3 個月升幅已超越過去半年平均速度且均線向上；「⚠️ 動能轉差」代表從 1 年高點回撤超過 6% 或近一季轉跌；「🔴 長線轉弱」代表跌穿 10個月均線 -2%（建議存量轉入保守基金避險）。圖表同時有基金及其基準時，游標提示會顯示「相對大市超額表現」。<br>
@@ -259,26 +403,24 @@
     </div>
   </div>
 
-  <div class="panel" id="scorePanel">
-    <div class="panel-head"><h2>📐 綜合評分機制（0–100 分）</h2></div>
-    <div class="hint">每隻基金有兩個評分：<b style="color:var(--text)">公司內評分</b>只與同一間受託人的基金比較（適合揀自己計劃內的基金）；<b style="color:var(--text)">全港評分</b>與 11 間公司所有基金比較（適合跨公司比較）。每個項目先計算該基金在比較範圍內的排名百分位（0 = 最差、100 = 最好），再按以下權重加權：</div>
-    <div class="wbar" id="wbar"></div>
-    <div class="wlegend" id="wlegend"></div>
-    <div class="scale">
-      <span><b class="sc-hi">70–100</b> 同組前列</span>
-      <span><b class="sc-mid">40–69</b> 中等</span>
-      <span><b class="sc-lo">0–39</b> 同組落後</span>
-      <span><b class="sc-na">避險</b> 保守／保證基金不參與評分</span>
-    </div>
-    <div class="hint" style="margin-top:8px;font-size:.76rem;">⚠️ 評分屬相對排名：只代表在比較範圍內的位置，不代表絕對回報好壞（例如全部基金下跌時，跌得最少的仍會高分）。數據不足的項目（如未夠 3 年未能計風險回報比）會按比例把權重分配給其他項目。滑鼠停留／長按表格中的評分，可查看該基金各項分數。</div>
-  </div>
 
+    <div class="panel" id="analysisPanel">
+      <div class="panel-head">
+        <h2>🔬 模組三：逐隻基金走勢診斷與宏觀推演</h2>
+        <div class="chips" id="anFilter"></div>
+      </div>
+      <div class="macro-strip" id="macroStrip"></div>
+      <div class="an-list" id="anList"></div>
+    </div>
+
+    <details class="adv" id="advTools">
+      <summary>🧰 進階工具：詳細數據表 · 評分機制 · 相似 ETF 總覽 · Top 5</summary>
+      <div style="margin-top:12px;">
   <div class="panel" id="tablePanel">
     <div class="panel-head">
-      <h2>基金轉勢預警與動能總表</h2>
-      <div class="chips" id="catChips"></div>
+      <h2>📋 基金轉勢預警與動能總表</h2>
+      <span class="hint" style="font-size:.74rem;">（跟隨上方長條圖的類別篩選）</span>
     </div>
-    <div class="chips" id="regionChips" style="margin-bottom:8px;"></div>
     <div class="tbl-tools">
       <div class="segmented" id="viewSeg" style="flex:1; max-width:460px;">
         <button class="seg-btn active" data-view="A">📊 趨勢動能與大市對比</button>
@@ -297,23 +439,49 @@
         <li>優先使用同計劃內的基準基金；若無，則回退至恒生 ValueChoice 或其他計劃的同類追蹤基金。</li>
         <li>Alpha ＝ 基金回報 − 基準回報，兩者以<b>相同的結束日期</b>計算（避免每日與每月數據錯開）。≥ +1.5% 強於大市；≤ −1.5% 弱於大市。</li>
         <li><b>綜合評分</b>：計法見上方「📐 綜合評分機制」。</li>
+        <li><b>🔗 影子標的</b>：以近 3 年月度對數回報，計算基金與約 47 隻公開 ETF（港股、中國、美股、環球、歐洲、亞太、日韓台、行業、債券及股債混合配置）的 Pearson 相關係數。r ≥ 0.90 的標的（最多 5 隻）列為相似標的，最高者預設用於成交量副圖，可自行切換。至少需要 24 個月重疊數據。</li>
         <li>年化波幅：以近 3 年月末價格計算對數回報標準差，年化係數按實際平均數據間距動態調整（月度 ≈ √12）。風險回報比 ＝ 同期年化回報 ÷ 年化波幅；✓ 代表高於同計劃 DIS 核心累積基金。</li>
       </ul>
     </details>
   </div>
 
-  <div class="panel">
-    <div class="panel-head"><h2>我的組合：雙軌再平衡計算器</h2></div>
-    <div class="hint" style="margin-bottom:10px;">輸入持有單位及目標佔比（僅存於本機瀏覽器），自動計算實際佔比、偏離值及建議轉換金額。偏離 ≥ ±5% 觸發再平衡建議。</div>
-    <div class="tiles" id="pfTiles"></div>
-    <div class="advice" id="pfAdvice"></div>
-    <div class="rb-list" id="pfRebal"></div>
-    <details id="pfDetails"><summary>✏️ 輸入 / 修改持有單位與目標佔比（顯示目前所選公司之基金）</summary><div id="pfInputs" style="margin-top:6px;"></div></details>
+  <div class="panel" id="scorePanel">
+    <div class="panel-head"><h2>📐 綜合評分機制（0–100 分）</h2></div>
+    <div class="hint">每隻基金有兩個評分：<b style="color:var(--text)">公司內評分</b>只與同一間受託人的基金比較（適合揀自己計劃內的基金）；<b style="color:var(--text)">全港評分</b>與 11 間公司所有基金比較（適合跨公司比較）。每個項目先計算該基金在比較範圍內的排名百分位（0 = 最差、100 = 最好），再按以下權重加權：</div>
+    <div class="wbar" id="wbar"></div>
+    <div class="wlegend" id="wlegend"></div>
+    <div class="scale">
+      <span><b class="sc-hi">70–100</b> 同組前列</span>
+      <span><b class="sc-mid">40–69</b> 中等</span>
+      <span><b class="sc-lo">0–39</b> 同組落後</span>
+      <span><b class="sc-na">避險</b> 保守／保證基金不參與評分</span>
+    </div>
+    <div class="hint" style="margin-top:8px;font-size:.76rem;">⚠️ 評分屬相對排名：只代表在比較範圍內的位置，不代表絕對回報好壞（例如全部基金下跌時，跌得最少的仍會高分）。數據不足的項目（如未夠 3 年未能計風險回報比）會按比例把權重分配給其他項目。滑鼠停留／長按表格中的評分，可查看該基金各項分數。</div>
   </div>
+
+  <div class="panel" id="shadowPanel" style="display:none;">
+    <div class="panel-head"><h2>🔗 相似公開標的配對總覽</h2><div class="chips" id="shadowFilter"></div></div>
+    <div class="hint" id="shadowSummary"></div>
+    <div class="sh-list" id="shadowList"></div>
+  </div>
+
+  <div class="panel" id="topPanel" style="display:none;">
+    <div class="panel-head">
+      <h2 id="topTitle">🏆 最強股票基金 Top 5 排行榜</h2>
+      <button class="btn-action" id="btnCompareTop">📊 一鍵將這 5 隻放入走勢圖比較</button>
+    </div>
+    <div class="hint">綜合「6個月動能 (50%) ＋ 3個月動能 (30%) ＋ 10月均線偏離度 (20%)」選出當前表現最出眾的基金，點擊卡片可單獨加入/移出圖表。</div>
+    <div class="top-list" id="topList"></div>
+  </div>
+
+      </div>
+    </details>
+  </section>
 
   <footer>
     數據來源：恒生強積金每日價格 ＋ 積金局（MPFA）全港每月綜合價格表（涵蓋恒生、宏利、滙豐、永明、友邦、海通、中銀保誠、BCT、富達、信安、東亞）。<br>
-    ⚠️ 本工具提供之量化趨勢、大市對比及再平衡計算僅供個人紀錄參考，不構成任何投資建議。
+    ETF 價量來自 Yahoo Finance 公開數據；宏觀情境由 data/macro_outlook.json 設定。<br>
+    ⚠️ 本網站所有量化趨勢、技術指標、宏觀情景推演、替代配對及再平衡計算，均屬客觀數據整理及情景分析，僅供個人參考，不構成任何投資建議或要約，亦不保證任何回報。過往表現不代表將來表現。作出任何強積金投資決定前，請參閱受託人的銷售文件，如有需要請諮詢持牌中介人。
   </footer>
 </div>
 
@@ -338,7 +506,12 @@ const FUND_INFO = [
   [/retirement\s*income/i, '環球退休入息基金', '混合資產'],
   [/healthcare|health\s*care/i, '康健護理基金', '股票'],
   [/north\s*america/i, '北美股票基金', '股票'],
-  [/united\s*states|u\.s\./i, '美國股票基金', '股票'],
+  [/united\s*states|u\.s\.|\bus\s+equity/i, '美國股票基金', '股票'],
+  [/korea/i, '韓國股票基金', '股票'],
+  [/taiwan/i, '台灣股票基金', '股票'],
+  [/technology|\btech\b/i, '科技股票基金', '股票'],
+  [/asian\s*bond|asia\s*bond/i, '亞洲債券基金', '債券'],
+  [/world\s*equity/i, '環球股票基金', '股票'],
   [/europe/i, '歐洲股票基金', '股票'],
   [/asia\s*pacific|asian\s*equity/i, '亞太/亞洲股票基金', '股票'],
   [/japan/i, '日本股票基金', '股票'],
@@ -708,11 +881,16 @@ function mergeSplitSeries(map) {
 
 /* ================= 載入 ================= */
 async function load() {
-  const [daily, monthly, statusJson] = await Promise.all([
+  const restored = readShareParams();
+  const [daily, monthly, statusJson, benchRows, macroJson] = await Promise.all([
     getCsv('data/daily.csv'),
     getCsv('data/monthly.csv'),
-    getJson('data/status.json')
+    getJson('data/status.json'),
+    getCsv('data/benchmarks.csv'),
+    getJson('data/macro_outlook.json')
   ]);
+  setMacro(macroJson);
+  BENCHES = buildBenches(benchRows);
   const map = new Map();
   const add = (provider, name, d, v, isDaily) => {
     if (!d || !(v > 0)) return;
@@ -741,6 +919,7 @@ async function load() {
     obj.mom6 = changeOver(obj, 182);
     obj.y1 = changeOver(obj, 365);
     obj.sig = analyzeFund(obj);
+    obj.tech = techIndicators(pts);
     obj.lastD = pts[pts.length - 1].d;
     obj.firstD = pts[0].d;
     obj.isDailyFeed = pts.slice(-5).some(p => p.daily);
@@ -759,6 +938,7 @@ async function load() {
     f.coreRR = core && core.risk ? core.risk.rr : null;
   });
   computeScores();
+  computeShadows();
 
   const st = document.getElementById('status');
   if (!FUNDS.length) {
@@ -783,23 +963,9 @@ async function load() {
       return `<span>${esc(PROVIDERS[id] || id)} <b class="${stale ? 'warn' : ''}">${fmtDate(d)}</b>（${daily ? '每日' : '每月'}）</span>`;
     }).join('');
 
-  buildProviderChips(availProviders);
-  refreshAllViews();
-}
-
-function buildProviderChips(availProviders) {
-  const list = ['all', ...Object.keys(PROVIDERS).filter(id => availProviders.includes(id)), ...availProviders.filter(id => !PROVIDERS[id])];
-  document.getElementById('providerChips').innerHTML = list.map(id => {
-    const label = id === 'all' ? '🌐 全部公司（跨受託人比較）' : (PROVIDERS[id] || id);
-    return `<button class="chip ${id === providerFilter ? 'active' : ''}" data-prov="${id}">${label}</button>`;
-  }).join('');
-  document.querySelectorAll('[data-prov]').forEach(b => b.onclick = () => {
-    providerFilter = b.dataset.prov;
-    sigFilter = null;
-    if (sortKey === 'scP' || sortKey === 'scA') sortKey = providerFilter === 'all' ? 'scA' : 'scP';
-    buildProviderChips(availProviders);
-    refreshAllViews();
-  });
+  AVAIL = availProviders;
+  route();
+  if (restored) toast('✅ 已從專屬連結還原持倉');
 }
 
 function getFilteredFunds() {
@@ -807,18 +973,7 @@ function getFilteredFunds() {
 }
 
 function refreshAllViews() {
-  const pool = getFilteredFunds();
-  renderPulse(pool);
-  renderTop5(pool);
-  selected = selected.filter(k => FUNDS.some(f => f.key === k));
-  if (!selected.length) {
-    const topEq = pool.filter(f => f.cat === '股票' && f.mom6 != null).sort((a, b) => b.sig.score - a.sig.score);
-    selected = (topEq.length ? topEq : pool).slice(0, 3).map(f => f.key);
-  }
-  buildCatChips(pool);
-  renderTable(pool);
-  renderChart();
-  renderPortfolio(pool);
+  if (view === 'home') showHome(); else renderCompany();
 }
 
 /* ================= 市場脈搏卡片 ================= */
@@ -881,13 +1036,14 @@ function renderPulse(pool) {
     if (top.bench.type === 'fund') selected.push(top.bench.fund.key);
     setChartMode('pct');
     saveSelected();
-    renderTable(getFilteredFunds()); renderChart();
+    refreshSelection();
     document.getElementById('chartWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   const goFilter = codes => {
     sigFilter = codes; catFilter = '全部'; regionFilter = 'all';
-    buildCatChips(getFilteredFunds()); renderTable(getFilteredFunds());
-    document.getElementById('tablePanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    anFilter = 'all';
+    buildCatChips(getFilteredFunds()); applyFilters();
+    document.getElementById('barPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   el.querySelector('[data-pulse="rising"]').onclick = () => goFilter(['RISING']);
   el.querySelector('[data-pulse="risk"]').onclick = () => goFilter(['FADING', 'BEAR']);
@@ -913,8 +1069,7 @@ function renderTop5(pool) {
   document.getElementById('btnCompareTop').onclick = () => {
     selected = eq.map(f => f.key);
     saveSelected();
-    renderTable(getFilteredFunds());
-    renderChart();
+    refreshSelection();
     document.getElementById('chartWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 }
@@ -926,7 +1081,7 @@ function buildCatChips(pool) {
   document.getElementById('catChips').innerHTML = cats.map(c => `<button class="chip ${c === catFilter ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
   document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
     catFilter = b.dataset.cat; regionFilter = 'all'; sigFilter = null;
-    buildCatChips(pool); renderTable(pool);
+    buildCatChips(pool); applyFilters();
   });
   buildRegionChips(pool);
 }
@@ -940,7 +1095,7 @@ function buildRegionChips(pool) {
   box.innerHTML = `<span style="font-size:.74rem;color:var(--muted);align-self:center;">${providerFilter === 'all' ? '⚔️ 跨公司同類 PK：' : '地區：'}</span>` +
     [['all', '全部股票'], ...present.map(g => [g, REGION_LABELS[g]])]
       .map(([g, l]) => `<button class="chip sub ${g === regionFilter ? 'active' : ''}" data-region="${g}">${l}</button>`).join('');
-  box.querySelectorAll('[data-region]').forEach(b => b.onclick = () => { regionFilter = b.dataset.region; buildRegionChips(pool); renderTable(pool); });
+  box.querySelectorAll('[data-region]').forEach(b => b.onclick = () => { regionFilter = b.dataset.region; buildRegionChips(pool); applyFilters(); });
   pkBtn.style.display = regionFilter !== 'all' ? 'inline-block' : 'none';
 }
 
@@ -967,7 +1122,7 @@ function visibleRows(pool) {
 function renderTable(pool) {
   const fnote = document.getElementById('filterNote');
   fnote.innerHTML = sigFilter ? `<div class="filter-note">🔎 訊號篩選：${sigFilter.map(c => SIG_NAMES[c] || c).join(' / ')} <button id="clrSig">✕ 清除</button></div>` : '';
-  if (sigFilter) document.getElementById('clrSig').onclick = () => { sigFilter = null; renderTable(getFilteredFunds()); };
+  if (sigFilter) document.getElementById('clrSig').onclick = () => { sigFilter = null; applyFilters(); };
 
   const rows = visibleRows(pool).map(f => ({
     f, score: f.sig.score, dev: f.sig.dev, mom3: f.mom3, mom6: f.mom6, y1: f.y1, dd: f.sig.dd ?? (f.cat === '保守' || f.cat === '保證' ? null : f.mdd1y),
@@ -990,7 +1145,7 @@ function renderTable(pool) {
     const dot = si >= 0 ? `style="background:${SERIES_COLORS[si]};border-color:${SERIES_COLORS[si]}"` : '';
     const pTag = providerFilter === 'all' ? `<span class="ptag">${esc(r.f.providerName)}</span>` : '';
     const mBadge = viewMode === 'A' ? `<span class="badge ${r.f.sig.cls} m-only">${r.f.sig.label}</span>` : '';
-    return `<td><div class="fname"><span class="dot" ${dot}></span><div>${pTag}${esc(r.f.zh || r.f.name)}${dateTag(r.f)}<small>${esc(r.f.name)}</small>${mBadge}</div></div></td>`;
+    return `<td><div class="fname"><span class="dot" ${dot}></span><div>${pTag}${esc(r.f.zh || r.f.name)}${dateTag(r.f)}<small>${esc(r.f.name)}</small>${shadowBadge(r.f)}${mBadge}</div></div></td>`;
   };
   const alphaCell = r => {
     const b = r.f.bench;
@@ -1051,7 +1206,7 @@ function renderTable(pool) {
     if (!ranked.length) return;
     selected = ranked.map(f => f.key);
     setChartMode('pct'); saveSelected();
-    renderTable(pool); renderChart();
+    refreshSelection();
     document.getElementById('chartWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 }
@@ -1079,16 +1234,16 @@ function toggleSelect(k) {
     selected.push(k);
   }
   saveSelected();
-  renderTable(getFilteredFunds());
-  renderChart();
+  refreshSelection();
 }
 
 /* ================= 圖表 ================= */
-let chartType = 'line', kUnit = 'auto', kFundKey = null;
+let chartType = 'line', kUnit = 'auto', kFundKey = null, showVol = true, overlayShadow = false;
+try { showVol = localStorage.getItem('mpf_showvol_v2') !== '0'; } catch (e) {}
 function setChartType(t) {
   chartType = t;
   document.querySelectorAll('#typeSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.type === t));
-  document.getElementById('kTools').classList.toggle('on', t === 'candle');
+  document.getElementById('kUnitSeg').style.display = t === 'candle' ? '' : 'none';
   document.getElementById('modeSeg').style.display = t === 'candle' ? 'none' : '';
 }
 document.querySelectorAll('#typeSeg .seg-btn').forEach(b => b.onclick = () => { setChartType(b.dataset.type); renderChart(); });
@@ -1115,7 +1270,7 @@ document.getElementById('btnAddBench').onclick = () => {
     selected.push(b.fund.key);
   }
   setChartMode('pct'); saveSelected();
-  renderTable(getFilteredFunds()); renderChart();
+  refreshSelection();
   chartMsg(`已加入基準：<b>[${esc(b.fund.providerName)}] ${esc(b.fund.zh || b.fund.name)}</b>（${esc(b.scope)}）`);
 };
 
@@ -1126,6 +1281,188 @@ function niceTicks(lo, hi, n = 5) {
   return out;
 }
 const shortName = f => (f.zh || f.name).replace(/基金$/, '');
+
+/* ================= 影子標的：相關性引擎 ＋ 成交量副圖 ================= */
+let BENCHES = new Map(); // symbol → { symbol, name, pts:[{d,t,c,v}] }
+const SHADOW_TH = 0.90;
+function buildBenches(rows) {
+  const m = new Map();
+  rows.forEach(r => {
+    const c = +r.close; if (!(c > 0) || !r.date || !r.symbol) return;
+    if (!m.has(r.symbol)) m.set(r.symbol, { symbol: r.symbol, name: r.name || r.symbol, group: r.group || '', pts: [] });
+    const b = m.get(r.symbol);
+    if (r.name && b.name === b.symbol) b.name = r.name;
+    if (r.group && !b.group) b.group = r.group;
+    b.pts.push({ d: r.date, t: toT(r.date), c, v: +r.volume || 0, days: +r.days || 1 });
+  });
+  m.forEach(b => b.pts.sort((a, c) => a.t - c.t));
+  return m;
+}
+function benchAtOrBefore(b, t) {
+  const a = b.pts; let lo = 0, hi = a.length - 1, ans = -1;
+  while (lo <= hi) { const mid = (lo + hi) >> 1; if (a[mid].t <= t) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+  return ans >= 0 ? a[ans] : null;
+}
+// 以月度對數回報計 Pearson 相關（避免單純價格趨勢造成的偽相關；亦避開港美收市時差）
+const SHADOW_MIN_MONTHS = 24;
+function fundMonthlySamples(f) {
+  const tEnd = f.pts[f.pts.length - 1].t, fs = [];
+  for (let m = 0; m <= 36; m++) {
+    const p = priceAtOrBefore(f, tEnd - m * 30.4375 * DAY);
+    if (!p) break;
+    if (fs.length && fs[fs.length - 1] === p) continue;
+    fs.push(p);
+  }
+  return fs.reverse();
+}
+function shadowCorr(f, b) {
+  const fs = f._ms || (f._ms = fundMonthlySamples(f));
+  const pairs = [];
+  fs.forEach(p => { const e = benchAtOrBefore(b, p.t); if (e && p.t - e.t <= 7 * DAY) pairs.push([p.v, e.c]); });
+  const xs = [], ys = [];
+  for (let i = 1; i < pairs.length; i++) { xs.push(Math.log(pairs[i][0] / pairs[i - 1][0])); ys.push(Math.log(pairs[i][1] / pairs[i - 1][1])); }
+  if (xs.length < SHADOW_MIN_MONTHS) return null;
+  const mx = xs.reduce((a, c) => a + c, 0) / xs.length, my = ys.reduce((a, c) => a + c, 0) / ys.length;
+  let sxy = 0, sxx = 0, syy = 0;
+  xs.forEach((xv, i) => { sxy += (xv - mx) * (ys[i] - my); sxx += (xv - mx) ** 2; syy += (ys[i] - my) ** 2; });
+  return sxx && syy ? { r: sxy / Math.sqrt(sxx * syy), n: xs.length } : null;
+}
+let shadowPick = {};
+try { shadowPick = JSON.parse(localStorage.getItem('mpf_shadowpick_v2') || '{}') || {}; } catch (e) {}
+function computeShadows() {
+  FUNDS.forEach(f => {
+    f.shadow = null; f.shadowNear = null; f.shadows = [];
+    if (!BENCHES.size || f.cat === '保守' || f.cat === '保證') return;
+    const all = [];
+    BENCHES.forEach(b => { const c = shadowCorr(f, b); if (c) all.push({ symbol: b.symbol, name: b.name, group: b.group, corr: c.r, n: c.n }); });
+    all.sort((a, b) => b.corr - a.corr);
+    f.shadows = all.filter(x => x.corr >= SHADOW_TH).slice(0, 5);
+    if (f.shadows.length) f.shadow = f.shadows.find(x => x.symbol === shadowPick[f.key]) || f.shadows[0];
+    else if (all.length) f.shadowNear = all[0];
+  });
+}
+function pickShadow(f, symbol) {
+  const x = f.shadows.find(s => s.symbol === symbol); if (!x) return;
+  f.shadow = x; shadowPick[f.key] = symbol;
+  try { localStorage.setItem('mpf_shadowpick_v2', JSON.stringify(shadowPick)); } catch (e) {}
+}
+const fmtVol = v => v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(0) + 'K' : String(Math.round(v));
+const shadowBadge = f => f.shadow ? `<span class="shadow-b" title="${esc(f.shadows.map(x => `${x.symbol} ${x.name}：${(x.corr * 100).toFixed(1)}%`).join('&#10;'))}&#10;（近 ${f.shadow.n} 個月回報相關係數）">🔗 ${Math.round(f.shadow.corr * 100)}%<span class="m-hide"> 似 ${esc(f.shadow.name)}</span> ${esc(f.shadow.symbol)}${f.shadows.length > 1 ? ` <span style="opacity:.75">+${f.shadows.length - 1}</span>` : ''}</span>` : '';
+// 把每日成交量合併成週／自訂期間，並計 20 期均量
+function volBarsFrom(b, unit) {
+  let bars;
+  if (unit === 'D') bars = b.pts.map(p => ({ t: p.t, d: p.d, c: p.c, v: p.v, n: p.days || 1 }));
+  else {
+    bars = [];
+    b.pts.forEach(p => {
+      const dt = new Date(p.t), dow = (dt.getUTCDay() + 6) % 7, k = p.t - dow * DAY;
+      const last = bars[bars.length - 1];
+      if (last && last.k === k) { last.v += p.v; last.c = p.c; last.t = p.t; last.d = p.d; last.n += p.days || 1; }
+      else bars.push({ k, t: p.t, d: p.d, c: p.c, v: p.v, n: p.days || 1, d0: p.d });
+    });
+  }
+  return addVolMa(bars);
+}
+function addVolMa(bars) {
+  bars.forEach((bar, i) => {
+    bar.up = i ? bar.c >= bars[i - 1].c : true;
+    const w = bars.slice(Math.max(0, i - 19), i + 1);
+    bar.ma = w.length >= 5 ? w.reduce((a, c) => a + c.v, 0) / w.length : null;
+  });
+  return bars;
+}
+function volSvg(bars, xOf, bw, vy0, VH, L, W, R, title) {
+  const maxV = Math.max(1, ...bars.map(b => b.v));
+  const vy = v => vy0 + VH - v / maxV * (VH - 14);
+  let out = `<line x1="${L}" x2="${W - R}" y1="${vy0 + VH}" y2="${vy0 + VH}" stroke="rgba(255,255,255,0.12)"/>` +
+    `<text x="${L + 2}" y="${vy0 + 10}" fill="#c4b5fd" font-size="10.5">${title}</text>` +
+    `<text x="${L - 6}" y="${vy0 + 18}" fill="#94a3b8" font-size="10" text-anchor="end">${fmtVol(maxV)}</text>`;
+  out += bars.map(b => {
+    const h = Math.max(0.5, vy0 + VH - vy(b.v));
+    return `<rect x="${(xOf(b) - bw / 2).toFixed(1)}" y="${vy(b.v).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${b.up ? 'rgba(74, 222, 128, 0.55)' : 'rgba(248, 113, 113, 0.55)'}"/>`;
+  }).join('');
+  const ma = bars.filter(b => b.ma != null);
+  if (ma.length > 1) out += `<path d="${ma.map((b, i) => `${i ? 'L' : 'M'}${xOf(b).toFixed(1)},${vy(b.ma).toFixed(1)}`).join('')}" fill="none" stroke="#fb923c" stroke-width="1.3"/>`;
+  return out;
+}
+function volTipRow(bar, sym, maLabel) {
+  if (!bar) return '';
+  const ratio = bar.ma ? bar.v / bar.ma : null;
+  const tag = ratio == null ? '' : ratio >= 1.5 ? ' 🔥 放量' : ratio <= 0.6 ? ' 💤 縮量' : '';
+  return `<div class="alpha"><div class="row"><span>📊 ${esc(sym)} ${bar.avg ? `期內日均成交量（${bar.n}日）` : `成交量${bar.n > 1 ? `（${bar.n}日合計）` : ''}`}</span><b>${fmtVol(bar.v)}</b></div>` +
+    (ratio != null ? `<div class="row"><span>相對${maLabel}</span><b class="${ratio >= 1.5 ? 'warn' : ''}">${ratio.toFixed(2)} 倍${tag}</b></div>` : '') + `</div>`;
+}
+// 量價診斷（以影子標的最新每日數據計）
+function volDiagnosis(f, b) {
+  const pts = b.pts.filter(p => (p.days || 1) === 1).slice(-20);
+  if (pts.length < 20) return '影子標的每日數據不足 20 日，暫未能判斷量能。';
+  const ma20 = pts.reduce((a, c) => a + c.v, 0) / 20;
+  const v5 = pts.slice(-5).reduce((a, c) => a + c.v, 0) / 5;
+  const ratio = ma20 ? v5 / ma20 : 0;
+  const dev = f.sig.dev;
+  const m1 = changeOver(f, 30), m3 = f.mom3;
+  const slowing = m1 != null && m3 != null && (m1 <= 0 || m1 < m3 / 3);
+  const asOf = `（${esc(b.symbol)} 數據至 ${fmtDate(b.pts[b.pts.length - 1].d)}，近 5 日均量為 20 日均量 <b>${ratio.toFixed(2)} 倍</b>）`;
+  if ((f.sig.code === 'BEAR' || f.sig.code === 'WARN' || (dev != null && dev < 0)) && ratio >= 1.5)
+    return `💡 <b>量價觀察：</b>影子標的近期出現「低位顯著放量」，機構資金可能正在換手吸納，可留意每月新供款分批收集機會。${asOf}`;
+  if (dev != null && dev >= 0.02 && slowing && ratio >= 1.5)
+    return `⚠️ <b>量價觀察：</b>影子標的近期「高位放量」，而基金近 1 個月升幅放緩，留意短期獲利回吐壓力。${asOf}`;
+  return `📈 <b>量價觀察：</b>${ratio >= 1.5 ? '影子標的近期放量，但未配合明確的高位或低位訊號。' : ratio <= 0.7 ? '影子標的近期量能偏低，市場觀望氣氛較濃。' : '影子標的量能正常，未見明顯異常。'}${asOf}`;
+}
+function renderVolInfo(f, b, maLabel) {
+  const el = document.getElementById('volInfo');
+  if (!BENCHES.size || !f) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  if (!b) {
+    el.innerHTML = f.shadowNear
+      ? `🔗 「${esc(f.zh || f.name)}」最接近的公開標的為 <b>${esc(f.shadowNear.name)} (${esc(f.shadowNear.symbol)})</b>，相似度 ${(f.shadowNear.corr * 100).toFixed(1)}%，未達 90% 門檻，因此不顯示成交量副圖。`
+      : `🔗 「${esc(f.zh || f.name)}」${f.cat === '保守' || f.cat === '保證' ? '屬保守／保證基金，' : '數據不足 12 個月或'}未有可比較的公開標的，不顯示成交量副圖。`;
+    return;
+  }
+  el.innerHTML = `<div class="vh"><span>📊 走勢高度相似參考（相似度 <b>${(f.shadow.corr * 100).toFixed(1)}%</b>）：<b>${esc(b.name)} (${esc(b.symbol)})</b> 成交量與量能變化</span>
+    <span class="vbtns"><button id="btnOverlay" class="${overlayShadow ? 'on' : ''}" ${chartType === 'candle' ? 'style="display:none"' : ''}>${overlayShadow ? '✓ ' : ''}疊加標的走勢虛線</button><button id="btnVol" class="${showVol ? 'on' : ''}">${showVol ? '隱藏成交量副圖' : '顯示成交量副圖'}</button></span></div>
+    ${f.shadows.length > 1 ? `<div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><span class="hint" style="font-size:.74rem;">其他 ≥90% 相似標的：</span>${f.shadows.map(x => `<button class="chip sub ${x.symbol === f.shadow.symbol ? 'active' : ''}" data-pick="${esc(x.symbol)}" title="${esc(x.name)}">${esc(x.symbol)} ${(x.corr * 100).toFixed(1)}%</button>`).join('')}</div>` : ''}
+    <div class="diag">${volDiagnosis(f, b)}</div>
+    <div class="hint" style="font-size:.72rem;margin-top:3px;">紅綠柱＝${maLabel === '20日均量' ? '每日成交量' : maLabel === '20週均量' ? '每週成交量' : '每根K線期內的日均成交量'}（升綠跌紅），橙線＝${maLabel}。成交量屬公開 ETF，並非強積金本身的資金流，只作市場情緒參考。</div>`;
+  document.getElementById('btnVol').onclick = () => { showVol = !showVol; try { localStorage.setItem('mpf_showvol_v2', showVol ? '1' : '0'); } catch (e) {} renderChart(); };
+  el.querySelectorAll('[data-pick]').forEach(btn => btn.onclick = () => { pickShadow(f, btn.dataset.pick); renderChart(); renderTable(getFilteredFunds()); renderShadowPanel(getFilteredFunds()); });
+  const ob = document.getElementById('btnOverlay');
+  if (ob) ob.onclick = () => { overlayShadow = !overlayShadow; renderChart(); };
+}
+let shadowFilter = 'matched', shadowShowAll = false;
+function renderShadowPanel(pool) {
+  const panel = document.getElementById('shadowPanel');
+  if (!BENCHES.size) { panel.style.display = 'none'; return; }
+  panel.style.display = 'block';
+  const elig = pool.filter(f => f.cat !== '保守' && f.cat !== '保證');
+  const matched = elig.filter(f => f.shadow), unmatched = elig.filter(f => !f.shadow);
+  document.getElementById('shadowSummary').innerHTML = `比較基準：近 3 年（最少 ${SHADOW_MIN_MONTHS} 個月）每月回報的相關係數，<b style="color:var(--text)">≥ 90%</b> 才列為相似標的。現有 ${BENCHES.size} 隻公開 ETF 可供配對；目前範圍內 <b style="color:#c4b5fd">${matched.length}</b> / ${elig.length} 隻基金搵到相似標的（保守／保證基金不參與）。點擊基金可在走勢圖查看成交量副圖。`;
+  document.getElementById('shadowFilter').innerHTML = [['matched', `已配對 ${matched.length}`], ['unmatched', `未達 90% ${unmatched.length}`]]
+    .map(([k, l]) => `<button class="chip sub ${k === shadowFilter ? 'active' : ''}" data-shf="${k}">${l}</button>`).join('');
+  document.querySelectorAll('[data-shf]').forEach(b => b.onclick = () => { shadowFilter = b.dataset.shf; shadowShowAll = false; renderShadowPanel(pool); });
+  const list = (shadowFilter === 'matched' ? matched.sort((a, b) => b.shadows[0].corr - a.shadows[0].corr) : unmatched.sort((a, b) => (b.shadowNear?.corr ?? -1) - (a.shadowNear?.corr ?? -1)));
+  const LIMIT = 12, shown = shadowShowAll ? list : list.slice(0, LIMIT);
+  document.getElementById('shadowList').innerHTML = (list.length ? shown.map(f => `<div class="sh-row" data-shkey="${f.key}">
+      <div class="sh-name">${providerFilter === 'all' ? `<span class="ptag">${esc(f.providerName)}</span>` : ''}${esc(f.zh || f.name)} <span class="badge ${f.sig.cls}" style="font-size:.66rem;">${f.sig.label}</span></div>
+      <div class="sh-tags">${f.shadow ? f.shadows.slice(0, 3).map(x => `<span class="sh-tag" title="${esc(x.name)}">${esc(x.symbol)}<span class="m-hide"> ${esc(x.name)}</span> ${(x.corr * 100).toFixed(1)}%</span>`).join('') + (f.shadows.length > 3 ? `<span class="sh-tag near">+${f.shadows.length - 3}</span>` : '')
+        : f.shadowNear ? `<span class="sh-tag near">最接近 ${esc(f.shadowNear.symbol)} ${esc(f.shadowNear.name)} ${(f.shadowNear.corr * 100).toFixed(1)}%</span>` : `<span class="sh-tag near">數據未足 ${SHADOW_MIN_MONTHS} 個月</span>`}</div>
+    </div>`).join('') : '<div class="hint">沒有基金</div>') +
+    (list.length > LIMIT ? `<button class="btn-action cyan" id="shMore" style="justify-self:center;margin-top:4px;">${shadowShowAll ? '收起' : `顯示全部 ${list.length} 隻`}</button>` : '');
+  const more = document.getElementById('shMore');
+  if (more) more.onclick = () => { shadowShowAll = !shadowShowAll; renderShadowPanel(pool); };
+  document.querySelectorAll('[data-shkey]').forEach(el => el.onclick = () => {
+    const k = el.dataset.shkey;
+    if (!selected.includes(k)) { if (selected.length >= 5) selected.pop(); selected.unshift(k); }
+    kFundKey = k; saveSelected();
+    refreshSelection();
+    document.getElementById('chartWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+function fillFocusSelect(sel) {
+  if (!kFundKey || !sel.some(f => f.key === kFundKey)) kFundKey = sel[0].key;
+  document.getElementById('kFund').innerHTML = sel.map(f => `<option value="${f.key}" ${f.key === kFundKey ? 'selected' : ''}>[${esc(f.providerName)}] ${esc(f.zh || f.name)}${f.shadow ? ' 🔗' : ''}</option>`).join('');
+  return sel.find(f => f.key === kFundKey);
+}
 
 /* ================= K線圖 ================= */
 function buildCandles(f, unit) {
@@ -1152,9 +1489,9 @@ function buildCandles(f, unit) {
 }
 function renderCandle(sel) {
   const wrap = document.getElementById('chartWrap'), tip = document.getElementById('tip'), legend = document.getElementById('legend');
-  if (!kFundKey || !sel.some(f => f.key === kFundKey)) kFundKey = sel[0].key;
-  document.getElementById('kFund').innerHTML = sel.map(f => `<option value="${f.key}" ${f.key === kFundKey ? 'selected' : ''}>[${esc(f.providerName)}] ${esc(f.zh || f.name)}</option>`).join('');
-  const f = sel.find(x => x.key === kFundKey);
+  const f = fillFocusSelect(sel);
+  const shB = f.shadow ? BENCHES.get(f.shadow.symbol) : null;
+  renderVolInfo(f, shB, '20期均量');
   const last = f.pts[f.pts.length - 1];
   const tStart = rangeDays === 'all' ? f.pts[0].t : last.t - +rangeDays * DAY;
   const unit = kUnit !== 'auto' ? kUnit : (rangeDays === '182' || rangeDays === '365') ? 'W' : 'M';
@@ -1189,8 +1526,23 @@ function renderCandle(sel) {
   const smaPts = cs.map((c, i) => c.sma ? [cx(i), y(c.sma)] : null).filter(Boolean);
   const smaLine = showSma && smaPts.length > 1 ? `<path d="${smaPts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('')}" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4"/>` : '';
 
-  wrap.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="基金 K 線圖">${g}${smaLine}${bodies}
-    <line id="cross" y1="${T}" y2="${H - B}" stroke="rgba(255,255,255,0.35)" visibility="hidden"/></svg>`);
+  // 影子標的成交量：按每根 K 線期間合計
+  let volPart = '', vbars = null, HT = H, crossY2 = H - B;
+  if (shB && showVol) {
+    const VH = 96, vy0 = H + 4;
+    vbars = cs.map((c, i) => {
+      const from = i ? cs[i - 1].t : c.t0 - (unit === 'W' ? 7 : 31) * DAY;
+      const inP = shB.pts.filter(p => p.t > from && p.t <= c.t);
+      const endP = benchAtOrBefore(shB, c.t);
+      const days = inP.reduce((a, q) => a + (q.days || 1), 0);
+      return { i, t: c.t, v: days ? inP.reduce((a, q) => a + q.v, 0) / days : 0, c: endP ? endP.c : 0, n: days, avg: true };
+    });
+    addVolMa(vbars);
+    volPart = volSvg(vbars, b => cx(b.i), bw, vy0, VH, L, W, R, `${shB.symbol} 每期日均成交量（橙線＝20期均量）`);
+    HT = vy0 + VH + 4; crossY2 = vy0 + VH;
+  }
+  wrap.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${HT}" role="img" aria-label="基金 K 線圖">${g}${smaLine}${bodies}${volPart}
+    <line id="cross" y1="${T}" y2="${crossY2}" stroke="rgba(255,255,255,0.35)" visibility="hidden"/></svg>`);
 
   const chg = cs[n - 1].c / cs[0].o - 1;
   const monthlyOnly = cs.filter(c => !c.daily).length;
@@ -1208,7 +1560,7 @@ function renderCandle(sel) {
     cross.setAttribute('x1', cx(i)); cross.setAttribute('x2', cx(i)); cross.setAttribute('visibility', 'visible');
     tip.innerHTML = `<div style="color:#94a3b8;margin-bottom:3px;">${fmtDate(c.d0)}${c.d !== c.d0 ? ' – ' + fmtDate(c.d) : ''}（${c.n} 個價格${c.daily ? '' : '，每月數據'}）</div>
       <div class="ohlc"><span>開市</span><b>${c.o.toFixed(4)}</b><span>最高</span><b>${c.h.toFixed(4)}</b><span>最低</span><b>${c.l.toFixed(4)}</b><span>收市</span><b>${c.c.toFixed(4)}</b>
-      <span>本期升跌</span><b class="${clsPct(pc)}">${fmtPct(pc)}</b>${c.sma ? `<span>10月線</span><b>${c.sma.toFixed(4)} <small class="${clsPct(c.c / c.sma - 1)}">(${fmtPct1(c.c / c.sma - 1)})</small></b>` : ''}</div>`;
+      <span>本期升跌</span><b class="${clsPct(pc)}">${fmtPct(pc)}</b>${c.sma ? `<span>10月線</span><b>${c.sma.toFixed(4)} <small class="${clsPct(c.c / c.sma - 1)}">(${fmtPct1(c.c / c.sma - 1)})</small></b>` : ''}</div>${vbars ? volTipRow(vbars[i], shB.symbol, '20期均量') : ''}`;
     tip.style.display = 'block';
     const px = cx(i) * box.width / W;
     tip.style.left = Math.max(0, Math.min(box.width - tip.offsetWidth, px + 12 + tip.offsetWidth > box.width ? px - tip.offsetWidth - 12 : px + 12)) + 'px';
@@ -1227,10 +1579,13 @@ function renderChart() {
   const sel = selected.map(k => FUNDS.find(f => f.key === k)).filter(Boolean);
   if (!sel.length) {
     legend.innerHTML = '';
+    document.getElementById('volInfo').style.display = 'none';
     wrap.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 300 60"><text x="150" y="34" fill="#94a3b8" font-size="12" text-anchor="middle">請點選基金加入比較</text></svg>');
     return;
   }
   if (chartType === 'candle') return renderCandle(sel);
+  const focus = fillFocusSelect(sel);
+  const shB = focus.shadow ? BENCHES.get(focus.shadow.symbol) : null;
   const tEnd = Math.max(...sel.map(f => f.pts[f.pts.length - 1].t));
   const tStart = rangeDays === 'all' ? Math.min(...sel.map(f => f.pts[0].t)) : tEnd - +rangeDays * DAY;
   const series = sel.map((f, i) => {
@@ -1258,7 +1613,17 @@ function renderChart() {
 
   const W = Math.max(300, Math.round(wrap.clientWidth || 700)), H = Math.round(Math.min(320, Math.max(220, W * 0.52)));
   const L = chartMode === 'pct' ? 46 : 52, R = 10, T = 12, B = 24;
-  const allY = series.flatMap(s => s.pts.flatMap(p => showSma && p.smaY != null ? [p.y, p.smaY] : [p.y]));
+  // 疊加影子標的走勢虛線（按主力基金起點重新定基）
+  let shadowPts = [];
+  const focusSeries = series.find(sr => sr.f === focus);
+  if (shB && overlayShadow && focusSeries) {
+    const c0p = benchAtOrBefore(shB, focusSeries.pts[0].t) || shB.pts[0];
+    let raw = shB.pts.filter(p => p.t >= c0p.t && p.t <= tEnd);
+    const step = Math.ceil(raw.length / 500); if (step > 1) raw = raw.filter((_, i) => i % step === 0 || i === raw.length - 1);
+    const fBase = focusSeries.pts[0].v;
+    shadowPts = raw.map(p => ({ t: p.t, y: chartMode === 'pct' ? (p.c / c0p.c - 1) * 100 : fBase * p.c / c0p.c }));
+  }
+  const allY = series.flatMap(s => s.pts.flatMap(p => showSma && p.smaY != null ? [p.y, p.smaY] : [p.y])).concat(shadowPts.map(p => p.y));
   let lo = Math.min(...allY), hi = Math.max(...allY);
   if (chartMode === 'pct') { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
   const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
@@ -1281,8 +1646,23 @@ function renderChart() {
   }).join('') : '';
   const lines = series.map(s => `<path d="${s.pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.y).toFixed(1)}`).join('')}" fill="none" stroke="${s.color}" stroke-width="${s.isBench ? 2.6 : 2.2}" stroke-linejoin="round" stroke-linecap="round" ${s.isBench ? 'opacity="0.9"' : ''}/>`).join('');
 
-  wrap.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="基金長線走勢圖">${g}${smaLines}${lines}
-    <line id="cross" y1="${T}" y2="${H - B}" stroke="rgba(255,255,255,0.35)" visibility="hidden"/>
+  const shadowLine = shadowPts.length > 1 ? `<path d="${shadowPts.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.y).toFixed(1)}`).join('')}" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="2 3" opacity="0.9"/>` : '';
+  // 影子標的成交量副圖（與主圖共用同一 x(t) 時間軸）
+  let volPart = '', vbars = null, HT = H, crossY2 = H - B;
+  const volUnit = (tEnd - x0) / DAY > 400 ? 'W' : 'D';
+  const maLabel = volUnit === 'W' ? '20週均量' : '20日均量';
+  if (shB && showVol) {
+    const VH = 96, vy0 = H + 4;
+    vbars = volBarsFrom(shB, volUnit).filter(b => b.t >= x0 && b.t <= tEnd);
+    if (vbars.length) {
+      const bw = Math.max(1, Math.min(10, (W - L - R) / vbars.length * 0.7));
+      volPart = volSvg(vbars, b => x(b.t), bw, vy0, VH, L, W, R, `${shB.symbol} ${volUnit === 'W' ? '每週' : '每日'}成交量（橙線＝${maLabel}）`);
+      HT = vy0 + VH + 4; crossY2 = vy0 + VH;
+    } else vbars = null;
+  }
+  renderVolInfo(focus, shB, maLabel);
+  wrap.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${HT}" role="img" aria-label="基金長線走勢圖">${g}${smaLines}${shadowLine}${lines}${volPart}
+    <line id="cross" y1="${T}" y2="${crossY2}" stroke="rgba(255,255,255,0.35)" visibility="hidden"/>
     ${series.map((s, i) => `<circle id="dot${i}" r="4.5" fill="${s.color}" stroke="#1e293b" stroke-width="2" visibility="hidden"/>`).join('')}</svg>`);
 
   legend.innerHTML = series.map(s => {
@@ -1290,7 +1670,8 @@ function renderChart() {
     const startNote = s.pts[0].t > tStart + 20 * DAY ? `<span class="warn" style="font-size:.72rem;">（數據由 ${fmtDate(s.pts[0].d)} 起）</span>` : '';
     const endNote = `<span class="flat" style="font-size:.72rem;">至 ${fmtDate(s.f.lastD)}</span>`;
     return `<span><i style="background:${s.color}"></i>[${esc(s.f.providerName)}] ${esc(s.f.zh || s.f.name)}${s.isBench ? ' <span class="ab a-bench" style="font-size:.64rem;">基準</span>' : ''} <b class="${chartMode === 'pct' ? clsPct(last) : ''}">${chartMode === 'pct' ? fmtPct(last / 100) : last.toFixed(4)}</b> ${endNote}${startNote}</span>`;
-  }).join('') + (showSma ? `<span><i class="dashed"></i>虛線 = 10個月均線</span>` : '');
+  }).join('') + (showSma ? `<span><i class="dashed"></i>虛線 = 10個月均線</span>` : '') +
+    (shadowPts.length > 1 ? `<span><i style="background:transparent;border-top:2px dotted #a78bfa;height:0"></i>${esc(shB.name)} (${esc(shB.symbol)}) 走勢</span>` : '');
 
   const svg = wrap.querySelector('svg'), cross = svg.querySelector('#cross');
   const nearest = (s, t) => s.pts.reduce((b, q) => Math.abs(q.t - t) < Math.abs(b.t - t) ? q : b, s.pts[0]);
@@ -1317,6 +1698,10 @@ function renderChart() {
         const diff = (p.pct - pb.pct) / 100;
         return `<div class="row"><span>${esc(shortName(s.f))} vs ${esc(s.f.bench.label)}</span><b class="${clsPct(diff)}">${fmtPct(diff)}</b></div>`;
       }).join('') + `</div>`;
+    }
+    if (vbars) {
+      let vb = null; for (const b of vbars) { if (b.t <= tx + DAY) vb = b; else break; }
+      html += volTipRow(vb, shB.symbol, maLabel);
     }
     cross.setAttribute('x1', x(tx)); cross.setAttribute('x2', x(tx)); cross.setAttribute('visibility', 'visible');
     tip.innerHTML = `<div style="color:#94a3b8;margin-bottom:3px;">${fmtDate(new Date(tx).toISOString().slice(0, 10))}</div>${html}`;
@@ -1348,6 +1733,11 @@ window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() =
 /* ================= 我的組合：雙軌再平衡 ================= */
 function renderPortfolio(pool) {
   const box = document.getElementById('pfInputs');
+  if (!pool.length) {
+    box.innerHTML = '<div class="hint">進入任何一間強積金公司後，即可在此輸入該公司基金的持有單位及目標佔比。</div>';
+    updatePortfolio();
+    return;
+  }
   box.innerHTML = `<div class="pf-head"><span>基金</span><span>持有單位</span><span>目標 %</span></div>` +
     pool.map(f => `<div class="pf-row"><div><span class="ptag">${esc(f.providerName)}</span>${esc(f.zh || f.name)} <span class="badge ${f.sig.cls}" style="margin-left:4px;">${f.sig.label}</span><div class="hint" style="font-size:.72rem;">${esc(f.name)}</div></div>
     <input type="number" inputmode="decimal" min="0" step="any" placeholder="單位" data-unit="${f.key}" value="${holdings[f.key] ?? ''}">
@@ -1368,6 +1758,7 @@ function renderPortfolio(pool) {
 }
 
 function updatePortfolio() {
+  document.getElementById('pfBanner').innerHTML = bannerHtml(false);
   const tiles = document.getElementById('pfTiles'), adv = document.getElementById('pfAdvice'), rb = document.getElementById('pfRebal');
   const items = FUNDS.filter(f => holdings[f.key] > 0 || targets[f.key] > 0).map(f => ({
     f, val: (holdings[f.key] || 0) * f.pts[f.pts.length - 1].v, tgt: (targets[f.key] || 0) / 100
@@ -1434,6 +1825,595 @@ function updatePortfolio() {
     <div class="adv stock"><h3>🏦 存量結餘建議</h3>${stockHtml}</div>
     <div class="adv flow"><h3>💧 未來新供款建議</h3>${flowHtml}</div>`;
 }
+
+// ===== 技術指標引擎（前端 index.html 與後端 update.mjs 共用同一套計法） =====
+// 每日數據足夠（≥210 個每日價）→ 雙均線用 50日/200日、其他指標用週線；否則用月線（3月/10月線、14個月 RSI 等）
+const TECH_DAY = 86400000;
+function techResample(pts, frame) {
+  const out = [];
+  for (const p of pts) {
+    const d = new Date(p.t);
+    const key = frame === 'M' ? d.getUTCFullYear() * 12 + d.getUTCMonth() : Math.floor((p.t / TECH_DAY + 3) / 7);
+    const last = out[out.length - 1];
+    if (last && last.k === key) { last.v = p.v; last.t = p.t; } else out.push({ k: key, t: p.t, v: p.v });
+  }
+  return out;
+}
+function techSma(vals, n, i) { if (i + 1 < n || i < 0) return null; let s = 0; for (let k = i - n + 1; k <= i; k++) s += vals[k]; return s / n; }
+function techEma(vals, n) { const a = 2 / (n + 1); let e = null; return vals.map(v => (e = e == null ? v : v * a + e * (1 - a))); }
+function techRsi(vals, n = 14) {
+  if (vals.length < n + 1) return null;
+  let g = 0, l = 0;
+  for (let i = 1; i <= n; i++) { const d = vals[i] - vals[i - 1]; if (d > 0) g += d; else l -= d; }
+  g /= n; l /= n;
+  for (let i = n + 1; i < vals.length; i++) { const d = vals[i] - vals[i - 1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; }
+  return l === 0 ? 100 : 100 - 100 / (1 + g / l);
+}
+function techIndicators(pts) {
+  if (!pts || pts.length < 12) return null;
+  const daily = pts.filter(p => p.daily);
+  const useDaily = daily.length >= 210;
+  const frame = useDaily ? 'W' : 'M';
+  const series = techResample(useDaily ? daily : pts, frame);
+  const vals = series.map(s => s.v), n = vals.length, L = n - 1;
+  const res = { frame, periods: n, cross: null, rsi: null, macd: null, boll: null };
+
+  // 1. 雙均線交叉
+  {
+    let cv, fastN, slowN, back, label;
+    if (useDaily) { cv = daily.map(p => p.v); fastN = 50; slowN = 200; back = 15; label = '50日 / 200日線'; }
+    else { cv = techResample(pts, 'M').map(s => s.v); fastN = 3; slowN = 10; back = 3; label = '3個月 / 10個月線'; }
+    const i = cv.length - 1;
+    const f = techSma(cv, fastN, i), s = techSma(cv, slowN, i);
+    if (f && s) {
+      const r = f / s - 1;
+      const fp = techSma(cv, fastN, i - back), sp = techSma(cv, slowN, i - back);
+      const rp = fp && sp ? fp / sp - 1 : null;
+      const state = Math.abs(r) < 0.005 ? 'NEUTRAL' : r > 0 ? 'GOLDEN_CROSS' : 'DEATH_CROSS';
+      res.cross = { state, label, gap: r, recent: rp != null && Math.sign(rp) !== Math.sign(r) && Math.abs(r) >= 0.005 };
+    }
+  }
+  // 2. RSI(14)
+  const rsi = techRsi(vals, 14);
+  if (rsi != null) res.rsi = { value: rsi, state: rsi > 70 ? 'OVERBOUGHT' : rsi < 30 ? 'OVERSOLD' : 'NORMAL' };
+  // 3. MACD(12,26,9) 與背馳
+  if (n >= 35) {
+    const e12 = techEma(vals, 12), e26 = techEma(vals, 26);
+    const macd = vals.map((_, i) => e12[i] - e26[i]);
+    const sig = techEma(macd, 9);
+    const hist = macd.map((m, i) => m - sig[i]);
+    const rec = [L - 2, L - 1, L], pri = []; for (let i = L - 11; i <= L - 3; i++) pri.push(i);
+    const mn = (a, idx) => Math.min(...idx.map(i => a[i])), mx = (a, idx) => Math.max(...idx.map(i => a[i]));
+    let div = 'NONE';
+    if (mn(vals, rec) < mn(vals, pri) && mn(hist, rec) > mn(hist, pri) && hist[L] > hist[L - 1]) div = 'BULL_DIV';
+    else if (mx(vals, rec) > mx(vals, pri) && mx(hist, rec) < mx(hist, pri) && hist[L] < hist[L - 1]) div = 'BEAR_DIV';
+    res.macd = { hist: hist[L], dir: hist[L] >= hist[L - 1] ? 'UP' : 'DOWN', above: hist[L] >= 0, div };
+  }
+  // 4. 布林通道(20, ±2SD)：%B 與收窄
+  if (n >= 20) {
+    const bandAt = i => {
+      const m = techSma(vals, 20, i); if (m == null) return null;
+      let v = 0; for (let k = i - 19; k <= i; k++) v += (vals[k] - m) ** 2;
+      const sd = Math.sqrt(v / 20);
+      return { m, up: m + 2 * sd, lo: m - 2 * sd, w: m ? 4 * sd / m : 0 };
+    };
+    const b = bandAt(L);
+    const widths = []; for (let i = Math.max(19, L - 35); i <= L; i++) { const x = bandAt(i); if (x) widths.push(x.w); }
+    const sorted = [...widths].sort((a, c) => a - c);
+    const p20 = sorted[Math.floor(sorted.length * 0.2)];
+    const pctB = b.up > b.lo ? (vals[L] - b.lo) / (b.up - b.lo) : 0.5;
+    res.boll = { pctB, width: b.w, squeeze: widths.length >= 12 && b.w <= p20, state: pctB > 1 ? 'UPPER' : pctB < 0 ? 'LOWER' : 'MID' };
+  }
+  return res;
+}
+
+/* ================= 宏觀情境（data/macro_outlook.json，缺檔時使用預設） ================= */
+const MACRO_DEFAULT = { updated: '', rateCycle: 'high_hold', geopolitics: 'elevated', aiCapexCycle: 'consolidation', chinaPolicy: 'targeted_stim' };
+const MACRO_LABELS = {
+  rateCycle: { _: '利率', cutting: '減息週期', high_hold: '高息維持', hiking: '重啟加息風險' },
+  geopolitics: { _: '地緣政治', calm: '平穩', elevated: '局部摩擦／關稅', high_tension: '戰事與能源衝擊' },
+  aiCapexCycle: { _: 'AI 週期', boom: '算力擴張', consolidation: '高位消化估值', slowdown: '資本開支放緩' },
+  chinaPolicy: { _: '內地政策', strong_stim: '強力刺激', targeted_stim: '溫和托底', weak: '觀望' },
+};
+let MACRO = { ...MACRO_DEFAULT }, MACRO_SRC = 'default', MACRO_META = { mode: '', sources: {}, evidence: {} };
+function setMacro(j) {
+  if (!j || typeof j !== 'object') return;
+  MACRO_SRC = 'file';
+  MACRO.updated = j.updated || '';
+  MACRO_META = { mode: j.mode || '', sources: j.sources || {}, evidence: j.evidence || {} };
+  Object.keys(MACRO_LABELS).forEach(k => { if (MACRO_LABELS[k][j[k]]) MACRO[k] = j[k]; });
+}
+// 各宏觀因子對不同資產類別的影響：[分數(-1~+1), 白話說明]
+const MACRO_FX = {
+  rateCycle: {
+    cutting: { us: [1, '聯儲局處於減息週期，資金成本回落，一般有利股票估值擴張。'], hk: [1, '美息回落有助資金回流港股，港元拆息下降亦減輕估值壓力。'], eu: [0.5, '歐美同步減息，有助紓緩企業融資壓力。'], apjp: [0.5, '減息及美元轉弱的環境，一般有利資金流入亞洲資產。'], glb: [1, '全球減息週期普遍支持股票估值。'], health: [0.5, '減息對盈利穩定的醫療股估值亦有支持。'], bond: [1, '減息週期下債券價格一般上升，債券基金有資本增值空間。'], cons: [-0.5, '減息會令存款及短期票據息率逐步回落，保守基金回報預期隨之下降。'] },
+    high_hold: { us: [-0.5, '聯儲局維持高息，高估值股份的估值擴張空間受限，走勢更依賴盈利增長。'], hk: [-0.5, '美元高息令港元拆息偏高，港股估值修復步伐較慢。'], eu: [-0.5, '高息環境持續，歐洲經濟增長動力偏弱。'], apjp: [-0.5, '美元強勢下，資金對亞洲資產取態較審慎。'], glb: [-0.5, '高息維持，股票估值擴張空間有限，盈利增長成為主要支撐。'], health: [0, '醫療股盈利較穩定，受高息影響相對溫和。'], bond: [0, '高息維持下債券回報主要來自票息，資本增值空間有限。'], cons: [0.5, '高息維持，保守基金可維持較高的存款及票據息率。'] },
+    hiking: { us: [-1, '市場憂慮重啟加息，高估值科技股承受較大估值壓力。'], hk: [-1, '加息風險令港元拆息上升，資金外流壓力增加。'], eu: [-1, '加息風險加重歐洲企業融資負擔。'], apjp: [-1, '美元走強及加息風險，一般不利亞洲資產。'], glb: [-1, '加息風險壓抑全球股票估值。'], health: [-0.5, '醫療股防守性較強，但估值同樣受加息壓力。'], bond: [-1, '加息會令債券價格下跌，債券基金短期承壓。'], cons: [1, '加息有利保守基金息率上升。'] },
+  },
+  geopolitics: {
+    calm: { us: [0, ''], hk: [0.5, '中美關係相對緩和，有利外資回流港股。'], eu: [0.5, '能源及供應鏈壓力較低，有利歐洲製造業。'], apjp: [0.5, '貿易環境平穩，有利亞洲出口。'], glb: [0.5, '地緣風險溢價較低。'], health: [0, ''], bond: [0, ''], cons: [0, ''] },
+    elevated: { us: [-0.5, '關稅及局部貿易摩擦或推高企業成本。'], hk: [-0.5, '中美關稅及科技限制等摩擦，令港股風險溢價偏高。'], eu: [-0.5, '貿易摩擦及能源價格波動，對歐洲出口及製造業構成壓力。'], apjp: [-0.5, '關稅摩擦影響亞洲出口及供應鏈。'], glb: [-0.5, '局部摩擦令市場波動加劇。'], health: [0.5, '醫療屬防守性行業，在不確定環境中一般相對抗跌。'], bond: [0.5, '避險情緒升溫時，優質債券通常獲資金追捧。'], cons: [0, ''] },
+    high_tension: { us: [-1, '戰事及能源衝擊推高通脹及避險情緒。'], hk: [-1, '地緣緊張令外資避險，港股波動加劇。'], eu: [-1, '戰事及能源價格衝擊，對歐洲經濟影響最直接。'], apjp: [-1, '航運及能源成本上升，衝擊亞洲製造業及出口。'], glb: [-1, '地緣衝突推高全球避險情緒。'], health: [0.5, '醫療需求剛性，在避險環境中相對穩定。'], bond: [0.5, '避險資金傾向流入優質政府債券。'], cons: [0.5, '避險環境下保守基金提供穩定性。'] },
+  },
+  aiCapexCycle: {
+    boom: { us: [1, 'AI 算力資本開支擴張，帶動科技龍頭盈利增長。'], hk: [0.5, 'AI 應用熱潮帶動中港科技股表現。'], eu: [0, ''], apjp: [1, 'AI 帶動半導體需求，利好台、韓、日相關供應鏈。'], glb: [1, 'AI 投資熱潮支撐全球科技股盈利。'], health: [0, ''], bond: [0, ''], cons: [0, ''] },
+    consolidation: { us: [-0.5, 'AI 相關股份處於高位消化估值階段，波動或會加劇。'], hk: [0, '科技股估值消化，板塊走勢分化。'], eu: [0, ''], apjp: [-0.5, '半導體股經歷升浪後，進入庫存及估值消化期。'], glb: [-0.5, '科技權重股估值消化，指數上升動力或放緩。'], health: [0, ''], bond: [0, ''], cons: [0, ''] },
+    slowdown: { us: [-1, 'AI 資本開支放緩，科技股盈利預期面臨下調。'], hk: [-0.5, '科技股盈利預期轉弱。'], eu: [0, ''], apjp: [-1, '半導體需求放緩，亞洲科技出口受壓。'], glb: [-1, '科技盈利放緩或拖累全球指數。'], health: [0, ''], bond: [0.5, '增長放緩預期一般有利債券。'], cons: [0, ''] },
+  },
+  chinaPolicy: {
+    strong_stim: { us: [0, ''], hk: [1, '內地推出較大力度的財政及內需刺激，有利港股及中資股估值修復。'], eu: [0.5, '內地需求改善，有利歐洲出口。'], apjp: [0.5, '內地需求回暖有利亞洲區內出口。'], glb: [0, ''], health: [0, ''], bond: [0, ''], cons: [0, ''] },
+    targeted_stim: { us: [0, ''], hk: [0.5, '內地政策以溫和托底為主，港股傾向區間上落、逐步尋底。'], eu: [0, ''], apjp: [0, ''], glb: [0, ''], health: [0, ''], bond: [0, ''], cons: [0, ''] },
+    weak: { us: [0, ''], hk: [-1, '內地刺激力度不足，經濟及企業盈利復甦乏力。'], eu: [-0.5, '中國需求轉弱影響歐洲出口。'], apjp: [-0.5, '內地需求疲弱拖累區內出口。'], glb: [0, ''], health: [0, ''], bond: [0, ''], cons: [0, ''] },
+  },
+};
+const MACRO_FACTORS = {
+  us: ['rateCycle', 'aiCapexCycle', 'geopolitics'], hk: ['chinaPolicy', 'rateCycle', 'geopolitics', 'aiCapexCycle'],
+  eu: ['geopolitics', 'rateCycle', 'chinaPolicy'], apjp: ['aiCapexCycle', 'geopolitics', 'rateCycle', 'chinaPolicy'],
+  glb: ['rateCycle', 'aiCapexCycle', 'geopolitics'], health: ['geopolitics', 'rateCycle'], bond: ['rateCycle', 'geopolitics', 'aiCapexCycle'], cons: ['rateCycle'],
+};
+const MACRO_EXTRA = {
+  health: '人口老齡化帶來長期剛性醫療需求，盈利相對不受經濟週期影響。',
+  cons: '保守基金主要投資港元存款及短期債務票據，價格波動極低。',
+};
+const MACRO_WATCH = {
+  us: ['聯儲局議息及通脹數據', 'AI 龍頭企業季度業績'], hk: ['內地政策會議及刺激措施', '美元及港元拆息走勢', '中美關係'],
+  eu: ['能源價格', '歐洲央行議息', '貿易關稅'], apjp: ['半導體庫存週期', '日圓及美元匯率', '關稅及供應鏈'],
+  glb: ['聯儲局議息', '全球製造業 PMI', '科技股估值'], health: ['藥品定價政策', '利率走勢'],
+  bond: ['央行議息', '通脹數據'], cons: ['港元拆息及存款利率'],
+};
+const CLASS_NAMES = { us: '美股／北美', hk: '港股／中國', eu: '歐洲', apjp: '亞太／日本', glb: '環球股票', health: '醫療保健', bond: '債券', cons: '保守／保證', mix: '股債混合' };
+function macroClassOf(f) {
+  if (f.cat === '保守' || f.cat === '保證') return 'cons';
+  if (f.cat === '債券') return 'bond';
+  if (f.cat === '混合資產') return 'mix';
+  const r = f.region;
+  if (r === 'na') return 'us';
+  if (r === 'hk') return 'hk';
+  if (r === 'eu') return 'eu';
+  if (r === 'ap' || r === 'jp') return 'apjp';
+  if (r === 'health') return 'health';
+  return 'glb';
+}
+function classMacro(cls) {
+  let score = 0; const lines = [];
+  MACRO_FACTORS[cls].forEach(k => {
+    const fx = MACRO_FX[k][MACRO[k]][cls];
+    if (!fx) return;
+    score += fx[0];
+    if (fx[1]) lines.push({ k, s: fx[0], t: fx[1] });
+  });
+  if (MACRO_EXTRA[cls]) lines.push({ k: '_', s: 0, t: MACRO_EXTRA[cls] });
+  return { score, lines, watch: MACRO_WATCH[cls] };
+}
+function macroView(f) {
+  const cls = macroClassOf(f);
+  if (cls !== 'mix') return { cls, ...classMacro(cls) };
+  const w = /age\s*65|stable|retirement|conservative|capital/i.test(f.name) ? 0.2 : /growth|aggressive/i.test(f.name) ? 0.8 : 0.6;
+  const eq = classMacro('glb'), bd = classMacro('bond');
+  const lines = [
+    ...eq.lines.slice(0, 2).map(l => ({ ...l, t: `股票部分（約 ${Math.round(w * 10)} 成）：${l.t}` })),
+    ...bd.lines.slice(0, 1).map(l => ({ ...l, t: `債券部分（約 ${Math.round((1 - w) * 10)} 成）：${l.t}` })),
+  ];
+  return { cls, score: eq.score * w + bd.score * (1 - w), lines, watch: [...new Set([...eq.watch.slice(0, 1), ...bd.watch])] };
+}
+const tiltOf = s => s >= 0.75 ? { k: 'up', t: '🌤️ 宏觀順風', c: 'up' } : s <= -0.75 ? { k: 'down', t: '🌧️ 宏觀逆風', c: 'down' } : { k: 'flat', t: '⛅ 宏觀中性', c: 'warn' };
+
+/* ================= 技術分析白話體檢 ================= */
+function techView(t) {
+  if (!t) return { chips: [], text: '歷史數據不足，暫未能計算技術指標。', note: '' };
+  const chips = [];
+  if (t.cross) chips.push(t.cross.state === 'GOLDEN_CROSS' ? ['g', `${t.cross.recent ? '剛出現' : ''}黃金交叉（${t.cross.label}多頭排列）`]
+    : t.cross.state === 'DEATH_CROSS' ? ['r', `${t.cross.recent ? '剛出現' : ''}死亡交叉（${t.cross.label}空頭排列）`] : ['y', `均線糾纏（${t.cross.label}）`]);
+  if (t.rsi) chips.push([t.rsi.state === 'OVERBOUGHT' ? 'r' : t.rsi.state === 'OVERSOLD' ? 'g' : '', `RSI ${t.rsi.value.toFixed(0)}${t.rsi.state === 'OVERBOUGHT' ? '（超買）' : t.rsi.state === 'OVERSOLD' ? '（超賣）' : ''}`]);
+  if (t.macd) chips.push(t.macd.div === 'BULL_DIV' ? ['g', 'MACD 底背馳'] : t.macd.div === 'BEAR_DIV' ? ['r', 'MACD 頂背馳'] : [t.macd.dir === 'UP' ? 'g' : 'r', `MACD 柱${t.macd.dir === 'UP' ? '回升' : '回落'}（${t.macd.above ? '零軸上' : '零軸下'}）`]);
+  if (t.boll) chips.push([t.boll.state === 'UPPER' ? 'r' : t.boll.state === 'LOWER' ? 'g' : '', t.boll.state === 'UPPER' ? '觸及布林上軌' : t.boll.state === 'LOWER' ? '跌穿布林下軌' : `布林 %B ${t.boll.pctB.toFixed(2)}`]);
+  if (t.boll && t.boll.squeeze) chips.push(['y', '布林通道收窄']);
+  const cs = t.cross?.state, div = t.macd?.div, dir = t.macd?.dir, rsi = t.rsi?.state, bb = t.boll?.state;
+  let text;
+  if (cs === 'GOLDEN_CROSS' && div === 'BULL_DIV') text = '黃金交叉配合 MACD 底背馳 → 技術結構由弱轉強，跌勢已見喘定，或處於中線升浪起步階段。';
+  else if (rsi === 'OVERBOUGHT' && bb === 'UPPER') text = 'RSI 超買並觸及布林上軌 → 長線趨勢雖強，但短線過熱。強積金轉換一般需數個工作天完成，現階段追高的短期回吐風險較高，部分成員會等待回調至均線附近再部署。';
+  else if (rsi === 'OVERSOLD' && bb === 'LOWER') text = 'RSI 超賣並跌穿布林下軌 → 短線跌勢過急，技術上有反彈機會，但仍需待重上均線才可確認止跌。';
+  else if (cs === 'DEATH_CROSS' && div === 'BEAR_DIV') text = '死亡交叉配合 MACD 頂背馳 → 升勢動能衰竭，中線結構轉弱，下行風險升溫。';
+  else if (div === 'BULL_DIV') text = 'MACD 底背馳 → 價格雖創新低，但下跌動能明顯減弱，留意是否開始築底。';
+  else if (div === 'BEAR_DIV') text = 'MACD 頂背馳 → 價格雖創新高，但上升動能減弱，留意升勢會否見頂。';
+  else if (cs === 'GOLDEN_CROSS') text = dir === 'UP' ? '均線多頭排列且動能向上 → 中線升勢結構完好。' : '均線多頭排列但動能放緩 → 升勢或進入整固階段。';
+  else if (cs === 'DEATH_CROSS') text = dir === 'UP' ? '均線空頭排列，但下跌動能開始收窄 → 留意是否出現止跌訊號。' : '均線空頭排列且動能向下 → 中線結構偏弱。';
+  else text = '均線糾纏、方向未明 → 處於整固期，待突破後再確認方向。';
+  if (rsi === 'OVERBOUGHT' && bb !== 'UPPER') text += ' 另 RSI 已進入超買區，短線或有回吐。';
+  if (rsi === 'OVERSOLD' && bb !== 'LOWER') text += ' 另 RSI 已進入超賣區，短線有技術反彈機會。';
+  if (t.boll && t.boll.squeeze) text += ' 布林通道收窄、波幅處於低位，往往是變盤前夕，留意突破方向。';
+  return { chips, text, note: t.frame === 'W' ? '以每日／週線數據計算' : '以月線數據計算（每日數據累積滿約 10 個月後會自動改用週線）' };
+}
+
+/* ================= 量化依據、推演、收費與替代 ================= */
+function quantReason(f) {
+  const s = f.sig, P = v => `<b class="${clsPct(v)}">${fmtPct1(v)}</b>`;
+  let t;
+  if (s.code === 'SAFE') t = `屬${f.cat}類基金，主要作避險及資金停泊用途；近 1 年回報 ${P(f.y1)}。`;
+  else if (s.code === 'NA') t = '歷史數據不足 8 個月，暫未能判斷長線趨勢。';
+  else if (s.code === 'RISING') t = `近 3 個月升幅 ${P(f.mom3)} 已超越過去半年的平均速度（半年 ${P(f.mom6)}），10 個月線向上，價格高於牛熊線 ${P(s.dev)}。`;
+  else if (s.code === 'BULL') t = `價格高於 10 個月牛熊線 ${P(s.dev)}，處於穩定上升軌道；近 6 個月 ${P(f.mom6)}。`;
+  else if (s.code === 'FADING') t = `雖然仍高於 10 個月線 ${P(s.dev)}，但已從 1 年高點回落 ${P(s.dd)}${f.mom3 != null && f.mom3 < -0.02 ? `，近 3 個月更轉跌 ${P(f.mom3)}` : ''}，上升動能轉弱。`;
+  else if (s.code === 'BEAR') t = `價格已跌穿 10 個月牛熊線 ${P(s.dev)}（-2% 為轉弱觸發位），距 1 年高點 ${P(s.dd)}，近 6 個月 ${P(f.mom6)}。`;
+  else t = `價格在 10 個月線附近徘徊（偏離 ${P(s.dev)}），近 3 個月 ${P(f.mom3)}，未有明確方向。`;
+  if (f.bench.type === 'self') t += ` 此基金本身即為${f.bench.label}。`;
+  else if (f.a1 != null) t += ` 近 1 年${f.a1 >= 0 ? '跑贏' : '跑輸'}對應大市基準（${esc(f.bench.label)}）${P(f.a1)}。`;
+  else if (f.a6 != null) t += ` 近 6 個月${f.a6 >= 0 ? '跑贏' : '跑輸'}對應大市基準（${esc(f.bench.label)}）${P(f.a6)}。`;
+  return t;
+}
+function outlookText(f, tilt, t) {
+  const c = f.sig.code;
+  if (c === 'SAFE') return f.cat === '保證' ? '保證基金回報主要取決於保證條款及息率環境，未來 1–3 個月預期平穩；留意提早轉出或不符合保證條件可能失去保證。' : '保守基金主要受港元息率影響，未來 1–3 個月回報預期平穩，波動極低。';
+  if (c === 'NA') return '數據不足，未能作走勢推演。';
+  const g = c === 'RISING' || c === 'BULL' ? 'strong' : c === 'WARN' ? 'warn' : 'weak';
+  const M = {
+    strong: { up: '技術及宏觀因素同向，升勢較大機會延續；主要風險為短線過熱後的技術調整。', flat: '升勢有望維持，但升幅或較過去數月放緩，走勢可能轉為反覆向上。', down: '技術走勢仍強，但宏觀逆風可能令升勢放緩、波動加劇，需留意會否跌穿 10 個月線。' },
+    warn: { up: '在均線附近整固，宏觀順風下有機會重拾升勢，關鍵在能否企穩 10 個月線 +2% 以上。', flat: '以橫行整固為主，方向未明，待突破或跌穿均線後再確認趨勢。', down: '整固期間遇上宏觀逆風，下試支持的風險較高。' },
+    weak: { up: '短期仍處調整，但宏觀因素轉向有利，有機會逐步築底；需見重上 10 個月線方可確認轉勢。', flat: '跌勢未見明確止跌訊號，或需較長時間築底。', down: '技術及宏觀同步偏弱，下行風險較高；風險承受能力較低的成員，通常會留意保守類資產。' },
+  };
+  let s = '基本情景：' + M[g][tilt.k];
+  if (t?.rsi?.state === 'OVERBOUGHT') s += ' 短線超買，回吐風險較高。';
+  if (t?.rsi?.state === 'OVERSOLD') s += ' 短線超賣，有技術反彈機會。';
+  if (t?.macd?.div === 'BULL_DIV') s += ' 底背馳顯示跌勢動能減弱。';
+  if (t?.macd?.div === 'BEAR_DIV') s += ' 頂背馳顯示升勢動能減弱。';
+  return s;
+}
+const isTrackerFund = f => /index|tracker|tracking/i.test(f.name);
+function feeText(f) {
+  if (/core\s*accumulation|age\s*65/i.test(f.name)) return 'DIS 預設投資策略基金：法例規定管理費上限為每年 0.75%，另加每年 0.2% 實付開支上限，屬收費最低的類別之一。';
+  if (f.cat === '保守') return '保守基金：法例規定只可在回報超過訂明儲蓄利率時扣除收費，長線回報主要貼近存款息率。';
+  if (f.cat === '保證') return '保證基金：保證成本已反映在收費中，收費一般較高；長線回報通常偏低。';
+  let t = isTrackerFund(f) ? '指數追蹤基金：收費一般較主動型基金低，長線複利損耗較少。'
+    : '主動管理基金：收費一般高於指數基金。以每年多付 1% 收費計，20 年後結餘約少 18%（0.99²⁰ ≈ 0.82）。';
+  const b = f.bench;
+  if (!isTrackerFund(f) && b.type === 'fund' && b.scope === '同計劃' && isTrackerFund(b.fund) && f.a1 != null) {
+    if (f.a1 <= -ALPHA_TH) t += ` <b class="down">近 1 年跑輸同公司低收費指數基金【${esc(b.fund.zh || b.fund.name)}】${fmtPct1(f.a1)}，性價比不及同公司指數基金。</b>`;
+    else if (f.a1 >= ALPHA_TH) t += ` 近 1 年跑贏同公司指數基金【${esc(b.fund.zh || b.fund.name)}】${fmtPct1(f.a1)}，主動管理暫時體現價值。`;
+  }
+  return t;
+}
+const fScore = f => (providerFilter === 'all' ? f.scA?.score : f.scP?.score) ?? -1;
+function bestRotation(f) {
+  const same = FUNDS.filter(g => g.provider === f.provider && g !== f && g.sig.code !== 'SAFE');
+  const pick = code => same.filter(g => g.sig.code === code).sort((a, b) => (b.scP?.score ?? 0) - (a.scP?.score ?? 0))[0];
+  return pick('RISING') || pick('BULL');
+}
+function sameClassAlt(f) {
+  return FUNDS.filter(g => g.provider === f.provider && g !== f && g.cat === f.cat && (f.cat !== '股票' || regionGroup(g.region) === regionGroup(f.region))
+    && (g.sig.code === 'RISING' || g.sig.code === 'BULL') && (g.scP?.score ?? 0) >= (f.scP?.score ?? 0) + 15)
+    .sort((a, b) => (b.scP?.score ?? 0) - (a.scP?.score ?? 0))[0];
+}
+function altHtml(f) {
+  const nm = g => `【${esc(g.zh || g.name)}】`;
+  const perf = g => `6月 ${fmtPct1(g.mom6)}${g.a6 != null && g.bench.type !== 'self' ? `，${g.a6 >= ALPHA_TH ? '強於大市' : g.a6 <= -ALPHA_TH ? '弱於大市' : '貼近大市'} ${fmtPct1(g.a6)}` : ''}`;
+  const out = [];
+  if (f.sig.code === 'BEAR' || f.sig.code === 'FADING') {
+    const c = consOf(f.provider);
+    if (c && c !== f) out.push(`🛡️ <b>防守避險配對：</b>同公司${nm(c)}（近 1 年 ${fmtPct1(c.y1)}），風險厭惡型成員在跌浪中通常會考慮暫時轉入以減低波動。`);
+    const r = bestRotation(f);
+    if (r) out.push(`🚀 <b>強勢輪動參考：</b>同公司目前排名最高的${r.sig.code === 'RISING' ? '加速轉強' : '穩步強勢'}基金為${nm(r)}（${perf(r)}）。`);
+  } else if (f.sig.code !== 'SAFE') {
+    const a = sameClassAlt(f);
+    if (a) out.push(`🔄 <b>同類較強選擇：</b>同公司同類別的${nm(a)}評分較高（${perf(a)}），可作比較參考。`);
+  }
+  return out.length ? `<div class="alt-box">${out.join('<br>')}</div>` : '';
+}
+
+/* ================= 模組三：分析卡片 ================= */
+let anFilter = 'all', anShowAll = false;
+const SRC_TAG = { auto: '🤖', manual: '✍️', previous: '⏳' };
+function renderMacroStrip() {
+  const el = document.getElementById('macroStrip');
+  const src = k => MACRO_META.sources[k] || (MACRO_META.mode === 'auto' ? 'auto' : MACRO_SRC === 'file' ? 'manual' : '');
+  const modeTxt = MACRO_SRC !== 'file' ? '使用預設宏觀情境' : MACRO_META.mode === 'auto' ? `🤖 市場數據自動判斷 · ${esc(MACRO.updated || '—')}` : `✍️ 手動設定 · ${esc(MACRO.updated || '—')}`;
+  const ev = Object.keys(MACRO_LABELS).filter(k => MACRO_META.evidence[k]);
+  el.innerHTML = Object.keys(MACRO_LABELS).map(k => `<span title="${esc(MACRO_META.evidence[k] || '')}">${SRC_TAG[src(k)] || ''}${MACRO_LABELS[k]._}：<b>${MACRO_LABELS[k][MACRO[k]]}</b></span>`).join('') +
+    `<span>${modeTxt}</span>` +
+    (ev.length ? `<details style="flex-basis:100%;"><summary style="font-size:.74rem;">📊 宏觀判斷依據（🤖 自動 ✍️ 手動 ⏳ 數據暫缺沿用上次）</summary><ul style="margin:4px 0 0 18px;color:var(--muted);line-height:1.6;">${ev.map(k => `<li><b style="color:var(--text)">${SRC_TAG[src(k)] || ''}${MACRO_LABELS[k]._}（${MACRO_LABELS[k][MACRO[k]]}）</b>：${esc(MACRO_META.evidence[k])}${src(k) === 'manual' ? '（已被手動覆蓋，以上為自動判斷參考）' : ''}</li>`).join('')}</ul></details>` : '');
+}
+function renderAnalysis(pool) {
+  renderMacroStrip();
+  const base = visibleRows(pool);
+  const up = base.filter(f => f.sig.code === 'RISING' || f.sig.code === 'BULL'), dn = base.filter(f => f.sig.code === 'FADING' || f.sig.code === 'BEAR');
+  document.getElementById('anFilter').innerHTML = [['all', `全部 ${base.length}`], ['up', `🚀🟢 正在轉強 ${up.length}`], ['down', `⚠️🔴 轉差與轉弱 ${dn.length}`]]
+    .map(([k, l]) => `<button class="chip sub ${k === anFilter ? 'active' : ''}" data-anf="${k}">${l}</button>`).join('');
+  document.querySelectorAll('[data-anf]').forEach(b => b.onclick = () => { anFilter = b.dataset.anf; anShowAll = false; renderAnalysis(pool); });
+  const rows = (anFilter === 'up' ? up : anFilter === 'down' ? dn : base).slice()
+    .sort((a, b) => (a.sig.code === 'SAFE') - (b.sig.code === 'SAFE') || fScore(b) - fScore(a));
+  const LIMIT = 8, shown = anShowAll ? rows : rows.slice(0, LIMIT);
+  document.getElementById('anList').innerHTML = (shown.length ? shown.map((f, i) => anCard(f, i < 2)).join('') : '<div class="hint">此篩選條件下沒有基金</div>') +
+    (rows.length > LIMIT ? `<button class="btn-action cyan" id="anMore" style="justify-self:center;">${anShowAll ? '收起' : `顯示全部 ${rows.length} 隻`}</button>` : '');
+  const more = document.getElementById('anMore');
+  if (more) more.onclick = () => { anShowAll = !anShowAll; renderAnalysis(pool); };
+  document.querySelectorAll('[data-anchart]').forEach(b => b.onclick = ev => {
+    ev.preventDefault(); const k = b.dataset.anchart;
+    if (!selected.includes(k)) { if (selected.length >= 5) selected.pop(); selected.unshift(k); }
+    kFundKey = k; saveSelected(); refreshSelection();
+    document.getElementById('chartPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+function anCard(f, open) {
+  const mv = macroView(f), tilt = tiltOf(mv.score), tv = techView(f.tech);
+  const sc = providerFilter === 'all' ? f.scA : f.scP;
+  const outlook = outlookText(f, tilt, f.tech);
+  const sma = f.pts[f.pts.length - 1].sma;
+  const alphaTag = f.bench.type === 'self' ? `<span class="ab a-bench">${f.bench.label}</span>` : (f.a1 != null ? alphaBadge(f.a1, '1年') : alphaBadge(f.a6, '6月'));
+  return `<details class="an-card" ${open ? 'open' : ''}>
+    <summary>
+      <div class="an-top"><div class="an-name">${providerFilter === 'all' ? `<span class="ptag">${esc(f.providerName)}</span>` : ''}${esc(f.zh || f.name)}<small>${esc(f.name)} · 至 ${fmtDate(f.lastD)}</small></div>
+        <div class="an-score">${sc ? `<b class="${scCls(sc.score)}">${Math.round(sc.score)}</b>${providerFilter === 'all' ? '全港' : '公司'}評分` : ''}</div></div>
+      <div class="an-tags"><span class="badge ${f.sig.cls}">${f.sig.label}</span>${alphaTag}${shadowBadge(f)}<span class="tchip ${tilt.k === 'up' ? 'g' : tilt.k === 'down' ? 'r' : 'y'}">${tilt.t}</span></div>
+      <div class="an-verdict">${outlook.replace('基本情景：', '📌 ')}</div>
+    </summary>
+    <div class="an-body">
+      <div class="an-sec"><h4>📏 轉勢量化依據</h4><p>${quantReason(f)}</p></div>
+      <div class="an-sec"><h4>📡 技術分析多維體檢</h4>
+        <div class="tchips">${tv.chips.map(([c, t]) => `<span class="tchip ${c}">${t}</span>`).join('')}</div>
+        <p>${tv.text}</p>${tv.note ? `<div class="hint" style="font-size:.7rem;">${tv.note}</div>` : ''}</div>
+      <div class="an-sec"><h4>🌍 未來 1–3 個月走勢推演（${CLASS_NAMES[mv.cls]} · <span class="tilt ${tilt.c}">${tilt.t}</span>）</h4>
+        <ul>${mv.lines.map(l => `<li>${l.s > 0 ? '🟢' : l.s < 0 ? '🔴' : '⚪'} ${l.t}</li>`).join('')}</ul>
+        <p style="margin-top:5px;">${outlook}</p>
+        ${sma && f.sig.code !== 'SAFE' ? `<div class="hint" style="font-size:.74rem;margin-top:3px;">📍 關鍵價位：10 個月線 ${sma.toFixed(4)}；長線轉弱觸發位 ${(sma * 0.98).toFixed(4)}；穩步強勢確認位 ${(sma * 1.02).toFixed(4)}（現價 ${f.pts[f.pts.length - 1].v.toFixed(4)}）</div>` : ''}
+        <div class="hint" style="font-size:.74rem;">👀 觀察重點：${mv.watch.join('、')}</div></div>
+      <div class="an-sec"><h4>🛡️ 收費性價比與同公司替代方案</h4><p>${feeText(f)}</p>${altHtml(f)}</div>
+      <div><button class="btn-action cyan" data-anchart="${f.key}" style="font-size:.74rem;">📈 在走勢圖查看</button></div>
+    </div>
+  </details>`;
+}
+
+/* ================= 公用：提示、複製、下載 ================= */
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+async function copyText(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); toast(okMsg); return; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('未能自動複製，請手動複製'); }
+  ta.remove();
+}
+function download(name, content, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const todayHK = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+
+/* ================= 兩層介面：路由 ================= */
+let view = 'home', AVAIL = [];
+function route() {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  if (h && (h === 'all' || AVAIL.includes(h))) enterCompany(h); else showHome();
+}
+window.addEventListener('hashchange', () => { if (FUNDS.length) route(); });
+function goCompany(id) { if (location.hash === '#/' + id) route(); else location.hash = '/' + id; }
+function goHome() { history.pushState('', document.title, location.pathname + location.search); route(); }
+function showHome() {
+  view = 'home';
+  document.getElementById('homeView').style.display = '';
+  document.getElementById('companyView').style.display = 'none';
+  buildProviderGrid();
+  renderPortfolio(FUNDS.filter(f => holdings[f.key] > 0 || targets[f.key] > 0));
+}
+function enterCompany(id) {
+  const changed = view !== 'company' || providerFilter !== id;
+  providerFilter = id; view = 'company';
+  if (changed) {
+    sigFilter = null; catFilter = '全部'; regionFilter = 'all'; anFilter = 'all'; anShowAll = false; barShowAll = false; kFundKey = null;
+    if (sortKey === 'scP' || sortKey === 'scA') sortKey = id === 'all' ? 'scA' : 'scP';
+    const pool = getFilteredFunds();
+    selected = pool.filter(f => f.sig.code !== 'SAFE' && f.sig.code !== 'NA').sort((a, b) => b.sig.score - a.sig.score).slice(0, 3).map(f => f.key);
+    saveSelected();
+  }
+  document.getElementById('homeView').style.display = 'none';
+  document.getElementById('companyView').style.display = '';
+  renderCompany();
+  if (changed) document.getElementById('companyView').scrollIntoView({ behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto', block: 'start' });
+}
+document.getElementById('btnBack').onclick = goHome;
+function renderCompany() {
+  const pool = getFilteredFunds();
+  document.getElementById('cvTitle').textContent = providerFilter === 'all' ? '🌐 跨公司全港總覽' : `🏢 ${PROVIDERS[providerFilter] || providerFilter}`;
+  renderPulse(pool);
+  renderTop5(pool);
+  buildCatChips(pool);
+  renderBars(pool);
+  renderTable(pool);
+  renderChart();
+  renderAnalysis(pool);
+  renderShadowPanel(pool);
+  renderPortfolio(pool);
+}
+function refreshSelection() {
+  const pool = getFilteredFunds();
+  renderBars(pool); renderTable(pool); renderChart();
+}
+function applyFilters() {
+  const pool = getFilteredFunds();
+  renderBars(pool); renderTable(pool); renderAnalysis(pool);
+}
+
+/* ================= 第一層：11 大公司網格 ================= */
+const isStrong = f => f.sig.code === 'RISING' || f.sig.code === 'BULL';
+function gridCell(id) {
+  const fs = id === 'all' ? FUNDS : FUNDS.filter(f => f.provider === id);
+  if (!fs.length) return `<div class="pcell off"><div class="pn">${esc(PROVIDERS[id] || id)}</div><div class="pc">暫無數據</div><div></div></div>`;
+  const strong = fs.filter(isStrong).length;
+  const best = fs.filter(f => f.sig.code !== 'SAFE' && f.mom6 != null).sort((a, b) => b.sig.score - a.sig.score)[0];
+  const last = fs.reduce((m, f) => f.lastD > m ? f.lastD : m, '');
+  const daily = fs.some(f => f.isDailyFeed);
+  const short = f => (f.zh || f.name).replace(/基金$/, '');
+  return `<button class="pcell ${id === 'all' ? 'all' : ''}" data-goto="${id}">
+    <div class="pn">${id === 'all' ? '🌐 跨公司全港總覽' : esc(PROVIDERS[id] || id)}</div>
+    <div class="pc">共 ${fs.length} 隻 · <b>${strong} 隻強勢</b></div>
+    <div class="pb">${best ? `最強：${id === 'all' ? esc(best.providerName) + ' ' : ''}<b>${esc(short(best))}</b> <span class="${clsPct(best.mom6)}">${fmtPct1(best.mom6)}</span>` : '—'}</div>
+    <div class="pd">${id === 'all' ? `${AVAIL.length} 間受託人` : `數據至 ${fmtDate(last)}（${daily ? '每日' : '每月'}）`}</div>
+  </button>`;
+}
+function buildProviderGrid() {
+  const ids = [...Object.keys(PROVIDERS), ...AVAIL.filter(id => !PROVIDERS[id])];
+  document.getElementById('providerGrid').innerHTML = ids.map(gridCell).join('') + gridCell('all');
+  document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => goCompany(b.dataset.goto));
+}
+
+/* ================= 模組一：橫向長條圖 ================= */
+let barPeriod = 'mom6', barShowAll = false;
+const BAR_LABEL = { mom3: '3個月回報', mom6: '6個月回報', y1: '1年回報', dev: '偏離10月牛熊線' };
+document.querySelectorAll('#barSeg .seg-btn').forEach(b => b.onclick = () => {
+  barPeriod = b.dataset.bp;
+  document.querySelectorAll('#barSeg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderBars(getFilteredFunds());
+});
+const sigIcon = f => ({ RISING: '🚀', BULL: '🟢', FADING: '⚠️', BEAR: '🔴', WARN: '🟡', SAFE: '🛡️', NA: '·' }[f.sig.code] || '');
+function renderBars(pool) {
+  const note = document.getElementById('barNote');
+  note.innerHTML = sigFilter ? `<div class="filter-note">🔎 訊號篩選：${sigFilter.map(c => SIG_NAMES[c] || c).join(' / ')} <button id="clrSig2">✕ 清除</button></div>` : '';
+  if (sigFilter) document.getElementById('clrSig2').onclick = () => { sigFilter = null; applyFilters(); };
+  const val = f => barPeriod === 'dev' ? f.sig.dev : f[barPeriod];
+  const rows = visibleRows(pool).map(f => ({ f, v: val(f) }));
+  const ok = rows.filter(r => r.v != null && isFinite(r.v)).sort((a, b) => b.v - a.v), na = rows.filter(r => r.v == null || !isFinite(r.v));
+  const maxPos = Math.max(0, ...ok.map(r => r.v)), maxNeg = Math.max(0, ...ok.map(r => -r.v)), tot = maxPos + maxNeg || 1;
+  const zero = maxNeg / tot * 100;
+  const LIMIT = 25, list = barShowAll ? ok : ok.slice(0, LIMIT);
+  const alphaFor = f => {
+    if (barPeriod === 'dev') return `<span class="badge ${f.sig.cls}" style="font-size:.64rem;padding:0 6px;">${f.sig.label}</span>`;
+    if (f.bench.type === 'self') return '<span class="ab a-bench">基準</span>';
+    return alphaBadge(barPeriod === 'y1' ? f.a1 : f.a6, '');
+  };
+  document.getElementById('bars').innerHTML = (list.length ? list.map(({ f, v }) => {
+    const si = selected.indexOf(f.key);
+    const w = Math.abs(v) / tot * 100, left = v >= 0 ? zero : zero - w;
+    return `<div class="bar-row ${si >= 0 ? 'sel' : ''}" data-bkey="${f.key}" title="${esc(f.name)}">
+      <div class="bar-name"><span class="dot" ${si >= 0 ? `style="background:${SERIES_COLORS[si]};border-color:${SERIES_COLORS[si]}"` : ''}></span><span>${sigIcon(f)}</span><span class="nm">${providerFilter === 'all' ? `<span class="ptag">${esc(f.providerName)}</span>` : ''}${esc(f.zh || f.name)}</span></div>
+      <div class="bar-track"><div class="bar-zero" style="left:${zero.toFixed(2)}%"></div><div class="bar-fill ${v >= 0 ? 'pos' : 'neg'}" style="left:${left.toFixed(2)}%;width:${Math.max(0.4, w).toFixed(2)}%"></div></div>
+      <div class="bar-val"><b class="${clsPct(v)}">${fmtPct(v)}</b>${alphaFor(f)}</div>
+    </div>`;
+  }).join('') : '<div class="hint">此篩選條件下沒有基金</div>') +
+    (ok.length > LIMIT ? `<button class="btn-action cyan" id="barMore" style="justify-self:center;margin-top:6px;">${barShowAll ? '收起' : `顯示全部 ${ok.length} 隻`}</button>` : '') +
+    (na.length ? `<div class="hint" style="font-size:.72rem;margin-top:4px;">數據不足未能排名：${na.slice(0, 6).map(r => esc(r.f.zh || r.f.name)).join('、')}${na.length > 6 ? ` 等 ${na.length} 隻` : ''}</div>` : '');
+  document.querySelectorAll('[data-bkey]').forEach(el => el.onclick = () => toggleSelect(el.dataset.bkey));
+  const more = document.getElementById('barMore');
+  if (more) more.onclick = () => { barShowAll = !barShowAll; renderBars(pool); };
+}
+
+/* ================= 置頂組合：白話健康橫幅 ================= */
+function weakReason(f) {
+  if (f.sig.code === 'BEAR') return '長線轉弱';
+  if (f.sig.code === 'FADING') return '動能轉差';
+  const a = f.a1 ?? f.a6;
+  if (f.bench.type !== 'self' && a != null && a <= -ALPHA_TH) return `弱於大市 ${fmtPct1(a)}`;
+  return null;
+}
+function portfolioAlt(f) {
+  const cands = FUNDS.filter(g => g.provider === f.provider && g !== f && isStrong(g) && !weakReason(g));
+  const sameCls = cands.filter(g => g.cat === f.cat && (f.cat !== '股票' || regionGroup(g.region) === regionGroup(f.region)));
+  const sameCat = cands.filter(g => g.cat === f.cat);
+  const by = arr => arr.sort((a, b) => (b.scP?.score ?? 0) - (a.scP?.score ?? 0))[0];
+  const a = by(sameCls); if (a) return { f: a, label: '同類替代' };
+  const b = by(sameCat); if (b) return { f: b, label: `其他${f.cat}基金` };
+  const c = by(cands.filter(g => g.cat !== '保守' && g.cat !== '保證'));
+  return c ? { f: c, label: '其他強勢基金' } : null;
+}
+function portfolioState() {
+  const items = FUNDS.filter(f => holdings[f.key] > 0).map(f => ({ f, val: holdings[f.key] * f.pts[f.pts.length - 1].v }));
+  const total = items.reduce((a, b) => a + b.val, 0);
+  const weak = items.filter(it => weakReason(it.f)).sort((a, b) => b.val - a.val);
+  return { items, total, weak, weakVal: weak.reduce((a, b) => a + b.val, 0) };
+}
+function bannerHtml(plain) {
+  const st = portfolioState();
+  const strip = h => plain ? h.replace(/<[^>]+>/g, '') : h;
+  if (!st.total) return strip('<div class="banner empty">尚未輸入持倉：進入你的強積金公司 → 展開下方「✏️ 輸入持有單位」，即可獲得白話健康診斷。</div>');
+  if (!st.weak.length) return strip(`<div class="banner ok">✅ <b>組合狀態健康：</b>你持有的基金全數處於強勢或平穩區，可繼續持有並維持每月新供款。</div>`);
+  const pct = Math.round(st.weakVal / st.total * 100);
+  const names = st.weak.slice(0, 3).map(it => `【${esc(it.f.zh || it.f.name)}】（${weakReason(it.f)}）`).join('、');
+  const main = st.weak[0].f, altR = portfolioAlt(main), alt = altR?.f;
+  const altTxt = alt ? ` 同公司目前表現較佳的${altR.label}為<b>【${esc(alt.zh || alt.name)}（${alt.a6 != null && alt.bench.type !== 'self' && alt.a6 >= ALPHA_TH ? `強於大市 ${fmtPct1(alt.a6)}` : `6月 ${fmtPct1(alt.mom6)}`}）】</b>${altR.label === '同類替代' ? '' : '（同公司暫無同地區的強勢基金）'}。` : '';
+  return strip(`<div class="banner risk">⚠️ <b>風險提示：</b>你組合中有 <b>${pct}%</b> 資產（如${names}${st.weak.length > 3 ? ` 等 ${st.weak.length} 隻` : ''}）已轉弱或跑輸大市。${altTxt}</div>`);
+}
+
+/* ================= 專屬連結、日曆、報告、CSV ================= */
+function mostHeldProvider() {
+  const m = {}; FUNDS.forEach(f => { if (holdings[f.key] > 0) m[f.provider] = (m[f.provider] || 0) + holdings[f.key] * f.pts[f.pts.length - 1].v; });
+  return Object.entries(m).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+}
+function shareUrl() {
+  const enc = obj => Object.entries(obj).filter(([k, v]) => v > 0 && /^[a-z0-9_]+$/.test(k)).map(([k, v]) => `${k}:${+v}`).join(',');
+  const u = enc(holdings), t = enc(targets);
+  const p = view === 'company' && providerFilter !== 'all' ? providerFilter : mostHeldProvider();
+  const q = [p && `p=${p}`, u && `u=${u}`, t && `t=${t}`].filter(Boolean).join('&');
+  return location.origin + location.pathname + (q ? '?' + q : '') + (p ? `#/${p}` : '');
+}
+function readShareParams() {
+  const qs = new URLSearchParams(location.search);
+  const parse = str => Object.fromEntries((str || '').split(',').map(x => x.split(':')).filter(([k, v]) => /^[a-z0-9_]+$/.test(k || '') && +v > 0).map(([k, v]) => [k, +v]));
+  let restored = false;
+  if (qs.get('u')) { holdings = parse(qs.get('u')); restored = true; }
+  if (qs.get('t')) { targets = parse(qs.get('t')); restored = true; }
+  if (restored) {
+    try { localStorage.setItem('mpf_units_v2', JSON.stringify(holdings)); localStorage.setItem('mpf_targets_v2', JSON.stringify(targets)); } catch (e) {}
+  }
+  const p = qs.get('p');
+  if (qs.toString()) history.replaceState('', document.title, location.pathname + (location.hash || (p ? `#/${p}` : '')));
+  return restored;
+}
+document.getElementById('btnShareLink').onclick = () => {
+  if (!Object.values(holdings).some(v => v > 0)) { toast('請先輸入持有單位'); return; }
+  copyText(shareUrl(), '✅ 已複製專屬持倉連結（請自行保管，連結內含持倉單位）');
+};
+document.getElementById('btnIcs').onclick = () => {
+  const d = new Date(Date.now() + 90 * DAY), d2 = new Date(d.getTime() + DAY);
+  const ymd = x => x.toISOString().slice(0, 10).replace(/-/g, '');
+  const url = shareUrl();
+  const escIcs = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const fold = line => { const out = []; let s = line; while (s.length > 70) { out.push(s.slice(0, 70)); s = ' ' + s.slice(70); } out.push(s); return out.join('\r\n'); };
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MPF Radar//ZH-HK', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    `UID:mpf-radar-${Date.now()}@mpf-radar`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+    `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(d2)}`,
+    `SUMMARY:${escIcs('📡 強積金雷達：每季組合檢視')}`,
+    `DESCRIPTION:${escIcs('打開專屬連結檢視持倉、轉勢訊號及再平衡建議：\n' + url)}`, `URL:${url}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escIcs('檢視強積金組合')}`, 'TRIGGER:PT9H', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'];
+  download('mpf-radar-quarterly-review.ics', lines.map(fold).join('\r\n') + '\r\n', 'text/calendar;charset=utf-8');
+  toast(`📅 已下載日曆提醒（${fmtDate(d.toISOString().slice(0, 10))}）`);
+};
+function reportText() {
+  const st = portfolioState();
+  const L = [`📡 強積金雷達 MPF Radar 診斷報告（${fmtDate(todayHK())}）`, ''];
+  if (st.total) {
+    L.push(`組合總值：${money(st.total)}`, bannerHtml(true).trim(), '', '持倉：');
+    st.items.sort((a, b) => b.val - a.val).forEach(({ f, val }) => {
+      const a = f.bench.type === 'self' ? '大市基準' : (f.a1 ?? f.a6) != null ? `${(f.a1 ?? f.a6) >= 0 ? '強於' : '弱於'}大市 ${fmtPct1(f.a1 ?? f.a6)}` : '';
+      L.push(`• [${f.providerName}] ${f.zh || f.name}：${f.sig.label}｜6月 ${fmtPct1(f.mom6)}${a ? '｜' + a : ''}｜佔 ${(val / st.total * 100).toFixed(0)}%`);
+    });
+  } else L.push('（尚未輸入持倉）');
+  L.push('', `宏觀情境：${Object.keys(MACRO_LABELS).map(k => `${MACRO_LABELS[k]._} ${MACRO_LABELS[k][MACRO[k]]}`).join('｜')}`);
+  if (st.total) L.push('', `專屬連結：${shareUrl()}`);
+  L.push('', '⚠️ 以上為量化數據整理及情景分析，僅供參考，不構成投資建議。');
+  return L.join('\n');
+}
+document.getElementById('btnReport').onclick = () => copyText(reportText(), '📋 已複製今日診斷報告');
+document.getElementById('btnCsv').onclick = () => {
+  const pool = getFilteredFunds();
+  const pc = v => v == null || !isFinite(v) ? '' : (v * 100).toFixed(2);
+  const head = ['受託人', '基金（中文）', 'Fund', '最新日期', '最新價格', '轉勢訊號', '3個月%', '6個月%', '1年%', '偏離10月線%', '距1年高點%', '6月Alpha%', '1年Alpha%', '大市基準',
+    '公司評分', '全港評分', '年化波幅%', '風險回報比', '雙均線', 'RSI', 'MACD', '布林%B', '相似ETF', '相似度%', '宏觀傾向'];
+  const rows = pool.map(f => {
+    const t = f.tech || {}, mv = macroView(f);
+    return [f.providerName, f.zh || '', f.name, f.lastD, f.pts[f.pts.length - 1].v.toFixed(4), f.sig.label.replace(/^\S+\s/, ''),
+      pc(f.mom3), pc(f.mom6), pc(f.y1), pc(f.sig.dev), pc(f.sig.dd), pc(f.bench.type === 'self' ? null : f.a6), pc(f.bench.type === 'self' ? null : f.a1),
+      f.bench.type === 'fund' ? (f.bench.fund.zh || f.bench.fund.name) : f.bench.label || '',
+      f.scP ? Math.round(f.scP.score) : '', f.scA ? Math.round(f.scA.score) : '', f.risk ? (f.risk.vol * 100).toFixed(2) : '', f.risk ? f.risk.rr.toFixed(2) : '',
+      t.cross ? { GOLDEN_CROSS: '黃金交叉', DEATH_CROSS: '死亡交叉', NEUTRAL: '糾纏' }[t.cross.state] : '', t.rsi ? t.rsi.value.toFixed(1) : '',
+      t.macd ? ({ BULL_DIV: '底背馳', BEAR_DIV: '頂背馳' }[t.macd.div] || (t.macd.dir === 'UP' ? '回升' : '回落')) : '', t.boll ? t.boll.pctB.toFixed(2) : '',
+      f.shadow ? f.shadow.symbol : '', f.shadow ? (f.shadow.corr * 100).toFixed(1) : '', tiltOf(mv.score).t.replace(/^\S+\s/, '')];
+  });
+  const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  download(`mpf-radar-${providerFilter}-${todayHK()}.csv`, '\ufeff' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+  toast('📥 已匯出 CSV（可用 Excel 開啟）');
+};
 
 load();
 </script>

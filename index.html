@@ -290,6 +290,68 @@
     .bar-name { grid-area: n; } .bar-val { grid-area: v; } .bar-track { grid-area: t; height: 12px; }
     .cv-head h2 { order: 3; flex-basis: 100%; }
   }
+
+  /* ====== 🏆 跨受託人全混合排行榜 ====== */
+  .lg-seg { display: grid; grid-template-columns: repeat(8, 1fr); }
+  .lg-list { display: grid; gap: 4px; }
+  .lg-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; transition: border-color .15s; }
+  .lg-row:hover { border-color: rgba(245,158,11,0.45); }
+  .lg-row.open { border-color: rgba(56,189,248,0.65); background: rgba(56,189,248,0.07); }
+  .lg-rank { font-weight: 800; font-size: 0.95rem; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+  .lg-rank.top { color: var(--accent); font-size: 1.05rem; }
+  .lg-name { font-size: 0.86rem; font-weight: 700; line-height: 1.35; }
+  .lg-sub { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+  .lg-sub .shadow-b { margin-top: 0; display: inline-block; }
+  .lg-date { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+    color: #7dd3fc; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.4); font-variant-numeric: tabular-nums; }
+  .lg-date.m { color: #e2e8f0; background: rgba(148,163,184,0.14); border-color: rgba(148,163,184,0.4); }
+  .lg-date.stale { color: var(--warn); background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.45); }
+  .lg-right { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+  .lg-ret { font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; line-height: 1.15; }
+  .lg-ret small { display: block; font-size: 0.64rem; font-weight: 500; color: var(--muted); }
+  .lg-al { min-width: 118px; text-align: right; }
+
+  /* ====== 🕯️ 三層同步聯動 K 線看盤組 ====== */
+  .pro-panel { border: 1px solid rgba(56,189,248,0.5); border-radius: 12px; background: #0b1120; padding: 12px; margin: 2px 0 8px; min-width: 0; }
+  .pro-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; margin-bottom: 4px; }
+  .pro-title { font-size: 0.92rem; font-weight: 800; line-height: 1.45; min-width: 0; }
+  .pro-title small { display: block; font-weight: 500; color: var(--muted); font-size: 0.7rem; }
+  .pro-ctl { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 7px; }
+  .pro-lab { font-size: 0.74rem; color: var(--muted); font-weight: 700; min-width: 108px; }
+  .pro-ctl .segmented { flex: 0 1 auto; }
+  .pro-ctl .seg-btn { padding: 5px 10px; font-size: 0.76rem; }
+  .pro-stack { position: relative; margin-top: 10px; border: 1px solid var(--border); border-bottom: none; border-radius: 8px 8px 0 0; overflow: hidden; background: var(--surface); }
+  .pro-stack svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; }
+  .pro-stack svg + svg { border-top: 1px solid rgba(255,255,255,0.12); }
+  .pro-empty { padding: 16px 12px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.12); line-height: 1.6; }
+  .chart-tip.pro-tip { top: 20px; min-width: 190px; max-width: min(300px, 68%); font-size: 0.72rem; padding: 7px 9px; line-height: 1.45; }
+  .pro-tip .tt-h { color: #94a3b8; margin-bottom: 2px; }
+  .pro-tip .tt-s { margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(255,255,255,0.15); font-weight: 700; }
+  .pro-tip .tt-s:first-of-type { margin-top: 2px; }
+  .pro-tip .ohlc4 { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 0 6px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .pro-tip .ohlc4 span { color: #94a3b8; }
+  .pro-tip .row b { font-variant-numeric: tabular-nums; }
+  .pro-status { padding: 8px 10px; font-size: 0.74rem; line-height: 1.6; color: var(--muted); background: #020617; border: 1px solid var(--border);
+    border-radius: 0 0 8px 8px; font-variant-numeric: tabular-nums; }
+  .pro-status b { color: var(--text); }
+  .pro-status .sep { color: rgba(255,255,255,0.25); margin: 0 4px; }
+  .pro-legend { font-size: 0.74rem; }
+  @media (max-width: 640px) {
+    .lg-seg { grid-template-columns: repeat(4, 1fr); }
+    .lg-row { grid-template-columns: 24px minmax(0, 1fr) auto; gap: 7px; padding: 8px 7px; }
+    .lg-right { flex-direction: column; align-items: flex-end; gap: 3px; }
+    .lg-ret { min-width: 0; font-size: 0.92rem; }
+    .lg-al { min-width: 0; }
+    .lg-name { font-size: 0.8rem; }
+    .lg-name .ptag { display: inline-block; margin: 0 4px 0 0; }
+    .lg-date { font-size: 0.66rem; padding: 1px 6px; }
+    .pro-panel { padding: 9px 6px; }
+    .chart-tip.pro-tip { font-size: 0.64rem; padding: 5px 7px; min-width: 150px; max-width: 54%; line-height: 1.35; background: rgba(2,6,23,0.9); }
+    .pro-tip .tt-s { margin-top: 4px; padding-top: 3px; }
+    .pro-lab { min-width: 100%; }
+    .pro-ctl .seg-btn { padding: 6px 9px; }
+  }
 </style>
 </head>
 <body>
@@ -328,6 +390,22 @@
       <div class="panel-head"><h2>🏢 選擇強積金公司</h2><span class="hint" style="font-size:.74rem;">「強勢」＝🚀 加速轉強或 🟢 穩步強勢</span></div>
       <div class="pgrid" id="providerGrid"></div>
       <div class="prov-dates" id="provDates"></div>
+    </div>
+
+    <!-- 🏆 跨受託人全混合排行榜（點擊基金即展開三層聯動 K 線看盤組） -->
+    <div class="panel" id="leaguePanel">
+      <div class="panel-head">
+        <h2>🏆 全港強積金全混合表現排行榜（跨受託人總榜）</h2>
+        <span class="hint" id="lgCount" style="font-size:.74rem;"></span>
+      </div>
+      <div class="segmented lg-seg" id="lgSeg"></div>
+      <div class="chips" id="lgCats" style="margin:8px 0 6px;"></div>
+      <div class="hint" style="font-size:.74rem;margin-bottom:8px;">
+        所有受託人的基金放在同一個榜內，按所選週期的回報率由高至低排名。回報以<b style="color:var(--text)">每隻基金自己的最新價格日期</b>往前計算，所以每行都標明「數據更新至」日期（每日／每月）。
+        <b style="color:var(--text)">點擊任何一隻基金</b>，即在該行下方展開「強積金 K 線 ＋ 高相關 ETF K 線 ＋ ETF 成交量」三層同步聯動看盤組。
+      </div>
+      <div class="lg-list" id="lgList"></div>
+      <div class="hint" id="lgNote" style="font-size:.72rem;margin-top:8px;"></div>
     </div>
   </section>
 
@@ -480,7 +558,7 @@
 
   <footer>
     數據來源：恒生強積金每日價格 ＋ 積金局（MPFA）全港每月綜合價格表（涵蓋恒生、宏利、滙豐、永明、友邦、海通、中銀保誠、BCT、富達、信安、東亞）。<br>
-    ETF 價量來自 Yahoo Finance 公開數據；宏觀情境由 data/macro_outlook.json 設定。<br>
+    ETF 開高低收及成交量來自 Yahoo Finance 公開數據（data/benchmarks.csv）；宏觀情境由 data/macro_outlook.json 設定。<br>
     ⚠️ 本網站所有量化趨勢、技術指標、宏觀情景推演、替代配對及再平衡計算，均屬客觀數據整理及情景分析，僅供個人參考，不構成任何投資建議或要約，亦不保證任何回報。過往表現不代表將來表現。作出任何強積金投資決定前，請參閱受託人的銷售文件，如有需要請諮詢持牌中介人。
   </footer>
 </div>
@@ -949,6 +1027,7 @@ async function load() {
   if (!availProviders.includes(providerFilter)) providerFilter = availProviders[0] || 'all';
 
   const lastAny = FUNDS.reduce((m, f) => f.pts[f.pts.length - 1].d > m ? f.pts[f.pts.length - 1].d : m, '');
+  SYNC_ISO = statusJson?.updated || '';
   const syncTime = statusJson?.updated ? new Date(statusJson.updated).toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong' }) : '未知';
   st.innerHTML = `已載入 <b>${availProviders.length}</b> 間受託人共 <b>${FUNDS.length}</b> 隻基金 ｜ 最新價格日期：<b>${fmtDate(lastAny)}</b>（最後檢查：${syncTime}）`;
 
@@ -1283,7 +1362,7 @@ function niceTicks(lo, hi, n = 5) {
 const shortName = f => (f.zh || f.name).replace(/基金$/, '');
 
 /* ================= 影子標的：相關性引擎 ＋ 成交量副圖 ================= */
-let BENCHES = new Map(); // symbol → { symbol, name, pts:[{d,t,c,v}] }
+let BENCHES = new Map(); // symbol → { symbol, name, pts:[{d,t,o,h,l,c,v,days}] }（o/h/l 為真實開高低；舊檔未有時為 0）
 const SHADOW_TH = 0.90;
 function buildBenches(rows) {
   const m = new Map();
@@ -1293,7 +1372,7 @@ function buildBenches(rows) {
     const b = m.get(r.symbol);
     if (r.name && b.name === b.symbol) b.name = r.name;
     if (r.group && !b.group) b.group = r.group;
-    b.pts.push({ d: r.date, t: toT(r.date), c, v: +r.volume || 0, days: +r.days || 1 });
+    b.pts.push({ d: r.date, t: toT(r.date), o: +r.open || 0, h: +r.high || 0, l: +r.low || 0, c, v: +r.volume || 0, days: +r.days || 1 });
   });
   m.forEach(b => b.pts.sort((a, c) => a.t - c.t));
   return m;
@@ -1728,7 +1807,12 @@ document.querySelectorAll('#smaSeg .seg-btn').forEach(b => b.onclick = () => {
   renderChart();
 });
 let rT = 0;
-window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => FUNDS.length && renderChart(), 200); });
+window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {
+  if (!FUNDS.length) return;
+  renderChart();
+  // 手機捲動時網址列收合亦會觸發 resize：只有寬度真的改變才重畫看盤組，避免十字線及提示框被清走
+  if (proKey && proEl.offsetParent && Math.abs((proEl.querySelector('#proStack')?.clientWidth || 0) - proDrawnW) > 2) renderPro();
+}, 200); });
 
 /* ================= 我的組合：雙軌再平衡 ================= */
 function renderPortfolio(pool) {
@@ -2112,6 +2196,7 @@ function renderMacroStrip() {
     (ev.length ? `<details style="flex-basis:100%;"><summary style="font-size:.74rem;">📊 宏觀判斷依據（🤖 自動 ✍️ 手動 ⏳ 數據暫缺沿用上次）</summary><ul style="margin:4px 0 0 18px;color:var(--muted);line-height:1.6;">${ev.map(k => `<li><b style="color:var(--text)">${SRC_TAG[src(k)] || ''}${MACRO_LABELS[k]._}（${MACRO_LABELS[k][MACRO[k]]}）</b>：${esc(MACRO_META.evidence[k])}${src(k) === 'manual' ? '（已被手動覆蓋，以上為自動判斷參考）' : ''}</li>`).join('')}</ul></details>` : '');
 }
 function renderAnalysis(pool) {
+  if (proAnchor === 'an') proEl.remove(); // 先取出看盤組，避免被 innerHTML 清走
   renderMacroStrip();
   const base = visibleRows(pool);
   const up = base.filter(f => f.sig.code === 'RISING' || f.sig.code === 'BULL'), dn = base.filter(f => f.sig.code === 'FADING' || f.sig.code === 'BEAR');
@@ -2131,6 +2216,8 @@ function renderAnalysis(pool) {
     kFundKey = k; saveSelected(); refreshSelection();
     document.getElementById('chartPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  document.querySelectorAll('[data-anpro]').forEach(b => b.onclick = ev => { ev.preventDefault(); openPro(b.dataset.anpro, 'an'); });
+  if (proKey && proAnchor === 'an') { if (placePro()) renderPro(); else closePro(); }
 }
 function anCard(f, open) {
   const mv = macroView(f), tilt = tiltOf(mv.score), tv = techView(f.tech);
@@ -2138,7 +2225,7 @@ function anCard(f, open) {
   const outlook = outlookText(f, tilt, f.tech);
   const sma = f.pts[f.pts.length - 1].sma;
   const alphaTag = f.bench.type === 'self' ? `<span class="ab a-bench">${f.bench.label}</span>` : (f.a1 != null ? alphaBadge(f.a1, '1年') : alphaBadge(f.a6, '6月'));
-  return `<details class="an-card" ${open ? 'open' : ''}>
+  return `<details class="an-card" data-ankey="${f.key}" ${open ? 'open' : ''}>
     <summary>
       <div class="an-top"><div class="an-name">${providerFilter === 'all' ? `<span class="ptag">${esc(f.providerName)}</span>` : ''}${esc(f.zh || f.name)}<small>${esc(f.name)} · 至 ${fmtDate(f.lastD)}</small></div>
         <div class="an-score">${sc ? `<b class="${scCls(sc.score)}">${Math.round(sc.score)}</b>${providerFilter === 'all' ? '全港' : '公司'}評分` : ''}</div></div>
@@ -2156,7 +2243,8 @@ function anCard(f, open) {
         ${sma && f.sig.code !== 'SAFE' ? `<div class="hint" style="font-size:.74rem;margin-top:3px;">📍 關鍵價位：10 個月線 ${sma.toFixed(4)}；長線轉弱觸發位 ${(sma * 0.98).toFixed(4)}；穩步強勢確認位 ${(sma * 1.02).toFixed(4)}（現價 ${f.pts[f.pts.length - 1].v.toFixed(4)}）</div>` : ''}
         <div class="hint" style="font-size:.74rem;">👀 觀察重點：${mv.watch.join('、')}</div></div>
       <div class="an-sec"><h4>🛡️ 收費性價比與同公司替代方案</h4><p>${feeText(f)}</p>${altHtml(f)}</div>
-      <div><button class="btn-action cyan" data-anchart="${f.key}" style="font-size:.74rem;">📈 在走勢圖查看</button></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-action cyan" data-anchart="${f.key}" style="font-size:.74rem;">📈 在走勢圖查看</button>
+        <button class="btn-action" data-anpro="${f.key}" style="font-size:.74rem;">🕯️ 三層聯動 K 線看盤</button></div>
     </div>
   </details>`;
 }
@@ -2195,6 +2283,7 @@ function showHome() {
   document.getElementById('homeView').style.display = '';
   document.getElementById('companyView').style.display = 'none';
   buildProviderGrid();
+  renderLeague();
   renderPortfolio(FUNDS.filter(f => holdings[f.key] > 0 || targets[f.key] > 0));
 }
 function enterCompany(id) {
@@ -2202,6 +2291,7 @@ function enterCompany(id) {
   providerFilter = id; view = 'company';
   if (changed) {
     sigFilter = null; catFilter = '全部'; regionFilter = 'all'; anFilter = 'all'; anShowAll = false; barShowAll = false; kFundKey = null;
+    if (proAnchor === 'an') closePro();
     if (sortKey === 'scP' || sortKey === 'scA') sortKey = id === 'all' ? 'scA' : 'scP';
     const pool = getFilteredFunds();
     selected = pool.filter(f => f.sig.code !== 'SAFE' && f.sig.code !== 'NA').sort((a, b) => b.sig.score - a.sig.score).slice(0, 3).map(f => f.key);
@@ -2414,6 +2504,539 @@ document.getElementById('btnCsv').onclick = () => {
   download(`mpf-radar-${providerFilter}-${todayHK()}.csv`, '\ufeff' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
   toast('📥 已匯出 CSV（可用 Excel 開啟）');
 };
+
+/* ================= 🏆 全港強積金全混合表現排行榜（跨受託人總榜） ================= */
+let SYNC_ISO = '';
+const LG_PERIODS = [['1個月', 30], ['3個月', 91], ['6個月', 182], ['1年', 365], ['2年', 730], ['3年', 1095], ['4年', 1461], ['5年', 1826]];
+const LG_STALE_DAYS = 100; // 超過 100 日沒有新價格的基金（多數已終止或合併）不列入總榜
+const LG_TOP = 20;
+let lgDays = 365, lgCat = '全部', lgShowAll = false;
+try { const d = +localStorage.getItem('mpf_lgdays_v1'); if (LG_PERIODS.some(p => p[1] === d)) lgDays = d; } catch (e) {}
+// 每隻基金在某週期的回報與 Alpha（Alpha 沿用原有基準配對引擎，基金與基準以相同結束日期計算）
+function lgStat(f, days) {
+  const c = f._lg || (f._lg = {});
+  if (!c[days]) {
+    const a = f.bench.type === 'self' ? null : alphaOf(f, days);
+    c[days] = { r: changeOver(f, days), a: a ? a.a : null };
+  }
+  return c[days];
+}
+function leagueDate(f) {
+  const stale = (Date.now() - toT(f.lastD)) / DAY > (f.isDailyFeed ? 7 : 75);
+  return `<span class="lg-date ${f.isDailyFeed ? 'd' : 'm'} ${stale ? 'stale' : ''}" title="此基金最新價格日期；回報由此日往前計算">🕒 數據更新至 ${fmtDate(f.lastD)}（${f.isDailyFeed ? '每日' : '每月'}）</span>`;
+}
+function renderLeague() {
+  const list = document.getElementById('lgList');
+  if (!list || !FUNDS.length) return;
+  if (proAnchor === 'league') proEl.remove(); // 先取出看盤組，避免被 innerHTML 清走
+  const label = LG_PERIODS.find(p => p[1] === lgDays)[0];
+  document.getElementById('lgSeg').innerHTML = LG_PERIODS.map(([l, d]) => `<button class="seg-btn ${d === lgDays ? 'active' : ''}" data-lgd="${d}">${l}</button>`).join('');
+
+  const newest = FUNDS.reduce((m, f) => Math.max(m, f.pts[f.pts.length - 1].t), 0);
+  const live = FUNDS.filter(f => newest - f.pts[f.pts.length - 1].t <= LG_STALE_DAYS * DAY);
+  const staleN = FUNDS.length - live.length;
+  const cats = ['全部', ...['股票', '混合資產', '債券', '保守', '保證', '其他'].filter(c => live.some(f => f.cat === c))];
+  if (!cats.includes(lgCat)) lgCat = '全部';
+  document.getElementById('lgCats').innerHTML = cats.map(c => `<button class="chip ${c === lgCat ? 'active' : ''}" data-lgc="${c}">${c} ${c === '全部' ? live.length : live.filter(f => f.cat === c).length}</button>`).join('');
+
+  const rows = live.filter(f => lgCat === '全部' || f.cat === lgCat).map(f => ({ f, ...lgStat(f, lgDays) }));
+  const ok = rows.filter(r => r.r != null && isFinite(r.r)).sort((a, b) => b.r - a.r);
+  const naN = rows.length - ok.length;
+  const shown = lgShowAll ? ok : ok.slice(0, LG_TOP);
+  document.getElementById('lgCount').textContent = `${label}回報 · ${lgCat === '全部' ? '全部類別' : lgCat} · 共 ${ok.length} 隻排名`;
+
+  list.innerHTML = (shown.length ? shown.map(({ f, r, a }, i) => {
+    const alpha = f.bench.type === 'self' ? `<span class="ab a-bench">${f.bench.label}</span>`
+      : a == null ? '<span class="flat" style="font-size:.72rem;">Alpha —</span>' : alphaBadge(a, 'α');
+    const etf = f.shadow ? shadowBadge(f)
+      : f.shadowNear ? `<span class="sh-tag near" title="未達 90% 相似度門檻">最接近 ${esc(f.shadowNear.symbol)} ${Math.round(f.shadowNear.corr * 100)}%</span>` : '';
+    return `<div class="lg-row ${proAnchor === 'league' && proKey === f.key ? 'open' : ''}" data-lkey="${f.key}" title="${esc(f.name)}｜點擊展開三層聯動 K 線">
+      <div class="lg-rank ${i < 3 ? 'top' : ''}">${i + 1}</div>
+      <div class="lg-main">
+        <div class="lg-name"><span class="ptag">${esc(f.providerName)}</span>${esc(f.zh || f.name)}</div>
+        <div class="lg-sub">${etf}${leagueDate(f)}</div>
+      </div>
+      <div class="lg-right">
+        <div class="lg-ret ${clsPct(r)}">${fmtPct(r)}<small>${label}回報</small></div>
+        <div class="lg-al" title="${f.bench.type === 'self' ? '此基金本身即為基準' : `跑贏大市 Alpha（${label}）＝基金回報 − ${esc(f.bench.label || '基準')}回報`}">${alpha}</div>
+      </div>
+    </div>`;
+  }).join('') : '<div class="hint">此週期及類別下沒有足夠數據的基金</div>') +
+    (ok.length > LG_TOP ? `<button class="btn-action cyan" id="lgMore" style="justify-self:center;margin-top:6px;">${lgShowAll ? `收起，只顯示 Top ${LG_TOP}` : `展開全部 ${ok.length} 隻`}</button>` : '');
+
+  document.getElementById('lgNote').innerHTML = [
+    naN ? `另有 ${naN} 隻基金的歷史未滿「${label}」，未列入此週期排名。` : '',
+    staleN ? `已剔除 ${staleN} 隻超過 ${LG_STALE_DAYS} 日沒有新價格的基金（多數已終止或合併）。` : '',
+    'Alpha（α）＝同週期基金回報 − 對應大市基準回報；≥ +1.5% 為強於大市，≤ −1.5% 為弱於大市。每月數據的基金，其回報截至上一個月底，與每日數據基金的結束日期不同，比較短週期時請留意。'
+  ].filter(Boolean).join(' ');
+
+  document.querySelectorAll('[data-lgd]').forEach(b => b.onclick = () => {
+    lgDays = +b.dataset.lgd; try { localStorage.setItem('mpf_lgdays_v1', String(lgDays)); } catch (e) {}
+    renderLeague();
+  });
+  document.querySelectorAll('[data-lgc]').forEach(b => b.onclick = () => { lgCat = b.dataset.lgc; lgShowAll = false; renderLeague(); });
+  list.querySelectorAll('[data-lkey]').forEach(el => el.onclick = () => openPro(el.dataset.lkey, 'league'));
+  const more = document.getElementById('lgMore');
+  if (more) more.onclick = () => { lgShowAll = !lgShowAll; renderLeague(); };
+  if (proKey && proAnchor === 'league') { placePro(); renderPro(); }
+}
+
+/* ================= 🕯️ 三層垂直對齊、十字線同步聯動 K 線看盤組 ================= */
+// 三張圖（①強積金 K 線 ②高相關 ETF K 線 ③ETF 成交量）共用同一條「真實時間軸」x(t)：
+// 每根 K 線按其所屬期間（日／週／月）的起止時間定位，所以上方月 K 與下方日 K 可以逐日對齊。
+let proKey = null, proAnchor = 'league', proRange = window.innerWidth < 640 ? 182 : 365, proMU = 'M', proEU = 'D', proSma = true, proNear = false;
+let proPeersOn = [], proDrawnW = 0;
+const proEl = document.createElement('div');
+proEl.className = 'pro-panel'; proEl.id = 'proPanel';
+const PRO_UNITS = [['D', '日K'], ['W', '週K'], ['M', '月K']];
+const PRO_UNIT = { D: '日K', W: '週K', M: '月K' };
+const PRO_RANGES = [[91, '3個月'], [182, '6個月'], [365, '1年'], [730, '2年'], [1095, '3年'], [1826, '5年']];
+const PEER_COLORS = ['#38bdf8', '#e879f9', '#e2e8f0'];
+const K_UP = '#4ade80', K_DN = '#f87171';
+const isoOf = t => new Date(t).toISOString().slice(0, 10);
+const fmtHKT = iso => {
+  const t = Date.parse(iso);
+  if (!isFinite(t)) return '未知';
+  const s = new Date(t + 8 * 3600e3).toISOString();
+  return `${s.slice(0, 4)}/${s.slice(5, 7)}/${s.slice(8, 10)} ${s.slice(11, 16)} HKT`;
+};
+const fmtPx = v => v == null || !isFinite(v) ? '—' : v >= 1000 ? v.toFixed(1) : v >= 100 ? v.toFixed(2) : v.toFixed(3);
+const fmtNav = v => v == null || !isFinite(v) ? '—' : v.toFixed(4);
+function periodOf(t, unit) {
+  if (unit === 'M') { const d = new Date(t); return [Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1), Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)]; }
+  if (unit === 'W') { const ps = t - ((new Date(t).getUTCDay() + 6) % 7) * DAY; return [ps, ps + 7 * DAY]; }
+  return [t, t + DAY];
+}
+function proSpanTxt(ps, pe, unit) {
+  if (unit === 'M') return isoOf(ps).slice(0, 7).replace('-', '/') + ' 月';
+  if (pe - ps > DAY) return `${fmtDate(isoOf(ps))} – ${fmtDate(isoOf(pe - DAY))}${unit === 'W' ? ' 週' : ''}`;
+  return fmtDate(isoOf(ps));
+}
+// 強積金 K 線：每日只有一個單位價 → 開市＝上一期收市、收市＝期內最後價格、高低＝期內最高／最低
+// 日K 即「昨日收市作開市、今日收市作收市」的實體日線
+function proFundCandles(f, unit) {
+  const cache = f._pc || (f._pc = {});
+  if (cache[unit]) return cache[unit];
+  const out = [];
+  let cur = null, prev = null;
+  for (const p of f.pts) {
+    const [ps, pe] = periodOf(p.t, unit);
+    if (!cur || cur.ps !== ps) {
+      if (cur) { prev = cur.c; out.push(cur); }
+      const o = prev ?? p.v;
+      cur = { ps, pe, o, h: Math.max(o, p.v), l: Math.min(o, p.v), c: p.v, d0: p.d, d: p.d, n: 1, daily: !!p.daily, sma: p.sma };
+    } else {
+      cur.h = Math.max(cur.h, p.v); cur.l = Math.min(cur.l, p.v); cur.c = p.v;
+      cur.d = p.d; cur.n++; cur.daily = cur.daily || !!p.daily; cur.sma = p.sma;
+    }
+  }
+  if (cur) out.push(cur);
+  return (cache[unit] = out);
+}
+// ETF K 線：使用 benchmarks.csv 的真實 open / high / low / close；舊檔未有 OHLC 時以前收市作開市補上
+function proEtfCandles(b, unit) {
+  const cache = b._pc || (b._pc = {});
+  if (cache[unit]) return cache[unit];
+  const out = [];
+  let cur = null, prevC = null;
+  for (const p of b.pts) {
+    const days = p.days || 1;
+    let ps, pe;
+    if (unit === 'D') {
+      if (days > 1) { ps = Math.max(periodOf(p.t, 'W')[0], periodOf(p.t, 'M')[0]); pe = p.t + DAY; } // 較舊數據已壓縮為週線
+      else { ps = p.t; pe = p.t + DAY; }
+    } else [ps, pe] = periodOf(p.t, unit);
+    const real = p.o > 0 && p.h > 0 && p.l > 0;
+    const o = real ? p.o : (prevC ?? p.c), h = real ? Math.max(p.h, o, p.c) : Math.max(o, p.c), l = real ? Math.min(p.l, o, p.c) : Math.min(o, p.c);
+    if (!cur || unit === 'D' || cur.ps !== ps) {
+      if (cur) out.push(cur);
+      cur = { ps, pe, o, h, l, c: p.c, v: p.v, n: days, d0: days > 1 ? isoOf(ps) : p.d, d: p.d, real, wk: unit === 'D' && days > 1 };
+    } else {
+      cur.h = Math.max(cur.h, h); cur.l = Math.min(cur.l, l); cur.c = p.c; cur.v += p.v; cur.n += days; cur.d = p.d; cur.real = cur.real && real;
+    }
+    prevC = p.c;
+  }
+  if (cur) out.push(cur);
+  // 成交量以「期內日均」為準（月初／週中未完結的 K 線亦可公平比較），並計 20 期均量
+  let sum = 0;
+  out.forEach((c, i) => {
+    c.av = c.n ? c.v / c.n : 0;
+    sum += c.av; if (i >= 20) sum -= out[i - 20].av;
+    c.ma = i >= 4 ? sum / Math.min(20, i + 1) : null;
+  });
+  return (cache[unit] = out);
+}
+// 把 ETF 原始數據按任意期間 [ps, pe) 合成一根 K 線（供「指著強積金月 K → 顯示該月份 ETF 價位」使用）
+function proEtfAgg(b, ps, pe) {
+  const rows = b.pts.filter(p => p.t >= ps && p.t < pe);
+  const before = benchAtOrBefore(b, ps - 1);
+  if (!rows.length) {
+    if (!before) return null;
+    const real = before.o > 0 && before.h > 0 && before.l > 0;
+    const pb = benchAtOrBefore(b, before.t - 1);
+    return { stale: true, d0: before.d, d: before.d, o: real ? before.o : before.c, h: real ? before.h : before.c, l: real ? before.l : before.c, c: before.c,
+      v: before.v, n: before.days || 1, prevC: pb ? pb.c : null };
+  }
+  const realOf = p => p.o > 0 && p.h > 0 && p.l > 0;
+  const first = rows[0];
+  const o = realOf(first) ? first.o : (before ? before.c : first.c);
+  let h = -Infinity, l = Infinity, v = 0, n = 0;
+  rows.forEach((p, i) => {
+    const r = realOf(p), po = i ? rows[i - 1].c : o;
+    h = Math.max(h, r ? p.h : Math.max(po, p.c)); l = Math.min(l, r ? p.l : Math.min(po, p.c));
+    v += p.v; n += p.days || 1;
+  });
+  return { stale: false, d0: first.d, d: rows[rows.length - 1].d, o, h: Math.max(h, o), l: Math.min(l, o), c: rows[rows.length - 1].c, v, n, prevC: before ? before.c : null };
+}
+// 同類表現相近的強積金對手：同資產類別（股票再按地區），以近 3 年月度對數回報的相關係數排序
+function fundCorr(a, b) {
+  const as = a._ms || (a._ms = fundMonthlySamples(a));
+  const pairs = [];
+  as.forEach(p => { const q = priceAtOrBefore(b, p.t + 3 * DAY); if (q && Math.abs(p.t - q.t) <= 20 * DAY) pairs.push([p.v, q.v]); });
+  const xs = [], ys = [];
+  for (let i = 1; i < pairs.length; i++) { xs.push(Math.log(pairs[i][0] / pairs[i - 1][0])); ys.push(Math.log(pairs[i][1] / pairs[i - 1][1])); }
+  if (xs.length < 12) return null;
+  const mx = xs.reduce((s, v) => s + v, 0) / xs.length, my = ys.reduce((s, v) => s + v, 0) / ys.length;
+  let sxy = 0, sxx = 0, syy = 0;
+  xs.forEach((xv, i) => { sxy += (xv - mx) * (ys[i] - my); sxx += (xv - mx) ** 2; syy += (ys[i] - my) ** 2; });
+  return sxx && syy ? sxy / Math.sqrt(sxx * syy) : null;
+}
+function proPeerList(f) {
+  if (f._peers) return f._peers;
+  const newest = FUNDS.reduce((m, g) => Math.max(m, g.pts[g.pts.length - 1].t), 0);
+  const cands = FUNDS.filter(g => g !== f && g.cat === f.cat && g.pts.length >= 8 && newest - g.pts[g.pts.length - 1].t <= LG_STALE_DAYS * DAY
+    && (f.cat !== '股票' || regionGroup(g.region) === regionGroup(f.region)));
+  let out = cands.map(g => ({ f: g, corr: fundCorr(f, g) })).filter(x => x.corr != null).sort((a, b) => b.corr - a.corr).slice(0, 5);
+  if (!out.length && f.y1 != null) { // 歷史太短計不到相關係數 → 退而求其次，取 1 年回報最接近的同類基金
+    out = cands.filter(g => g.y1 != null).sort((a, b) => Math.abs(a.y1 - f.y1) - Math.abs(b.y1 - f.y1)).slice(0, 5).map(g => ({ f: g, corr: null }));
+  }
+  return (f._peers = out);
+}
+function proTimeTicks(A0, A1) {
+  const days = (A1 - A0) / DAY, step = days <= 200 ? 1 : days <= 400 ? 2 : days <= 800 ? 3 : days <= 1200 ? 6 : 12;
+  const out = [], d = new Date(A0);
+  let y = d.getUTCFullYear(), m = d.getUTCMonth();
+  for (let guard = 0; guard < 400; guard++) {
+    const t = Date.UTC(y, m, 1);
+    if (t > A1) break;
+    if (t >= A0 && m % step === 0) out.push(t);
+    if (++m > 11) { m = 0; y++; }
+  }
+  return out;
+}
+
+function openPro(key, anchor) {
+  if (proKey === key && proAnchor === anchor && proEl.isConnected) { closePro(); return; }
+  if (proKey !== key) { proPeersOn = []; proNear = false; }
+  proKey = key; proAnchor = anchor;
+  if (!placePro()) { closePro(); return; }
+  markProRows();
+  renderPro();
+  proEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function closePro() {
+  proKey = null; proEl.remove(); markProRows();
+}
+function markProRows() {
+  document.querySelectorAll('.lg-row').forEach(r => r.classList.toggle('open', proAnchor === 'league' && r.dataset.lkey === proKey));
+}
+// 把看盤組放到被點擊的基金正下方
+function placePro() {
+  if (!proKey) return false;
+  const isLg = proAnchor === 'league';
+  const list = document.getElementById(isLg ? 'lgList' : 'anList');
+  const host = [...list.querySelectorAll(isLg ? '[data-lkey]' : '[data-ankey]')].find(el => (isLg ? el.dataset.lkey : el.dataset.ankey) === proKey);
+  if (host) host.after(proEl);
+  else if (isLg) list.prepend(proEl); // 切換週期後該基金不在榜內時，看盤組保留在榜首
+  else return false;
+  return true;
+}
+
+function renderPro() {
+  const f = FUNDS.find(x => x.key === proKey);
+  if (!f) { closePro(); return; }
+  const peers = proPeerList(f);
+  proPeersOn = proPeersOn.filter(k => peers.some(p => p.f.key === k));
+  const sh = f.shadow || (proNear ? f.shadowNear : null);
+  const b = sh ? BENCHES.get(sh.symbol) : null;
+  const seg = (id, opts, cur) => `<div class="segmented" id="${id}">${opts.map(([v, l]) => `<button class="seg-btn ${String(v) === String(cur) ? 'active' : ''}" data-v="${v}">${l}</button>`).join('')}</div>`;
+
+  let etfCtl;
+  if (f.shadows.length) {
+    etfCtl = f.shadows.map(x => `<button class="chip sub ${x.symbol === f.shadow.symbol ? 'active' : ''}" data-proetf="${esc(x.symbol)}" title="${esc(x.name)}">${esc(x.symbol)} ${(x.corr * 100).toFixed(1)}%</button>`).join('') + seg('proEUSeg', PRO_UNITS, proEU);
+  } else if (f.shadowNear && BENCHES.size) {
+    etfCtl = `<span class="hint" style="font-size:.74rem;">沒有 ≥90% 相似的公開 ETF。</span>
+      <button class="chip sub ${proNear ? 'active' : ''}" id="proNearBtn">${proNear ? '✓ ' : ''}參考最接近：${esc(f.shadowNear.symbol)} ${esc(f.shadowNear.name)} ${(f.shadowNear.corr * 100).toFixed(1)}%（未達 90%）</button>${proNear ? seg('proEUSeg', PRO_UNITS, proEU) : ''}`;
+  } else {
+    etfCtl = `<span class="hint" style="font-size:.74rem;">${!BENCHES.size ? '尚未載入 ETF 數據（data/benchmarks.csv）。' : f.cat === '保守' || f.cat === '保證' ? '保守／保證基金不配對公開 ETF。' : `歷史數據未足 ${SHADOW_MIN_MONTHS} 個月，暫未能配對公開 ETF。`}</span>`;
+  }
+
+  proEl.innerHTML = `
+    <div class="pro-head">
+      <div class="pro-title">🕯️ 三層同步聯動看盤 · <span class="ptag">${esc(f.providerName)}</span>${esc(f.zh || f.name)} <span class="badge ${f.sig.cls}">${f.sig.label}</span><small>${esc(f.name)}</small></div>
+      <button class="btn-back" id="proClose">✕ 收起</button>
+    </div>
+    <div class="pro-ctl"><span class="pro-lab">⏱ 三圖共用時間軸</span>${seg('proRangeSeg', PRO_RANGES, proRange)}</div>
+    <div class="pro-ctl"><span class="pro-lab" style="color:#fbbf24;">① 強積金 K 線</span>${seg('proMUSeg', PRO_UNITS, proMU)}
+      <button class="chip sub ${proSma ? 'active' : ''}" id="proSmaBtn">${proSma ? '✓ ' : ''}10個月牛熊線</button></div>
+    <div class="pro-ctl"><span class="pro-lab">⚔️ 疊加同類對手走勢</span>${peers.length ? peers.map(p => {
+      const idx = proPeersOn.indexOf(p.f.key), col = PEER_COLORS[idx];
+      return `<button class="chip sub" data-peer="${p.f.key}" title="${esc(p.f.name)}" ${idx >= 0 ? `style="color:${col};border-color:${col};background:rgba(255,255,255,0.06);"` : ''}>${idx >= 0 ? '✓ ' : ''}${esc(p.f.providerName)}·${esc(shortName(p.f))}${p.corr != null ? ` ${(p.corr * 100).toFixed(0)}%` : ''}</button>`;
+    }).join('') : '<span class="hint" style="font-size:.74rem;">未找到可比較的同類基金</span>'}</div>
+    <div class="pro-ctl"><span class="pro-lab" style="color:#c4b5fd;">② 高相關 ETF K 線</span>${etfCtl}</div>
+    <div class="pro-stack" id="proStack"><div class="chart-tip pro-tip" id="proTip"></div></div>
+    <div class="pro-status" id="proStatus"></div>
+    <div class="legend pro-legend" id="proLegend"></div>
+    <div class="hint" style="font-size:.72rem;margin-top:6px;">
+      💡 在任何一層移動滑鼠或滑動手指，三層會在同一時間點同步顯示十字線及高亮該期間。指著上方的月 K，提示框會把下方 ETF 該月份的每日數據合成同期開高低收及成交量。
+      強積金每日只有一個單位價：日K 以昨日收市作開市、今日收市作收市（只有實體），週K／月K 的影線為期內最高／最低單位價。ETF 為公開市場真實開高低收；成交量屬 ETF，並非強積金本身的資金流。升綠跌紅。
+    </div>`;
+
+  proEl.querySelector('#proClose').onclick = closePro;
+  const bindSeg = (id, fn) => { const el = proEl.querySelector('#' + id); if (el) el.querySelectorAll('.seg-btn').forEach(btn => btn.onclick = () => { fn(btn.dataset.v); renderPro(); }); };
+  bindSeg('proRangeSeg', v => { proRange = +v; });
+  bindSeg('proMUSeg', v => { proMU = v; });
+  bindSeg('proEUSeg', v => { proEU = v; });
+  proEl.querySelector('#proSmaBtn').onclick = () => { proSma = !proSma; renderPro(); };
+  proEl.querySelectorAll('[data-peer]').forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.peer, i = proPeersOn.indexOf(k);
+    if (i >= 0) proPeersOn.splice(i, 1);
+    else if (proPeersOn.length >= PEER_COLORS.length) { toast(`最多同時疊加 ${PEER_COLORS.length} 隻對手基金`); return; }
+    else proPeersOn.push(k);
+    renderPro();
+  });
+  proEl.querySelectorAll('[data-proetf]').forEach(btn => btn.onclick = () => {
+    pickShadow(f, btn.dataset.proetf);
+    if (view === 'home') renderLeague(); else renderCompany(); // 同步更新各處的相似 ETF 徽章
+  });
+  const nb = proEl.querySelector('#proNearBtn');
+  if (nb) nb.onclick = () => { proNear = !proNear; renderPro(); };
+
+  drawPro(f, b, sh, peers);
+}
+
+function drawPro(f, b, sh, peers) {
+  const stack = proEl.querySelector('#proStack'), tip = proEl.querySelector('#proTip');
+  const legend = proEl.querySelector('#proLegend'), status = proEl.querySelector('#proStatus');
+  const bLast = b && b.pts.length ? b.pts[b.pts.length - 1] : null;
+  status.innerHTML = `強積金淨值更新至：<b>${fmtDate(f.lastD)}</b>（${f.isDailyFeed ? '每日' : '每月'}數據）<span class="sep">｜</span>` +
+    `關聯 ETF${bLast ? `（${esc(b.symbol)}）` : ''}數據更新至：<b>${bLast ? fmtDate(bLast.d) : '—'}</b><span class="sep">｜</span>` +
+    `系統最後同步時間：<b>${fmtHKT(SYNC_ISO)}</b>`;
+
+  proDrawnW = stack.clientWidth || 0;
+  const W = Math.max(280, Math.round(stack.clientWidth || 700));
+  const L = W < 420 ? 46 : 54, R = 8, PW = W - L - R;
+  const mcAll = proFundCandles(f, proMU), ecAll = b ? proEtfCandles(b, proEU) : [];
+  const fLast = f.pts[f.pts.length - 1];
+  const tData = Math.max(fLast.t, bLast ? bLast.t : 0);
+  const start = tData - proRange * DAY;
+  const mc = mcAll.filter(c => c.pe > start), ec = ecAll.filter(c => c.pe > start);
+  if (!mc.length) { stack.insertAdjacentHTML('beforeend', '<div class="pro-empty">此時間範圍內沒有強積金價格數據，請選擇較長的時間軸。</div>'); legend.innerHTML = ''; return; }
+  const A0 = Math.min(start, mc[0].ps, ec.length ? ec[0].ps : Infinity);
+  let A1 = Math.max(mc[mc.length - 1].pe, ec.length ? ec[ec.length - 1].pe : 0);
+  A1 += (A1 - A0) * 0.012;
+  const x = t => L + (t - A0) / (A1 - A0) * PW;
+  const ticks = proTimeTicks(A0, A1);
+
+  const frame = (H, T, Bot, lo, hi, fmt, title, titleCol, xLabels) => {
+    const y = v => T + (hi - v) / ((hi - lo) || 1) * (Bot - T);
+    let g = ticks.map(t => `<line x1="${x(t).toFixed(1)}" x2="${x(t).toFixed(1)}" y1="${T}" y2="${Bot}" stroke="rgba(255,255,255,0.05)"/>`).join('');
+    niceTicks(lo, hi, 4).forEach(v => {
+      g += `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="rgba(255,255,255,0.06)"/>` +
+        `<text x="${L - 5}" y="${(y(v) + 3.5).toFixed(1)}" fill="#94a3b8" font-size="10" text-anchor="end">${fmt(v)}</text>`;
+    });
+    if (xLabels) {
+      let lastX = -99;
+      ticks.forEach(t => {
+        const xx = x(t);
+        if (xx - lastX < 52 || xx > W - R - 20 || xx < L + 14) return;
+        lastX = xx;
+        g += `<text x="${xx.toFixed(1)}" y="${H - 5}" fill="#94a3b8" font-size="10" text-anchor="middle">${isoOf(t).slice(0, 7).replace('-', '/')}</text>`;
+      });
+    }
+    g += `<text x="${L + 4}" y="12" fill="${titleCol}" font-size="10.5" font-weight="700">${esc(title)}</text>`;
+    return { y, g };
+  };
+  const overlay = (T, Bot) => `<rect class="pro-band" x="0" y="${T}" width="0" height="${Bot - T}" fill="rgba(255,255,255,0.08)" visibility="hidden"/>` +
+    `<line class="pro-vx" y1="${T}" y2="${Bot}" stroke="rgba(255,255,255,0.6)" stroke-dasharray="3 3" visibility="hidden"/>` +
+    `<g class="pro-hx" visibility="hidden"><line x1="${L}" x2="${W - R}" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3"/>` +
+    `<rect x="1" width="${L - 3}" height="14" rx="3" fill="#f59e0b"/><text x="${L - 5}" fill="#0b1120" font-size="10" font-weight="700" text-anchor="end"></text></g>`;
+  const candles = (cs, y) => cs.map(c => {
+    const xa = x(c.ps), xb = x(c.pe), cx = (xa + xb) / 2, bw = Math.max(1, Math.min(28, (xb - xa) * 0.72));
+    const col = c.c >= c.o ? K_UP : K_DN, top = y(Math.max(c.o, c.c)), hgt = Math.max(1, y(Math.min(c.o, c.c)) - top);
+    return `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${y(c.h).toFixed(1)}" y2="${y(c.l).toFixed(1)}" stroke="${col}" stroke-width="1"/>` +
+      `<rect x="${(cx - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" fill="${col}"/>`;
+  }).join('');
+  const pathOf = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+  const layers = {};
+
+  /* ---------- 第一層：強積金 K 線 ---------- */
+  const fA = priceAtOrBefore(f, A0) || f.pts[0];
+  const peerSeries = proPeersOn.map((k, i) => {
+    const pr = peers.find(p => p.f.key === k); if (!pr) return null;
+    const g = pr.f;
+    let pA = priceAtOrBefore(g, fA.t + 3 * DAY), fRef = fA.v;
+    if (!pA) { pA = g.pts[0]; const fr = priceAtOrBefore(f, pA.t); fRef = fr ? fr.v : fA.v; } // 對手成立較遲 → 由其首個價格起對齊
+    const pts = [pA, ...g.pts.filter(q => q.t > pA.t && q.t <= A1)].map(q => ({ t: q.t, v: q.v / pA.v * fRef }));
+    const gl = pts[pts.length - 1], fAt = priceAtOrBefore(f, gl.t + 3 * DAY) || fLast;
+    return { g, color: PEER_COLORS[i], pA, fRef, pts, pct: gl.v / fRef - 1, fPct: fAt.v / fRef - 1, endD: g.lastD };
+  }).filter(Boolean);
+  const H1 = Math.round(Math.min(280, Math.max(190, W * 0.42))), T1 = 18, B1 = H1 - 6;
+  {
+    const ys = mc.flatMap(c => [c.h, c.l, ...(proSma && c.sma ? [c.sma] : [])]).concat(peerSeries.flatMap(s => s.pts.filter(p => p.t >= A0).map(p => p.v)));
+    let lo = Math.min(...ys), hi = Math.max(...ys);
+    const pad = (hi - lo) * 0.08 || hi * 0.01 || 1; lo -= pad; hi += pad;
+    const fr = frame(H1, T1, B1, lo, hi, v => +v.toFixed(4), `① 強積金 ${f.zh || f.name} · ${PRO_UNIT[proMU]}`, '#fbbf24', false);
+    const smaPts = proSma ? mc.filter(c => c.sma).map(c => [x((c.ps + c.pe) / 2), fr.y(c.sma)]) : [];
+    const peerPaths = peerSeries.map(s => `<path d="${pathOf(s.pts.map(p => [x(p.t + DAY / 2), fr.y(p.v)]))}" fill="none" stroke="${s.color}" stroke-width="1.6" stroke-linejoin="round" opacity="0.95"/>`).join('');
+    stack.insertAdjacentHTML('beforeend', `<svg data-layer="mpf" viewBox="0 0 ${W} ${H1}" role="img" aria-label="強積金 K 線圖">
+      <defs><clipPath id="proClip1"><rect x="${L}" y="${T1}" width="${PW}" height="${B1 - T1}"/></clipPath></defs>
+      ${fr.g}${candles(mc, fr.y)}<g clip-path="url(#proClip1)">${peerPaths}${smaPts.length > 1 ? `<path d="${pathOf(smaPts)}" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/>` : ''}</g>
+      ${overlay(T1, B1)}</svg>`);
+    layers.mpf = { el: stack.querySelector('svg[data-layer="mpf"]'), T: T1, Bot: B1, lo, hi, fmt: fmtNav };
+  }
+
+  /* ---------- 第二、三層：高相關 ETF K 線 ＋ 成交量 ---------- */
+  if (b && ec.length) {
+    const H2 = Math.round(Math.min(250, Math.max(170, W * 0.36))), T2 = 18, B2 = H2 - 6;
+    let lo = Math.min(...ec.map(c => c.l)), hi = Math.max(...ec.map(c => c.h));
+    const pad = (hi - lo) * 0.08 || hi * 0.01 || 1; lo -= pad; hi += pad;
+    const fr = frame(H2, T2, B2, lo, hi, v => +v.toFixed(v >= 100 ? 1 : 3), `② ${b.symbol} ${b.name} · ${PRO_UNIT[proEU]} · 相似度 ${(sh.corr * 100).toFixed(1)}%${sh.corr < SHADOW_TH ? '（未達 90%，僅供參考）' : ''}`, '#c4b5fd', false);
+    stack.insertAdjacentHTML('beforeend', `<svg data-layer="etf" viewBox="0 0 ${W} ${H2}" role="img" aria-label="高相關 ETF K 線圖">${fr.g}${candles(ec, fr.y)}${overlay(T2, B2)}</svg>`);
+    layers.etf = { el: stack.querySelector('svg[data-layer="etf"]'), T: T2, Bot: B2, lo, hi, fmt: fmtPx };
+
+    const H3 = Math.round(Math.min(132, Math.max(104, W * 0.2))), T3 = 18, B3 = H3 - 18;
+    const vHi = Math.max(1, ...ec.map(c => Math.max(c.av, c.ma || 0))) * 1.08;
+    const fv = frame(H3, T3, B3, 0, vHi, fmtVol, `③ ${b.symbol} 成交量（每根 K 線期內日均）· 橙線＝20期均量`, '#fb923c', true);
+    const bars = ec.map(c => {
+      const xa = x(c.ps), xb = x(c.pe), bw = Math.max(1, Math.min(28, (xb - xa) * 0.72)), yy = fv.y(c.av);
+      return `<rect x="${((xa + xb) / 2 - bw / 2).toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0.5, B3 - yy).toFixed(1)}" fill="${c.c >= c.o ? 'rgba(74,222,128,0.6)' : 'rgba(248,113,113,0.6)'}"/>`;
+    }).join('');
+    const maPts = ec.filter(c => c.ma != null).map(c => [x((c.ps + c.pe) / 2), fv.y(c.ma)]);
+    stack.insertAdjacentHTML('beforeend', `<svg data-layer="vol" viewBox="0 0 ${W} ${H3}" role="img" aria-label="ETF 成交量副圖">${fv.g}${bars}
+      ${maPts.length > 1 ? `<path d="${pathOf(maPts)}" fill="none" stroke="#fb923c" stroke-width="1.4"/>` : ''}
+      <line x1="${L}" x2="${W - R}" y1="${B3}" y2="${B3}" stroke="rgba(255,255,255,0.15)"/>${overlay(T3, B3)}</svg>`);
+    layers.vol = { el: stack.querySelector('svg[data-layer="vol"]'), T: T3, Bot: B3, lo: 0, hi: vHi, fmt: fmtVol };
+  } else {
+    stack.insertAdjacentHTML('beforeend', `<div class="pro-empty">② 高相關 ETF K 線及 ③ 成交量副圖：${b ? '此時間範圍內沒有 ETF 數據。' :
+      f.shadowNear && BENCHES.size ? `此基金沒有相似度 ≥90% 的公開 ETF（最接近為 ${esc(f.shadowNear.symbol)} ${esc(f.shadowNear.name)}，${(f.shadowNear.corr * 100).toFixed(1)}%）。可在上方按「參考最接近」顯示。` :
+      '此基金沒有可配對的公開 ETF，因此只顯示強積金 K 線。'}</div>`);
+  }
+
+  /* ---------- 圖例 ---------- */
+  const rangeChg = mc[mc.length - 1].c / mc[0].o - 1;
+  const mOnly = mc.filter(c => !c.daily).length;
+  legend.innerHTML = `<span>🕯️ 強積金 ${PRO_UNIT[proMU]} ${mc.length} 根 · 區間 <b class="${clsPct(rangeChg)}">${fmtPct(rangeChg)}</b></span>` +
+    (proSma ? '<span><i class="dashed"></i>10個月牛熊線</span>' : '') +
+    peerSeries.map(s => `<span><i style="background:${s.color}"></i>${esc(s.g.providerName)}·${esc(shortName(s.g))} <b class="${clsPct(s.pct)}">${fmtPct(s.pct)}</b><span class="flat" style="font-size:.7rem;">（本基金同期 ${fmtPct(s.fPct)} · 對手數據至 ${fmtDate(s.endD)}）</span></span>`).join('') +
+    (layers.etf ? `<span>🕯️ ${esc(b.symbol)} ${PRO_UNIT[proEU]} ${ec.length} 根</span><span><i style="background:#fb923c"></i>20期均量</span>` : '') +
+    (mOnly ? `<span class="hint" style="font-size:.72rem;">強積金${mOnly === mc.length ? '全部' : `有 ${mOnly} 根`} K 線來自每月數據（每月只有一個價格${proMU === 'M' ? '' : '，日K／週K 會較疏落'}）</span>` : '') +
+    (layers.etf && ec.some(c => c.wk) ? '<span class="hint" style="font-size:.72rem;">ETF 約 420 日前的數據以週線保存，日K 模式下該段顯示為週燭</span>' : '') +
+    (layers.etf && !ec.some(c => c.real) ? '<span class="warn" style="font-size:.72rem;">⚠️ data/benchmarks.csv 尚未有 open／high／low 欄位，暫以前收市作開市（沒有影線）。請用新版 update.mjs 運行一次更新。</span>' : '');
+
+  /* ---------- 跨圖十字線同步 ＋ 智能時間對應提示 ---------- */
+  const containing = (cs, t) => cs.find(c => c.ps <= t && t < c.pe);
+  const nearestC = (cs, t) => cs.reduce((best, c) => Math.abs((c.ps + c.pe) / 2 - t) < Math.abs((best.ps + best.pe) / 2 - t) ? c : best, cs[0]);
+  const lastUpTo = (cs, t) => { let r = null; for (const c of cs) { if (c.ps <= t) r = c; else break; } return r; };
+  const ohlc = (o, h, l, c, fx) => `<div class="ohlc4"><span>開</span><b>${fx(o)}</b><span>高</span><b>${fx(h)}</b><span>低</span><b>${fx(l)}</b><span>收</span><b>${fx(c)}</b></div>`;
+  const hide = () => {
+    tip.style.display = 'none';
+    Object.values(layers).forEach(Lr => Lr.el.querySelectorAll('.pro-band,.pro-vx,.pro-hx').forEach(n => n.setAttribute('visibility', 'hidden')));
+  };
+  const move = ev => {
+    const pt = ev.touches ? ev.touches[0] : ev;
+    if (!pt) return;
+    const svg = ev.currentTarget, layer = svg.dataset.layer, Lr = layers[layer];
+    const box = svg.getBoundingClientRect();
+    const sx = (pt.clientX - box.left) * W / box.width, sy = (pt.clientY - box.top) * W / box.width;
+    const t = A0 + (Math.max(L, Math.min(W - R, sx)) - L) / PW * (A1 - A0);
+    // 游標所在那一層決定「錨定 K 線」：上層 → 強積金 K 線；中／下層 → ETF K 線
+    const fromMpf = layer === 'mpf' || !ec.length;
+    const src = fromMpf ? mc : ec;
+    const hit = containing(src, t) || nearestC(src, t);
+    const ps = hit.ps, pe = hit.pe, tc = (ps + pe) / 2;
+
+    // ① 強積金
+    // 錨定在 ETF K 線時：若該期間涵蓋多根強積金 K 線（例如下方週 K、上方日 K），合成同期開高低收；否則取涵蓋該時間點的那一根
+    let mK = hit, mApprox = false;
+    if (!fromMpf) {
+      const inside = mcAll.filter(c => { const m = (c.ps + c.pe) / 2; return m >= ps && m < pe; });
+      if (inside.length > 1) {
+        const z = inside[inside.length - 1];
+        mK = { o: inside[0].o, h: Math.max(...inside.map(c => c.h)), l: Math.min(...inside.map(c => c.l)), c: z.c, d0: inside[0].d0, d: z.d, sma: z.sma, agg: inside.length };
+      } else if (inside.length === 1) mK = inside[0];
+      else { mK = containing(mcAll, tc); if (!mK) { mK = lastUpTo(mcAll, tc); mApprox = true; } }
+    }
+    // ② ③ ETF
+    let eK = null, eMa = null, eSpan = '';
+    if (b) {
+      if (fromMpf) {
+        eK = proEtfAgg(b, ps, pe);
+        const ref = lastUpTo(ecAll, pe - 1); eMa = ref ? ref.ma : null;
+        if (eK) eSpan = eK.stale ? `${fmtDate(eK.d)}（期內未有交易，顯示最近交易日）` : eK.d0 === eK.d ? fmtDate(eK.d) : `${fmtDate(eK.d0)} – ${fmtDate(eK.d)}`;
+      } else {
+        const pb = benchAtOrBefore(b, ps - 1);
+        eK = { ...hit, prevC: pb ? pb.c : null }; eMa = hit.ma;
+        eSpan = hit.d0 === hit.d ? fmtDate(hit.d) : `${fmtDate(hit.d0)} – ${fmtDate(hit.d)}`;
+      }
+    }
+
+    const unit = fromMpf ? proMU : proEU;
+    let html = `<div class="tt-h">📅 ${proSpanTxt(ps, pe, unit)}（以${fromMpf ? '① 強積金' : '② ETF'} ${PRO_UNIT[unit]} 對位）</div>`;
+    if (mK) {
+      const pc = mK.c / mK.o - 1;
+      html += `<div class="tt-s" style="color:#fbbf24;">① 強積金 ${mK.agg ? `${mK.agg} 根${PRO_UNIT[proMU]}合成` : PRO_UNIT[proMU]} · ${mK.d0 === mK.d ? fmtDate(mK.d) : `${fmtDate(mK.d0)} – ${fmtDate(mK.d)}`}${mApprox ? '（最新一期）' : ''}</div>` +
+        ohlc(mK.o, mK.h, mK.l, mK.c, fmtNav) +
+        `<div class="row"><span>當期漲跌幅</span><b class="${clsPct(pc)}">${fmtPct(pc)}</b></div>` +
+        (mK.sma ? `<div class="row"><span>10個月牛熊線</span><b>${fmtNav(mK.sma)} <span class="${clsPct(mK.c / mK.sma - 1)}">(${fmtPct1(mK.c / mK.sma - 1)})</span></b></div>` : '') +
+        (peerSeries.length ? `<div class="row"><span>區間累計（本基金）</span><b class="${clsPct(mK.c / fA.v - 1)}">${fmtPct1(mK.c / fA.v - 1)}</b></div>` +
+          peerSeries.map(s => { const q = priceAtOrBefore(s.g, pe - 1); const r = q && q.t >= s.pA.t ? q.v / s.pA.v - 1 : null;
+            return `<div class="row"><span style="color:${s.color}">↳ ${esc(s.g.providerName)}·${esc(shortName(s.g))}</span><b class="${clsPct(r)}">${fmtPct1(r)}</b></div>`; }).join('') : '');
+    } else html += '<div class="tt-s" style="color:#fbbf24;">① 強積金</div><div class="flat">此日期前未有強積金價格</div>';
+    if (eK) {
+      const pc = eK.prevC ? eK.c / eK.prevC - 1 : eK.c / eK.o - 1;
+      const avg = eK.n ? eK.v / eK.n : 0, ratio = eMa ? avg / eMa : null;
+      const tag = ratio == null ? '' : ratio >= 1.5 ? ' 🔥放量' : ratio <= 0.6 ? ' 💤縮量' : '';
+      html += `<div class="tt-s" style="color:#c4b5fd;">② ${esc(b.symbol)} ${esc(b.name)} · ${eSpan}</div>` +
+        ohlc(eK.o, eK.h, eK.l, eK.c, fmtPx) +
+        `<div class="row"><span>漲跌幅（對上一收市）</span><b class="${clsPct(pc)}">${fmtPct(pc)}</b></div>` +
+        `<div class="tt-s" style="color:#fb923c;">③ ${esc(b.symbol)} 成交量</div>` +
+        `<div class="row"><span>${eK.n > 1 ? `期內合計（${eK.n} 個交易日）` : '當日成交量'}</span><b>${fmtVol(eK.v)}</b></div>` +
+        (eK.n > 1 ? `<div class="row"><span>期內日均</span><b>${fmtVol(avg)}</b></div>` : '') +
+        (ratio != null ? `<div class="row"><span>量能倍數（對20期均量）</span><b class="${ratio >= 1.5 ? 'warn' : ''}">${ratio.toFixed(2)} 倍${tag}</b></div>` : '');
+    } else if (b) html += `<div class="tt-s" style="color:#c4b5fd;">② ${esc(b.symbol)}</div><div class="flat">此期間未有 ETF 數據</div>`;
+
+    // 三層同步：同一時間點的垂直十字線 ＋ 期間高亮帶
+    const xa = Math.max(L, x(ps)), xb = Math.min(W - R, x(pe)), xc = Math.max(L, Math.min(W - R, x(tc)));
+    Object.entries(layers).forEach(([name, o]) => {
+      const band = o.el.querySelector('.pro-band'), vx = o.el.querySelector('.pro-vx'), hx = o.el.querySelector('.pro-hx');
+      band.setAttribute('x', xa.toFixed(1)); band.setAttribute('width', Math.max(1, xb - xa).toFixed(1)); band.setAttribute('visibility', 'visible');
+      vx.setAttribute('x1', xc.toFixed(1)); vx.setAttribute('x2', xc.toFixed(1)); vx.setAttribute('visibility', 'visible');
+      if (name === layer && sy >= o.T && sy <= o.Bot) {
+        const v = o.hi - (sy - o.T) / (o.Bot - o.T) * (o.hi - o.lo);
+        hx.querySelector('line').setAttribute('y1', sy.toFixed(1)); hx.querySelector('line').setAttribute('y2', sy.toFixed(1));
+        hx.querySelector('rect').setAttribute('y', (sy - 7).toFixed(1));
+        const tx = hx.querySelector('text'); tx.setAttribute('y', (sy + 3.5).toFixed(1)); tx.textContent = o.fmt(v);
+        hx.setAttribute('visibility', 'visible');
+      } else hx.setAttribute('visibility', 'hidden');
+    });
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+    const sb = stack.getBoundingClientRect(), px = xc * sb.width / W;
+    // 提示框停靠在不遮擋十字線的一側
+    const tw = tip.offsetWidth, rightX = Math.max(6, sb.width - tw - 6);
+    const dockLeft = px > tw + 12 ? true : px < rightX - 6 ? false : px > sb.width / 2;
+    tip.style.left = (dockLeft ? 6 : rightX) + 'px';
+    tip.style.top = '20px';
+  };
+  Object.values(layers).forEach(o => {
+    o.el.addEventListener('mousemove', move);
+    o.el.addEventListener('touchstart', move, { passive: true });
+    o.el.addEventListener('touchmove', move, { passive: true });
+  });
+  stack.onmouseleave = hide;
+}
+
 
 load();
 </script>

@@ -722,7 +722,9 @@ async function sendTelegram(text) {
   } catch (e) {}
 }
 
-// ---------- 4. 公開市場影子標的（ETF）收市價與成交量（Yahoo Finance 公開圖表 API） ----------
+// ---------- 4. 公開市場影子標的（ETF）真實日線 OHLC 與成交量（Yahoo Finance 公開圖表 API） ----------
+// data/benchmarks.csv 欄位：symbol, name, group, date, open, high, low, close, volume, days
+// 前端以 open / high / low / close 為高相關 ETF 繪製真實的日 K / 週 K / 月 K 陰陽燭圖
 // [代號, 名稱, 類別]：涵蓋強積金主要投資地區、行業、債券及股債混合比例
 const BENCH_POOL = [
   // 港股 / 中國
@@ -767,14 +769,22 @@ async function fetchYahoo(symbol, range = '5y') {
       r.timestamp.forEach((ts, i) => {
         const c = q.close?.[i];
         if (!(c > 0)) return;
-        rows.push({ date: new Date((ts + off) * 1000).toISOString().slice(0, 10), close: +c.toFixed(4), volume: Math.round(q.volume?.[i] || 0) });
+        // 真實日線開高低收：個別交易日若缺開／高／低，以收市價補上；並確保 high ≥ max(open, close)、low ≤ min(open, close)
+        const o = q.open?.[i] > 0 ? q.open[i] : c;
+        const h = Math.max(o, c, q.high?.[i] > 0 ? q.high[i] : 0);
+        const l = Math.min(o, c, q.low?.[i] > 0 ? q.low[i] : Infinity);
+        rows.push({
+          date: new Date((ts + off) * 1000).toISOString().slice(0, 10),
+          open: +o.toFixed(4), high: +h.toFixed(4), low: +l.toFixed(4), close: +c.toFixed(4),
+          volume: Math.round(q.volume?.[i] || 0)
+        });
       });
       return rows;
     } catch (e) { lastErr = e.message; }
   }
   throw new Error(lastErr);
 }
-// 近 420 日保留每日數據；更早的壓縮為每週（週內最後收市、成交量合計、days＝交易日數），控制檔案大小
+// 近 420 日保留每日 OHLC；更早的壓縮為每週（開＝週內首日開市、高／低＝週內最高／最低、收＝週內最後收市、成交量合計、days＝交易日數），控制檔案大小
 function compressBench(rows) {
   const cut = new Date(Date.now() - 420 * 86400000).toISOString().slice(0, 10);
   const out = [];
@@ -784,8 +794,13 @@ function compressBench(rows) {
     const t = Date.parse(r.date + 'T00:00:00Z'), dow = (new Date(t).getUTCDay() + 6) % 7;
     // 週分段同時按月切開，確保每月最後一個交易日都有獨立收市價（月度相關性計算更準確）
     const key = new Date(t - dow * 86400000).toISOString().slice(0, 10) + '|' + r.date.slice(0, 7);
-    if (wk && wk.key === key) { wk.date = r.date; wk.close = r.close; wk.volume += r.volume; wk.days++; }
-    else { if (wk) out.push(wk); wk = { key, date: r.date, close: r.close, volume: r.volume, days: 1 }; }
+    if (wk && wk.key === key) {
+      wk.date = r.date; wk.close = r.close; wk.volume += r.volume; wk.days++;
+      wk.high = Math.max(wk.high, r.high ?? r.close); wk.low = Math.min(wk.low, r.low ?? r.close);
+    } else {
+      if (wk) out.push(wk);
+      wk = { key, date: r.date, open: r.open ?? r.close, high: r.high ?? r.close, low: r.low ?? r.close, close: r.close, volume: r.volume, days: 1 };
+    }
   }
   if (wk) out.push(wk);
   return out.map(({ key, ...r }) => r);
@@ -816,8 +831,10 @@ async function updateBenchmarks() {
   const all = [...keep.entries()].filter(([sym]) => valid.has(sym)).flatMap(([sym, rows]) =>
     rows.sort((a, b) => a.date < b.date ? -1 : 1).map((r, i) => ({ ...r, name: i ? '' : meta.get(sym).name, group: i ? '' : meta.get(sym).group, days: r.days || 1 })))
     .sort((a, b) => a.symbol < b.symbol ? -1 : a.symbol > b.symbol ? 1 : a.date < b.date ? -1 : 1);
-  writeCsv(file, ['symbol', 'name', 'group', 'date', 'close', 'volume', 'days'], all);
-  console.log(`  影子標的數據：成功更新 ${ok}/${BENCH_POOL.length} 隻，共 ${all.length} 行${failed.length ? '；失敗：' + failed.join(', ') : ''}`);
+  // 抓取失敗而沿用的舊行若未有 open / high / low，欄位會留空，前端會自動以前收市作開市補上
+  writeCsv(file, ['symbol', 'name', 'group', 'date', 'open', 'high', 'low', 'close', 'volume', 'days'], all);
+  const withOhlc = all.filter(r => +r.open > 0 && +r.high > 0 && +r.low > 0).length;
+  console.log(`  影子標的數據：成功更新 ${ok}/${BENCH_POOL.length} 隻，共 ${all.length} 行（其中 ${withOhlc} 行有真實 OHLC）${failed.length ? '；失敗：' + failed.join(', ') : ''}`);
 }
 
 // ---------- 主程式 ----------
@@ -849,7 +866,7 @@ try { newDaily.push(...await scrapeOtherDaily()); } catch (e) { console.log('✘
   console.log(`  每日資料：新加入 ${added} 行，總計 ${all.length} 行`);
 }
 
-console.log('▶ 2b. 更新公開市場影子標的（ETF）收市價與成交量');
+console.log('▶ 2b. 更新公開市場影子標的（ETF）真實日線 OHLC 與成交量');
 try { await updateBenchmarks(); } catch (e) { console.log('✘ 影子標的更新失敗（不影響強積金數據）：' + e.message); }
 
 console.log('▶ 2c. 自動判斷宏觀情境（利率、地緣政治、AI 週期、內地政策）');

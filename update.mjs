@@ -326,7 +326,10 @@ function parseMpfaXls(buf, fallbackDate) {
         currentProvider = matchedTarget.id;
       } else {
         const firstCol = r[0] || '';
-        if (firstCol.length > 5 && !/fund/i.test(firstCol) && /scheme|plan|trust|provident|mpf|aia|manulife|hsbc|sun\s*life|bct|boc|principal|fidelity|schroder|bea|hang\s*seng|haitong|fwd|massmutual|yf\s*life|china\s*life/i.test(firstCol)) {
+        // 計劃名稱本身可含 "Fund"（例如 "... Mandatory Provident Fund - ValueChoice"）：亦要視為另一個計劃的標題，
+        // 否則該計劃的基金會被誤算入上一個目標受託人（令基金數目虛增）
+        const schemeTitle = /mandatory\s*provident\s*fund\s*[-–—]|\bscheme\b|master\s*trust/i.test(firstCol);
+        if (firstCol.length > 5 && (schemeTitle || !/fund/i.test(firstCol)) && /scheme|plan|trust|provident|mpf|aia|manulife|hsbc|sun\s*life|bct|boc|principal|fidelity|schroder|bea|hang\s*seng|haitong|fwd|massmutual|yf\s*life|china\s*life/i.test(firstCol)) {
           currentProvider = null;
           continue;
         }

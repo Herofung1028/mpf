@@ -356,7 +356,10 @@ function parseMpfaRows(rows, fallbackDate) {
     const price = typeof pv === 'number' ? pv : /^\s*\d[\d,]*(\.\d+)?\s*$/.test(String(pv ?? '')) ? +String(pv).replace(/,/g, '') : NaN;
     if (!fund || hasCjk(fund) && !/[a-z]{3}/i.test(fund) && !(price > 0)) continue;
     if (!(price > 0) || price >= 100000) continue; // 沒有價格（例如 "--"）的行不收錄
-    out.push({ provider, date: date || fallbackDate, fund, price: price.toFixed(4) });
+    // 下一行是同一基金的官方中文名稱（沒有價格）
+    const nx = rows[i + 1] || [], zhRaw = cleanName(nx[cF]);
+    const zh = zhRaw && hasCjk(zhRaw) && !(typeof nx[cP] === 'number') ? zhRaw : '';
+    out.push({ provider, date: date || fallbackDate, fund, price: price.toFixed(4), zh });
   }
   const map = new Map();
   out.forEach(r => map.set(r.provider + '|' + r.fund, r));
@@ -396,6 +399,7 @@ async function monthlyUpdate() {
 
   const existingRows = readCsv('data/monthly.csv');
   const hasHaitong = existingRows.some(r => r.provider === 'haitong');
+  const needNames = !fs.existsSync('data/fund_names.json'); // 未有官方中文名稱檔 → 重新讀取最新一個月
   const monthCounts = new Map();
   existingRows.forEach(r => { const m = String(r.date).slice(0, 7); monthCounts.set(m, (monthCounts.get(m) || 0) + 1); }); // 以月份計（價格日期未必是月底最後一日）
 
@@ -404,7 +408,7 @@ async function monthlyUpdate() {
   for (const [u, d] of [...urls].sort((a, b) => a[1] < b[1] ? 1 : -1)) {
     idx++;
     const needAutoMulti = !hasHaitong && idx <= 48;
-    if ((monthCounts.get(d.slice(0, 7)) || 0) >= 120 && !backfill && !needAutoMulti) continue;
+    if ((monthCounts.get(d.slice(0, 7)) || 0) >= 120 && !backfill && !needAutoMulti && !(needNames && idx === 1)) continue;
     try {
       const rows = parseMpfaXls(await fetchBuf(u), d);
       if (!rows.length) continue;
@@ -863,6 +867,14 @@ async function updateBenchmarks() {
 console.log('▶ 1. 檢查積金局 11 大受託人每月價格表');
 const monthly = await monthlyUpdate();
 if (monthly.length) {
+  // 官方中文基金名稱（供前端顯示及分類）：data/fund_names.json → { 受託人id: { 英文名: 中文名 } }，以最新月份為準
+  {
+    const nf = 'data/fund_names.json';
+    let names = {};
+    try { if (fs.existsSync(nf)) names = JSON.parse(fs.readFileSync(nf, 'utf8')); } catch (e) {}
+    [...monthly].sort((a, b) => a.date < b.date ? -1 : 1).forEach(r => { if (r.zh) (names[r.provider] = names[r.provider] || {})[r.fund] = r.zh; });
+    fs.writeFileSync(nf, JSON.stringify(names, null, 1) + '\n');
+  }
   // 重新解析過的月份整個月取代舊資料（清走舊版誤歸類的行）
   const fresh = new Set(monthly.map(r => r.date.slice(0, 7)));
   const freshMonths = fresh.size;

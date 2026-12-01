@@ -9,8 +9,9 @@ const MPFA_LIST = process.env.MPFA_URL || 'https://www.mpfa.org.hk/en/info-centr
 const MPFA_FILE = (mon, yy) => `https://www.mpfa.org.hk/en/-/media/files/information-centre/fund-information/monthly-fund-price/consolidated_list_for_${mon}_${yy}_read_only.xls`;
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
-// 全港 11 大主流強積金受託人計劃
+// 全港 11 大主流強積金計劃（以積金局「註冊計劃名稱」配對）
 const TARGET_SCHEMES = [
+  // 計劃名稱會先經 normScheme() 統一空白及各種破折號（積金局檔案內恒生用的是「–」而非「-」）
   { id: 'hangseng', label: '恒生智選', re: /hang\s*seng\s*mandatory\s*provident\s*fund\s*-\s*supertrust\s*plus/i },
   { id: 'manulife', label: '宏利環球精選', re: /manulife\s*global\s*select\s*\(mpf\)\s*scheme/i },
   { id: 'hsbc', label: '滙豐智選', re: /hsbc\s*mandatory\s*provident\s*fund\s*-\s*supertrust\s*plus/i },
@@ -20,12 +21,17 @@ const TARGET_SCHEMES = [
   { id: 'bocp', label: '中銀保誠簡易', re: /boc-prudential\s*easy-choice/i },
   { id: 'bct', label: 'BCT積金之選', re: /bct\s*\(mpf\)\s*pro\s*choice/i },
   { id: 'fidelity', label: '富達退休集成', re: /fidelity\s*retirement\s*master\s*trust/i },
-  { id: 'principal', label: '信安800', re: /principal\s*mpf\s*scheme\s*series\s*800/i },
-  { id: 'bea', label: '東亞享惠', re: /bea\s*\(mpf\)\s*master\s*trust\s*scheme/i },
+  // 信安800 已轉由 BCT 擔任受託人，積金局現稱「BCT MPF Scheme Series 800／BCT強積金計劃800系列」；id 維持 principal 以保留舊持倉設定
+  { id: 'principal', label: 'BCT 800系列（前信安800）', re: /(principal|bct)\s*mpf\s*scheme\s*series\s*800/i },
+  { id: 'bea', label: '東亞集成信託', re: /bea\s*\(mpf\)\s*master\s*trust\s*scheme/i },
 ];
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-const backfill = process.argv[2] === 'backfill';
+// 積金局價格表解析器版本標記：舊版解析會把其他計劃的基金誤算入目標計劃，
+// 首次以新版運行時（未有標記檔）會自動重建全部每月歷史，等同 backfill
+const PARSER_FLAG = 'data/mpfa_parser_v2.flag';
+const rebuildMonthly = !fs.existsSync(PARSER_FLAG);
+const backfill = process.argv[2] === 'backfill' || rebuildMonthly;
 
 fs.mkdirSync('data', { recursive: true });
 fs.mkdirSync('debug', { recursive: true });
@@ -306,54 +312,66 @@ async function fetchBuf(url) {
 }
 function lastDay(y, m) { return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); }
 
+// 積金局每月價格表的實際版面（每行 5 欄）：[核准受託人, 註冊計劃名稱, 成分基金名稱, 單位價格, 備註]
+// ・計劃名稱只出現在該計劃的第一行（英文），下一行是中文名稱
+// ・每隻基金佔兩行：英文行有價格，中文行沒有價格
+// 因此必須以「計劃名稱欄」決定基金屬於哪個計劃；不屬於 11 個目標計劃的基金一律略過。
+// （舊版以第一欄判斷，結果同一受託人旗下其他計劃的基金會被誤算入上一個目標計劃，例如 BCT 積金之選變成 149 隻）
+const hasCjk = s => /[㐀-鿿]/.test(s);
+const normScheme = s => String(s ?? '').replace(/[‐-―−]/g, '-').replace(/\s+/g, ' ').trim();
+function parseMpfaRows(rows, fallbackDate) {
+  let date = '', cS = 1, cF = 2, cP = 3, headRow = -1;
+  for (let i = 0; i < Math.min(rows.length, 20); i++) {
+    const r = (rows[i] || []).map(c => String(c ?? ''));
+    if (!date) {
+      const m = r.join(' ').match(/as\s*at\s*(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/i); // 例：as at 30.10.2026
+      if (m) date = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    }
+    const s = r.findIndex(c => /name\s*of\s*registered\s*scheme/i.test(c));
+    if (s >= 0 && headRow < 0) {
+      headRow = i; cS = s;
+      const f = r.findIndex(c => /name\s*of\s*constituent\s*fund/i.test(c)), p = r.findIndex(c => /unit\s*price/i.test(c));
+      if (f >= 0) cF = f;
+      if (p >= 0) cP = p;
+    }
+  }
+  if (!date) for (const r of rows.slice(0, 15)) { const d = parseDate((r || []).join(' ')); if (d) { date = d; break; } }
+
+  const out = [];
+  let provider = null;
+  for (let i = headRow + 1; i < rows.length; i++) {
+    const r = rows[i] || [];
+    const sRaw = normScheme(r[cS]);
+    if (sRaw) {
+      // 中文名稱行略過；若同一格內「英文＋中文」並列，取中文之前的英文部分
+      const en = hasCjk(sRaw) ? normScheme(sRaw.split(/[　-鿿＀-￯]/)[0]) : sRaw;
+      if (en.length >= 12 || (!hasCjk(sRaw) && /[a-z]{3}/i.test(en))) {
+        const t = TARGET_SCHEMES.find(x => x.re.test(en));
+        provider = t ? t.id : null; // 進入另一個計劃：非目標計劃即停止收錄
+      }
+    }
+    if (!provider) continue;
+    const fund = cleanName(r[cF]);
+    const pv = r[cP];
+    const price = typeof pv === 'number' ? pv : /^\s*\d[\d,]*(\.\d+)?\s*$/.test(String(pv ?? '')) ? +String(pv).replace(/,/g, '') : NaN;
+    if (!fund || hasCjk(fund) && !/[a-z]{3}/i.test(fund) && !(price > 0)) continue;
+    if (!(price > 0) || price >= 100000) continue; // 沒有價格（例如 "--"）的行不收錄
+    out.push({ provider, date: date || fallbackDate, fund, price: price.toFixed(4) });
+  }
+  const map = new Map();
+  out.forEach(r => map.set(r.provider + '|' + r.fund, r));
+  return [...map.values()];
+}
 function parseMpfaXls(buf, fallbackDate) {
   const XLSX = globalThis.__XLSX;
   const wb = XLSX.read(buf, { type: 'buffer' });
   const out = [];
   for (const sn of wb.SheetNames) {
-    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: false, defval: '' });
-    let date = '';
-    for (const r of rows.slice(0, 15)) { const d = parseDate(r.join(' ')); if (d) { date = d; break; } }
-
-    let currentProvider = null;
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i].map(c => String(c || '').trim());
-      const fullLine = r.join(' ');
-      if (!fullLine.trim()) continue;
-
-      const matchedTarget = TARGET_SCHEMES.find(s => s.re.test(fullLine));
-      if (matchedTarget) {
-        currentProvider = matchedTarget.id;
-      } else {
-        const firstCol = r[0] || '';
-        // 計劃名稱本身可含 "Fund"（例如 "... Mandatory Provident Fund - ValueChoice"）：亦要視為另一個計劃的標題，
-        // 否則該計劃的基金會被誤算入上一個目標受託人（令基金數目虛增）
-        const schemeTitle = /mandatory\s*provident\s*fund\s*[-–—]|\bscheme\b|master\s*trust/i.test(firstCol);
-        if (firstCol.length > 5 && (schemeTitle || !/fund/i.test(firstCol)) && /scheme|plan|trust|provident|mpf|aia|manulife|hsbc|sun\s*life|bct|boc|principal|fidelity|schroder|bea|hang\s*seng|haitong|fwd|massmutual|yf\s*life|china\s*life/i.test(firstCol)) {
-          currentProvider = null;
-          continue;
-        }
-      }
-
-      if (!currentProvider) continue;
-
-      const fundCell = r.find(c => /fund/i.test(c) && !TARGET_SCHEMES.some(s => s.re.test(c)));
-      const numCells = r.map(c => c.replace(/,/g, '')).filter(c => /^\d{1,4}\.\d{2,}$/.test(c));
-      const price = numCells.length ? +numCells[numCells.length - 1] : NaN;
-
-      if (fundCell && price > 0 && price < 10000) {
-        let fund = fundCell;
-        TARGET_SCHEMES.forEach(s => { fund = fund.replace(s.re, ''); });
-        fund = cleanName(fund.replace(/^[\s\-–—]+/, ''));
-        if (fund && !/constituent\s*fund/i.test(fund)) {
-          out.push({ provider: currentProvider, date: date || fallbackDate, fund, price: price.toFixed(4) });
-        }
-      }
-    }
+    // raw: true → 價格欄直接取數值（避免 247.8 這類只有一位小數的價格因格式化而被漏掉）
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: '' });
+    if (rows.length) out.push(...parseMpfaRows(rows, fallbackDate));
   }
-  const map = new Map();
-  out.forEach(r => map.set(r.provider + '|' + r.fund, r));
-  return [...map.values()];
+  return out;
 }
 
 async function monthlyUpdate() {
@@ -379,14 +397,14 @@ async function monthlyUpdate() {
   const existingRows = readCsv('data/monthly.csv');
   const hasHaitong = existingRows.some(r => r.provider === 'haitong');
   const monthCounts = new Map();
-  existingRows.forEach(r => monthCounts.set(r.date, (monthCounts.get(r.date) || 0) + 1));
+  existingRows.forEach(r => { const m = String(r.date).slice(0, 7); monthCounts.set(m, (monthCounts.get(m) || 0) + 1); }); // 以月份計（價格日期未必是月底最後一日）
 
   const out = [];
   let miss = 0, idx = 0;
   for (const [u, d] of [...urls].sort((a, b) => a[1] < b[1] ? 1 : -1)) {
     idx++;
     const needAutoMulti = !hasHaitong && idx <= 48;
-    if ((monthCounts.get(d) || 0) >= 120 && !backfill && !needAutoMulti) continue;
+    if ((monthCounts.get(d.slice(0, 7)) || 0) >= 120 && !backfill && !needAutoMulti) continue;
     try {
       const rows = parseMpfaXls(await fetchBuf(u), d);
       if (!rows.length) continue;
@@ -845,7 +863,19 @@ async function updateBenchmarks() {
 console.log('▶ 1. 檢查積金局 11 大受託人每月價格表');
 const monthly = await monthlyUpdate();
 if (monthly.length) {
-  const rows = readCsv('data/monthly.csv');
+  // 重新解析過的月份整個月取代舊資料（清走舊版誤歸類的行）
+  const fresh = new Set(monthly.map(r => r.date.slice(0, 7)));
+  const freshMonths = fresh.size;
+  let rows = readCsv('data/monthly.csv').filter(r => !fresh.has(String(r.date).slice(0, 7)));
+  if (rebuildMonthly) {
+    if (freshMonths >= 12) {
+      // 首次以新版解析器運行：舊資料有「同名基金被其他計劃價格覆蓋」的問題，寧缺勿錯，只保留重新解析的月份
+      console.log(`  ♻ 新版解析器首次運行：以 ${freshMonths} 個月重新解析的資料重建 monthly.csv（捨棄舊有 ${rows.length} 行未能重新下載的資料）`);
+      rows = [];
+      try { fs.rmSync('data/name_map.json', { force: true }); } catch (e) {} // 舊的名稱配對記憶可能指向誤歸類的基金
+      fs.writeFileSync(PARSER_FLAG, 'v2 ' + new Date().toISOString() + '\n');
+    } else console.log(`  ⚠ 只成功重新解析 ${freshMonths} 個月，暫不重建（下次運行會再試）`);
+  }
   const key = r => (r.provider || 'hangseng') + '|' + r.date + '|' + r.fund;
   const map = new Map(rows.map(r => [{ ...r, provider: r.provider || 'hangseng' }].map(x => [key(x), x])[0]));
   monthly.forEach(r => map.set(key(r), r));

@@ -208,11 +208,14 @@ aia,2026-11-27,Age 65 Plus Fund,1.2217,1.2217
 aia,2026-11-27,American Fund,479.3600,479.3600
 aia,2026-11-27,Asian Bond Fund,118.7700,118.7700
 aia,2026-11-27,Asian Equity Fund,492.9300,492.9300
+aia,2026-11-27,Balanced Portfolio,260.3600,260.3600
+aia,2026-11-27,Capital Stable Portfolio,212.7200,212.7200
 aia,2026-11-27,Core Accumulation Fund,1.8307,1.8307
 aia,2026-11-27,Eurasia Fund,260.3400,260.3400
 aia,2026-11-27,European Equity Fund,411.1000,411.1000
 aia,2026-11-27,Global Bond Fund,112.5000,112.5000
 aia,2026-11-27,Greater China Equity Fund,351.3500,351.3500
+aia,2026-11-27,Growth Portfolio,392.3900,392.3900
 aia,2026-11-27,Hong Kong and China Fund,165.4100,165.4100
 aia,2026-11-27,MPF Conservative Fund,127.4100,127.4100
 aia,2026-11-27,North American Equity Fund,556.0900,556.0900
@@ -245,6 +248,7 @@ manulife,2026-11-27,Manulife MPF 2030 Retirement Fund,19.6250,19.6250
 manulife,2026-11-27,Manulife MPF 2035 Retirement Fund,21.0780,21.0780
 manulife,2026-11-27,Manulife MPF 2040 Retirement Fund,21.9660,21.9660
 manulife,2026-11-27,Manulife MPF 2045 Retirement Fund,22.1740,22.1740
+manulife,2026-11-27,Manulife MPF Age 65 Plus Fund,12.2670,12.2670
 manulife,2026-11-27,Manulife MPF China Value Fund,31.9950,31.9950
 manulife,2026-11-27,Manulife MPF Conservative Fund,12.8160,12.8160
 manulife,2026-11-27,Manulife MPF Core Accumulation Fund,18.4830,18.4830
@@ -315,6 +319,7 @@ hangseng,2026-12-01,Core Accumulation Fund,30.8163,30.8163
 hangseng,2026-12-01,European Equity Fund,22.4566,22.4566
 hangseng,2026-12-01,Global Bond Fund,11.5266,11.5266
 hangseng,2026-12-01,Global Equity Fund,32.6284,32.6284
+hangseng,2026-12-01,Global Retirement Income Fund,9.6461,9.6461
 hangseng,2026-12-01,Growth Fund,30.8860,30.8860
 hangseng,2026-12-01,Guaranteed Fund,10.5073,10.5073
 hangseng,2026-12-01,Hang Seng China Enterprises Index Tracking Fund,8.1848,8.1848

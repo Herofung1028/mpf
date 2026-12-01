@@ -313,15 +313,28 @@
   .lg-al { min-width: 118px; text-align: right; }
 
   /* ====== 模組一：每隻基金行尾的「圖表／說明」按鈕 ====== */
-  .bar-row { grid-template-columns: minmax(0, 30%) 1fr 168px auto; }
+  .bar-row, .bar-head { grid-template-columns: minmax(0, 26%) 130px 1fr 190px 126px; }
+  .bar-head { display: grid; gap: 10px; align-items: end; padding: 4px 8px 6px; margin-bottom: 2px; border: 1px solid transparent; border-bottom: 1px solid var(--border); font-size: 0.7rem; color: var(--muted); line-height: 1.3; }
+  .bar-head b { color: var(--text); font-weight: 600; }
+  .bar-head .h-t { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-head .h-v { display: flex; gap: 6px; justify-content: flex-end; }
+  .bar-head .h-v span:first-child { min-width: 64px; text-align: right; }
+  .bar-head .h-v span:last-child { min-width: 112px; text-align: center; }
+  .bar-head .h-b { text-align: center; }
+  .bar-rk { min-width: 0; }
+  /* 回報 % 與對比大市徽章各自定闊，逐行對齊 */
+  .bar-val > b { min-width: 64px; text-align: right; }
+  .bar-val > .ab, .bar-val > .badge { min-width: 112px; justify-content: center; }
+  .bar-btns { justify-content: flex-end; }
   .bar-btns { display: flex; gap: 5px; }
   .bar-btn { padding: 4px 9px; border-radius: 7px; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.08); color: var(--cyan); font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
   .bar-btn.ex { border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.08); color: var(--accent); }
   .bar-btn.on { background: rgba(56,189,248,0.25); border-color: var(--cyan); }
   .bar-btn.ex.on { background: rgba(245,158,11,0.25); border-color: var(--accent); }
   .bar-ex { margin: 2px 0 8px; min-width: 0; }
-  .rk { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 0 6px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); font-size: 0.7rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .rk i { font-style: normal; font-weight: 700; }
+  .rk { display: inline-grid; grid-template-columns: 28px 34px auto; align-items: center; gap: 4px; padding: 0 6px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); font-size: 0.7rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rk b { text-align: right; }
+  .rk i { font-style: normal; font-weight: 700; text-align: left; }
   .rk-sp { display: block; }
   .rk-box { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .rk-box .rk-sp { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; }
@@ -357,8 +370,16 @@
   .pro-legend { font-size: 0.74rem; }
   @media (max-width: 640px) {
     .lg-seg { grid-template-columns: repeat(4, 1fr); }
-    .bar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n v" "t b"; }
-    .bar-btns { grid-area: b; }
+    .bar-row, .bar-head { grid-template-columns: 70px minmax(0, 1fr) auto; grid-template-areas: "n n v" "r t b"; }
+    .bar-head { gap: 4px 8px; padding: 4px 4px 6px; font-size: 0.64rem; }
+    .bar-btns, .bar-head .h-b { grid-area: b; }
+    .bar-rk, .bar-head .h-r { grid-area: r; }
+    .bar-head .h-n { grid-area: n; } .bar-head .h-t { grid-area: t; } .bar-head .h-v { grid-area: v; }
+    .bar-head .h-v span:first-child, .bar-head .h-v span:last-child, .bar-val > b, .bar-val > .ab, .bar-val > .badge { min-width: 0; }
+    .bar-val > b { min-width: 54px; }
+    .bar-val > .ab, .bar-val > .badge { min-width: 98px; }
+    .bar-head .h-v span:first-child { min-width: 54px; } .bar-head .h-v span:last-child { min-width: 98px; }
+    .rk { grid-template-columns: 22px 30px; padding: 0 4px; font-size: 0.66rem; }
     .bar-btn { padding: 4px 7px; font-size: 0.68rem; }
     .lg-row { grid-template-columns: 24px minmax(0, 1fr) auto; gap: 7px; padding: 8px 7px; }
     .lg-right { flex-direction: column; align-items: flex-end; gap: 3px; }
@@ -454,7 +475,7 @@
       <div class="chips" id="catChips" style="margin-bottom:6px;"></div>
       <div class="chips" id="regionChips" style="margin-bottom:6px;"></div>
       <div id="barNote"></div>
-      <div class="hint" style="font-size:.74rem;margin-bottom:6px;">每隻基金行尾：<b style="color:var(--cyan)">🕯️ 圖表</b>＝在該行下方展開三層聯動 K 線；<b style="color:var(--accent)">📝 說明</b>＝展開該基金的走勢診斷。點擊基金名稱或長條，可加入／移出模組二的多基金對比圖（最多 5 隻）。綠色向右＝正回報／高於牛熊線；紅色向左＝負回報／跌穿牛熊線。名稱旁的 <b style="color:var(--text)">#名次 ▲▼</b>＝這隻基金現時的公司內排名，以及比一年前上升／下跌了多少位（詳細每月名次見「📝 說明」）。</div>
+      <div class="hint" style="font-size:.74rem;margin-bottom:6px;">每隻基金行尾：<b style="color:var(--cyan)">🕯️ 圖表</b>＝在該行下方展開三層聯動 K 線；<b style="color:var(--accent)">📝 說明</b>＝展開該基金的走勢診斷。點擊基金名稱或長條，可加入／移出模組二的多基金對比圖（最多 5 隻）。綠色向右＝正回報／高於牛熊線；紅色向左＝負回報／跌穿牛熊線。「排名」欄＝這隻基金現時的公司內名次，以及比一年前上升 ▲／下跌 ▼ 了多少位（每月名次見「📝 說明」）。</div>
       <div class="bars" id="bars"></div>
     </div>
 
@@ -505,15 +526,11 @@
 
 
     <details class="adv" id="advTools">
-      <summary>🧰 進階工具：全部基金診斷 · 詳細數據表 · 評分機制 · 相似 ETF 總覽 · Top 5</summary>
+      <summary>🧰 進階工具：宏觀情境 · 詳細數據表 · 評分機制 · 相似 ETF 總覽 · Top 5</summary>
       <div style="margin-top:12px;">
     <div class="panel" id="analysisPanel">
-      <div class="panel-head">
-        <h2>🔬 全部基金走勢診斷與宏觀推演</h2>
-        <div class="chips" id="anFilter"></div>
-      </div>
-      <div class="macro-strip" id="macroStrip"></div>
-      <div class="an-list" id="anList"></div>
+      <div class="panel-head"><h2>🌍 宏觀情境判斷</h2><span class="hint" style="font-size:.74rem;">各基金「📝 說明」內的走勢推演以此為依據</span></div>
+      <div class="macro-strip" id="macroStrip" style="margin-bottom:0;"></div>
     </div>
 
   <div class="panel" id="tablePanel">
@@ -628,7 +645,21 @@ const FUND_INFO = [
   [/growth/i, '增長基金', '混合資產'],
   [/balanced/i, '平衡基金', '混合資產'],
   [/stable/i, '穩定基金', '混合資產'],
+  // 以下為補充規則（中文名留空 → 顯示積金局官方中文名稱）
+  [/money\s*market|savings\s*fund|rmb\s*(and|&)\s*hkd/i, '', '保守'],
+  [/mixed\s*asset|saveeasy|retireeasy|smart\s*retirement|\b20[2-6]\d\s*retirement|\b20[2-6]\d\s*fund/i, '', '混合資產'],
+  [/aggressive|long\s*term\s*accumulation|manager'?s\s*choice|asset\s*allocation|global\s*diversification|portfolio/i, '', '混合資產'],
+  [/\b(american|eurasia|world|green)\s*fund|\bsar\s*fund|tracker|china\s*value/i, '', '股票'],
 ];
+// 仍未能分類時，以官方中文名稱判斷
+function catFromZh(zh) {
+  if (/貨幣市場|儲蓄基金|保守/.test(zh)) return '保守';
+  if (/保證|保本/.test(zh)) return '保證';
+  if (/債券/.test(zh)) return '債券';
+  if (/混合|均衡|平衡|增長|平穩|穩定|組合|退休|儲蓄易|資產配置|分散/.test(zh)) return '混合資產';
+  if (/股票|指數|追蹤/.test(zh)) return '股票';
+  return null;
+}
 const infoOf = name => {
   const f = FUND_INFO.find(([re]) => re.test(name));
   if (f) return { zh: f[1], cat: f[2] };
@@ -776,11 +807,11 @@ function riskStats(f) {
 const REGION_RULES = [
   ['health', /health\s*care|healthcare/i],
   ['jp', /japan|korea|taiwan/i],
-  ['hk', /hong\s*kong|china|chinese|h-?share|hang\s*seng/i],
-  ['na', /north\s*america|united\s*states|u\.s\.|\bus\s+equity|\bs&p/i],
+  ['hk', /hong\s*kong|china|chinese|h-?share|hang\s*seng|\bhk\b|\bsar\s*fund/i],
+  ['na', /north\s*america|\bamerica(n|s)?\b|united\s*states|u\.s\.|\bus\s+equity|\bs&p/i],
   ['eu', /europe/i],
-  ['ap', /asia|pacific/i],
-  ['glb', /global|international|world/i],
+  ['ap', /\basia|pacific/i],
+  ['glb', /global|international|world|eurasia|green|multi-sector/i],
 ];
 const REGION_LABELS = { hk: '港股/中國', na: '北美/美股', glb: '環球股票', apjp: '亞太/日本', eu: '歐洲', health: '康健護理' };
 function regionOf(f) {
@@ -982,13 +1013,17 @@ function mergeSplitSeries(map) {
 /* ================= 載入 ================= */
 async function load() {
   const restored = readShareParams();
-  const [daily, monthly, statusJson, benchRows, macroJson] = await Promise.all([
+  const [daily, monthly, statusJson, benchRows, macroJson, namesJson] = await Promise.all([
     getCsv('data/daily.csv'),
     getCsv('data/monthly.csv'),
     getJson('data/status.json'),
     getCsv('data/benchmarks.csv'),
-    getJson('data/macro_outlook.json')
+    getJson('data/macro_outlook.json'),
+    getJson('data/fund_names.json')
   ]);
+  // 積金局官方中文基金名稱（由 update.mjs 產生；未有此檔時沿用內置中文名或英文名）
+  const official = new Map();
+  Object.entries(namesJson || {}).forEach(([p, m]) => Object.entries(m || {}).forEach(([en, zh]) => official.set(keyOf(p, en), zh)));
   setMacro(macroJson);
   BENCHES = buildBenches(benchRows);
   const map = new Map();
@@ -1015,7 +1050,13 @@ async function load() {
     pts.forEach(p => { p.sma = calcSma10M(pts, p.t); });
     const info = infoOf(f.name);
     const obj = { ...f, ...info, pts };
-    { const cm = f.name.match(/\bclass\s*([A-Za-z0-9]{1,2})\b/i); if (cm && obj.zh) obj.zh += `（${cm[1].toUpperCase()}類）`; }
+    {
+      const off = official.get(f.key) || (f.aliasKeys || []).map(k => official.get(k)).find(Boolean);
+      const cm = f.name.match(/\bclass\s*([A-Za-z0-9]{1,2})\b/i);
+      if (!obj.zh && off) obj.zh = off;                                 // 內置字典沒有的基金 → 用官方中文名稱
+      else if (cm && obj.zh) obj.zh += `（${cm[1].toUpperCase()}類）`;   // 同一基金的不同單位類別
+      if (obj.cat === '其他' && off) obj.cat = catFromZh(off) || obj.cat;
+    }
     obj.mom3 = changeOver(obj, 91);
     obj.mom6 = changeOver(obj, 182);
     obj.y1 = changeOver(obj, 365);
@@ -2225,28 +2266,7 @@ function renderMacroStrip() {
     (ev.length ? `<details style="flex-basis:100%;"><summary style="font-size:.74rem;">📊 宏觀判斷依據（🤖 自動 ✍️ 手動 ⏳ 數據暫缺沿用上次）</summary><ul style="margin:4px 0 0 18px;color:var(--muted);line-height:1.6;">${ev.map(k => `<li><b style="color:var(--text)">${SRC_TAG[src(k)] || ''}${MACRO_LABELS[k]._}（${MACRO_LABELS[k][MACRO[k]]}）</b>：${esc(MACRO_META.evidence[k])}${src(k) === 'manual' ? '（已被手動覆蓋，以上為自動判斷參考）' : ''}</li>`).join('')}</ul></details>` : '');
 }
 function renderAnalysis(pool) {
-  if (proAnchor === 'an') proEl.remove(); // 先取出看盤組，避免被 innerHTML 清走
-  renderMacroStrip();
-  const base = visibleRows(pool);
-  const up = base.filter(f => f.sig.code === 'RISING' || f.sig.code === 'BULL'), dn = base.filter(f => f.sig.code === 'FADING' || f.sig.code === 'BEAR');
-  document.getElementById('anFilter').innerHTML = [['all', `全部 ${base.length}`], ['up', `🚀🟢 正在轉強 ${up.length}`], ['down', `⚠️🔴 轉差與轉弱 ${dn.length}`]]
-    .map(([k, l]) => `<button class="chip sub ${k === anFilter ? 'active' : ''}" data-anf="${k}">${l}</button>`).join('');
-  document.querySelectorAll('[data-anf]').forEach(b => b.onclick = () => { anFilter = b.dataset.anf; anShowAll = false; renderAnalysis(pool); });
-  const rows = (anFilter === 'up' ? up : anFilter === 'down' ? dn : base).slice()
-    .sort((a, b) => (a.sig.code === 'SAFE') - (b.sig.code === 'SAFE') || fScore(b) - fScore(a));
-  const LIMIT = 8, shown = anShowAll ? rows : rows.slice(0, LIMIT);
-  document.getElementById('anList').innerHTML = (shown.length ? shown.map((f, i) => anCard(f, i < 2)).join('') : '<div class="hint">此篩選條件下沒有基金</div>') +
-    (rows.length > LIMIT ? `<button class="btn-action cyan" id="anMore" style="justify-self:center;">${anShowAll ? '收起' : `顯示全部 ${rows.length} 隻`}</button>` : '');
-  const more = document.getElementById('anMore');
-  if (more) more.onclick = () => { anShowAll = !anShowAll; renderAnalysis(pool); };
-  document.querySelectorAll('#anList [data-anchart]').forEach(b => b.onclick = ev => {
-    ev.preventDefault(); const k = b.dataset.anchart;
-    if (!selected.includes(k)) { if (selected.length >= 5) selected.pop(); selected.unshift(k); }
-    kFundKey = k; saveSelected(); refreshSelection();
-    document.getElementById('chartPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  document.querySelectorAll('#anList [data-anpro]').forEach(b => b.onclick = ev => { ev.preventDefault(); openPro(b.dataset.anpro, 'an'); });
-  if (proKey && proAnchor === 'an') { if (placePro()) renderPro(); else closePro(); }
+  renderMacroStrip(); // 逐隻基金診斷已移到模組一每行的「📝 說明」，這裡只更新宏觀情境
 }
 function anCard(f, open) {
   const mv = macroView(f), tilt = tiltOf(mv.score), tv = techView(f.tech);
@@ -2273,8 +2293,7 @@ function anCard(f, open) {
         ${sma && f.sig.code !== 'SAFE' ? `<div class="hint" style="font-size:.74rem;margin-top:3px;">📍 關鍵價位：10 個月線 ${sma.toFixed(4)}；長線轉弱觸發位 ${(sma * 0.98).toFixed(4)}；穩步強勢確認位 ${(sma * 1.02).toFixed(4)}（現價 ${f.pts[f.pts.length - 1].v.toFixed(4)}）</div>` : ''}
         <div class="hint" style="font-size:.74rem;">👀 觀察重點：${mv.watch.join('、')}</div></div>
       <div class="an-sec"><h4>🛡️ 收費性價比與同公司替代方案</h4><p>${feeText(f)}</p>${altHtml(f)}</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-action cyan" data-anchart="${f.key}" style="font-size:.74rem;">📈 在走勢圖查看</button>
-        <button class="btn-action" data-anpro="${f.key}" style="font-size:.74rem;">🕯️ 三層聯動 K 線看盤</button></div>
+
     </div>
   </details>`;
 }
@@ -2405,11 +2424,12 @@ function renderBars(pool) {
     if (f.bench.type === 'self') return '<span class="ab a-bench">基準</span>';
     return alphaBadge(barPeriod === 'y1' ? f.a1 : f.a6, '');
   };
-  document.getElementById('bars').innerHTML = (list.length ? list.map(({ f, v }) => {
+  document.getElementById('bars').innerHTML = barHead() + (list.length ? list.map(({ f, v }) => {
     const si = selected.indexOf(f.key);
     const w = Math.abs(v) / tot * 100, left = v >= 0 ? zero : zero - w;
     return `<div class="bar-row ${si >= 0 ? 'sel' : ''}" data-bkey="${f.key}" title="${esc(f.name)}">
-      <div class="bar-name"><span class="dot" ${si >= 0 ? `style="background:${SERIES_COLORS[si]};border-color:${SERIES_COLORS[si]}"` : ''}></span><span>${sigIcon(f)}</span><span class="nm">${providerFilter === 'all' ? `<span class="ptag">${esc(f.providerName)}</span>` : ''}${esc(f.zh || f.name)}</span>${rankChip(f)}</div>
+      <div class="bar-name"><span class="dot" ${si >= 0 ? `style="background:${SERIES_COLORS[si]};border-color:${SERIES_COLORS[si]}"` : ''}></span><span>${sigIcon(f)}</span><span class="nm">${providerFilter === 'all' ? `<span class="ptag">${esc(f.providerName)}</span>` : ''}${esc(f.zh || f.name)}</span></div>
+      <div class="bar-rk">${rankChip(f)}</div>
       <div class="bar-track"><div class="bar-zero" style="left:${zero.toFixed(2)}%"></div><div class="bar-fill ${v >= 0 ? 'pos' : 'neg'}" style="left:${left.toFixed(2)}%;width:${Math.max(0.4, w).toFixed(2)}%"></div></div>
       <div class="bar-val"><b class="${clsPct(v)}">${fmtPct(v)}</b>${alphaFor(f)}</div>
       <div class="bar-btns"><button class="bar-btn ${proAnchor === 'bar' && proKey === f.key ? 'on' : ''}" data-bpro="${f.key}" title="展開三層聯動 K 線（強積金 K 線 ＋ 相似 ETF K 線 ＋ 成交量）">🕯️ 圖表</button><button class="bar-btn ex ${barExKey === f.key ? 'on' : ''}" data-bex="${f.key}" title="展開這隻基金的走勢診斷與宏觀推演">📝 說明</button></div>
@@ -2797,7 +2817,7 @@ function markProRows() {
   document.querySelectorAll('.lg-row').forEach(r => r.classList.toggle('open', proAnchor === 'league' && r.dataset.lkey === proKey));
   document.querySelectorAll('[data-bpro]').forEach(b => b.classList.toggle('on', proAnchor === 'bar' && b.dataset.bpro === proKey));
 }
-// 模組一每隻基金行尾的「📝 說明」：展開模組三同一張診斷卡
+// 模組一每隻基金行尾的「📝 說明」：展開該基金的診斷卡
 let barExKey = null;
 function showInChart(k) {
   if (!selected.includes(k)) { if (selected.length >= 5) selected.pop(); selected.unshift(k); }
@@ -3159,7 +3179,18 @@ function rankChip(f) {
   if (!h || !h[h.length - 1].now) return '';
   const cur = h[h.length - 1];
   const tip = `${providerFilter === 'all' ? '全港' : '公司內'}排名（按${BAR_LABEL[barPeriod]}）：` + h.map(p => `${p.now ? '現時' : isoOf(p.t).slice(0, 7).replace('-', '/')} #${p.rank}`).join(' → ') + `（共 ${cur.n} 隻）`;
-  return `<span class="rk" title="${esc(tip)}"><b>#${cur.rank}</b>${rankDelta(h)}<span class="m-hide">${rankSpark(h, 54, 16)}</span></span>`;
+  return `<span class="rk" title="${esc(tip)}"><b>#${cur.rank}</b>${rankDelta(h) || '<i></i>'}<span class="m-hide">${rankSpark(h, 54, 16)}</span></span>`;
+}
+// 模組一欄位標題：說明下方每一列各欄的意思
+function barHead() {
+  const lab = BAR_LABEL[barPeriod], scope = providerFilter === 'all' ? '全港' : '公司內';
+  return `<div class="bar-head">
+    <div class="h-n">基金（訊號 · 名稱）</div>
+    <div class="h-r" title="${scope}名次，及比一年前上升／下跌多少位"><span class="m-hide">${scope}</span>排名<span class="m-hide"> · 一年升跌</span></div>
+    <div class="h-t">◀ 負　<b>${lab}</b><span class="m-hide">長條</span>　正 ▶</div>
+    <div class="h-v"><span>${barPeriod === 'dev' ? '偏離 %' : '回報 %'}</span><span>${barPeriod === 'dev' ? '趨勢訊號' : '對比大市'}</span></div>
+    <div class="h-b">展開</div>
+  </div>`;
 }
 function rankSection(f) {
   const h = rankHistory().get(f.key);

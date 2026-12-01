@@ -391,22 +391,6 @@
       <div class="pgrid" id="providerGrid"></div>
       <div class="prov-dates" id="provDates"></div>
     </div>
-
-    <!-- 🏆 跨受託人全混合排行榜（點擊基金即展開三層聯動 K 線看盤組） -->
-    <div class="panel" id="leaguePanel">
-      <div class="panel-head">
-        <h2>🏆 全港強積金全混合表現排行榜（跨受託人總榜）</h2>
-        <span class="hint" id="lgCount" style="font-size:.74rem;"></span>
-      </div>
-      <div class="segmented lg-seg" id="lgSeg"></div>
-      <div class="chips" id="lgCats" style="margin:8px 0 6px;"></div>
-      <div class="hint" style="font-size:.74rem;margin-bottom:8px;">
-        所有受託人的基金放在同一個榜內，按所選週期的回報率由高至低排名。回報以<b style="color:var(--text)">每隻基金自己的最新價格日期</b>往前計算，所以每行都標明「數據更新至」日期（每日／每月）。
-        <b style="color:var(--text)">點擊任何一隻基金</b>，即在該行下方展開「強積金 K 線 ＋ 高相關 ETF K 線 ＋ ETF 成交量」三層同步聯動看盤組。
-      </div>
-      <div class="lg-list" id="lgList"></div>
-      <div class="hint" id="lgNote" style="font-size:.72rem;margin-top:8px;"></div>
-    </div>
   </section>
 
   <!-- 第二層：公司專屬全圖表視圖 -->
@@ -418,6 +402,23 @@
     </div>
 
     <div class="pulse" id="pulse"></div>
+
+    <div id="cvStale"></div>
+    <!-- 🏆 全港排行榜：只在「跨公司全港總覽」顯示（點擊基金即展開三層聯動 K 線看盤組） -->
+    <div class="panel" id="leaguePanel" style="display:none;">
+      <div class="panel-head">
+        <h2>🏆 全港強積金表現排行榜（所有公司）</h2>
+        <span class="hint" id="lgCount" style="font-size:.74rem;"></span>
+      </div>
+      <div class="segmented lg-seg" id="lgSeg"></div>
+      <div class="chips" id="lgCats" style="margin:8px 0 6px;"></div>
+      <div class="chips" id="lgTopChips" style="margin-bottom:6px;"></div>
+      <div class="hint" style="font-size:.74rem;margin-bottom:8px;">
+        全港所有公司的基金按所選週期回報由高至低排名；每行標明強弱訊號及「數據更新至」日期。<b style="color:var(--text)">點擊任何一隻基金</b>，即在該行下方展開三層同步聯動 K 線看盤組。
+      </div>
+      <div class="lg-list" id="lgList"></div>
+      <div class="hint" id="lgNote" style="font-size:.72rem;margin-top:8px;"></div>
+    </div>
 
     <div class="panel" id="barPanel">
       <div class="panel-head">
@@ -1005,6 +1006,12 @@ async function load() {
     obj.risk = riskStats(obj);
     return obj;
   }).filter(f => f.pts.length);
+  {
+    const newestT = FUNDS.reduce((m, f) => Math.max(m, f.pts[f.pts.length - 1].t), 0);
+    const isLive = f => newestT - f.pts[f.pts.length - 1].t <= LG_STALE_DAYS * DAY;
+    STALE_FUNDS = FUNDS.filter(f => !isLive(f));
+    FUNDS = FUNDS.filter(isLive);
+  }
 
   FUNDS.forEach(f => { f.region = regionOf(f); });
   FUNDS.forEach(f => { f.bench = assignBenchmark(f); });
@@ -1029,7 +1036,7 @@ async function load() {
   const lastAny = FUNDS.reduce((m, f) => f.pts[f.pts.length - 1].d > m ? f.pts[f.pts.length - 1].d : m, '');
   SYNC_ISO = statusJson?.updated || '';
   const syncTime = statusJson?.updated ? new Date(statusJson.updated).toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong' }) : '未知';
-  st.innerHTML = `已載入 <b>${availProviders.length}</b> 間受託人共 <b>${FUNDS.length}</b> 隻基金 ｜ 最新價格日期：<b>${fmtDate(lastAny)}</b>（最後檢查：${syncTime}）`;
+  st.innerHTML = `已載入 <b>${availProviders.length}</b> 間受託人共 <b>${FUNDS.length}</b> 隻基金 ｜ 最新價格日期：<b>${fmtDate(lastAny)}</b>（最後檢查：${syncTime}）${STALE_FUNDS.length ? ` ｜ 已隱藏 ${STALE_FUNDS.length} 隻已停止更新的舊基金` : ''}`;
 
   // 各受託人數據更新日期
   const todayT = Date.now();
@@ -2283,7 +2290,6 @@ function showHome() {
   document.getElementById('homeView').style.display = '';
   document.getElementById('companyView').style.display = 'none';
   buildProviderGrid();
-  renderLeague();
   renderPortfolio(FUNDS.filter(f => holdings[f.key] > 0 || targets[f.key] > 0));
 }
 function enterCompany(id) {
@@ -2307,6 +2313,8 @@ function renderCompany() {
   const pool = getFilteredFunds();
   document.getElementById('cvTitle').textContent = providerFilter === 'all' ? '🌐 跨公司全港總覽' : `🏢 ${PROVIDERS[providerFilter] || providerFilter}`;
   renderPulse(pool);
+  renderStaleNote();
+  renderLeague();
   renderTop5(pool);
   buildCatChips(pool);
   renderBars(pool);
@@ -2339,7 +2347,7 @@ function gridCell(id) {
     <div class="pn">${id === 'all' ? '🌐 跨公司全港總覽' : esc(PROVIDERS[id] || id)}</div>
     <div class="pc">共 ${fs.length} 隻 · <b>${strong} 隻強勢</b></div>
     <div class="pb">${best ? `最強：${id === 'all' ? esc(best.providerName) + ' ' : ''}<b>${esc(short(best))}</b> <span class="${clsPct(best.mom6)}">${fmtPct1(best.mom6)}</span>` : '—'}</div>
-    <div class="pd">${id === 'all' ? `${AVAIL.length} 間受託人` : `數據至 ${fmtDate(last)}（${daily ? '每日' : '每月'}）`}</div>
+    <div class="pd">${id === 'all' ? `${AVAIL.length} 間受託人 · 內有全港排行榜` : `數據至 ${fmtDate(last)}（${daily ? '每日' : '每月'}）`}</div>
   </button>`;
 }
 function buildProviderGrid() {
@@ -2509,8 +2517,18 @@ document.getElementById('btnCsv').onclick = () => {
 let SYNC_ISO = '';
 const LG_PERIODS = [['1個月', 30], ['3個月', 91], ['6個月', 182], ['1年', 365], ['2年', 730], ['3年', 1095], ['4年', 1461], ['5年', 1826]];
 const LG_STALE_DAYS = 100; // 超過 100 日沒有新價格的基金（多數已終止或合併）不列入總榜
-const LG_TOP = 20;
-let lgDays = 365, lgCat = '全部', lgShowAll = false;
+const LG_TOPS = [10, 20, 30, 50, 100, 0]; // 0 = 全部
+let lgDays = 365, lgCat = '全部', lgTop = 20, lgStrong = false;
+let STALE_FUNDS = []; // 超過 LG_STALE_DAYS 日沒有新價格的舊基金（已終止／改名／合併），不計入任何公司
+try { const n = localStorage.getItem('mpf_lgtop_v1'); if (n != null && LG_TOPS.includes(+n)) lgTop = +n; } catch (e) {}
+// 公司頁頂部：列出被隱藏的舊基金，方便核對基金數目
+function renderStaleNote() {
+  const el = document.getElementById('cvStale');
+  const list = STALE_FUNDS.filter(f => providerFilter === 'all' || f.provider === providerFilter);
+  const liveN = getFilteredFunds().length;
+  el.innerHTML = list.length ? `<details class="rules" style="margin:0 2px 12px;"><summary>ℹ️ 現有 <b style="color:var(--text)">${liveN}</b> 隻基金；另有 ${list.length} 隻超過 ${LG_STALE_DAYS} 日沒有新價格的舊基金已隱藏（多數已終止、改名或合併）— 按此查看</summary>
+    <ul>${list.sort((a, b) => a.lastD < b.lastD ? 1 : -1).map(f => `<li>${providerFilter === 'all' ? `[${esc(f.providerName)}] ` : ''}${esc(f.name)}（最後價格 ${fmtDate(f.lastD)}）</li>`).join('')}</ul></details>` : '';
+}
 try { const d = +localStorage.getItem('mpf_lgdays_v1'); if (LG_PERIODS.some(p => p[1] === d)) lgDays = d; } catch (e) {}
 // 每隻基金在某週期的回報與 Alpha（Alpha 沿用原有基準配對引擎，基金與基準以相同結束日期計算）
 function lgStat(f, days) {
@@ -2526,8 +2544,12 @@ function leagueDate(f) {
   return `<span class="lg-date ${f.isDailyFeed ? 'd' : 'm'} ${stale ? 'stale' : ''}" title="此基金最新價格日期；回報由此日往前計算">🕒 數據更新至 ${fmtDate(f.lastD)}（${f.isDailyFeed ? '每日' : '每月'}）</span>`;
 }
 function renderLeague() {
-  const list = document.getElementById('lgList');
+  const list = document.getElementById('lgList'), panel = document.getElementById('leaguePanel');
   if (!list || !FUNDS.length) return;
+  // 排行榜只在「跨公司全港總覽」出現；個別公司頁只比較自己旗下基金
+  const on = view === 'company' && providerFilter === 'all';
+  panel.style.display = on ? '' : 'none';
+  if (!on) { if (proAnchor === 'league' && proKey) closePro(); return; }
   if (proAnchor === 'league') proEl.remove(); // 先取出看盤組，避免被 innerHTML 清走
   const label = LG_PERIODS.find(p => p[1] === lgDays)[0];
   document.getElementById('lgSeg').innerHTML = LG_PERIODS.map(([l, d]) => `<button class="seg-btn ${d === lgDays ? 'active' : ''}" data-lgd="${d}">${l}</button>`).join('');
@@ -2540,10 +2562,15 @@ function renderLeague() {
   document.getElementById('lgCats').innerHTML = cats.map(c => `<button class="chip ${c === lgCat ? 'active' : ''}" data-lgc="${c}">${c} ${c === '全部' ? live.length : live.filter(f => f.cat === c).length}</button>`).join('');
 
   const rows = live.filter(f => lgCat === '全部' || f.cat === lgCat).map(f => ({ f, ...lgStat(f, lgDays) }));
-  const ok = rows.filter(r => r.r != null && isFinite(r.r)).sort((a, b) => b.r - a.r);
-  const naN = rows.length - ok.length;
-  const shown = lgShowAll ? ok : ok.slice(0, LG_TOP);
-  document.getElementById('lgCount').textContent = `${label}回報 · ${lgCat === '全部' ? '全部類別' : lgCat} · 共 ${ok.length} 隻排名`;
+  const okAll = rows.filter(r => r.r != null && isFinite(r.r)).sort((a, b) => b.r - a.r);
+  const naN = rows.length - okAll.length;
+  const strongN = okAll.filter(r => isStrong(r.f)).length;
+  const ok = lgStrong ? okAll.filter(r => isStrong(r.f)) : okAll;
+  const shown = lgTop ? ok.slice(0, lgTop) : ok;
+  document.getElementById('lgCount').innerHTML = `${label}回報 · ${lgCat === '全部' ? '全部類別' : lgCat} · 顯示 ${shown.length} / ${ok.length} 隻 · 其中 <b class="up">${shown.filter(r => isStrong(r.f)).length} 隻強勢</b>`;
+  document.getElementById('lgTopChips').innerHTML = '<span style="font-size:.74rem;color:var(--muted);align-self:center;">顯示數量：</span>' +
+    LG_TOPS.map(n => `<button class="chip sub ${n === lgTop ? 'active' : ''}" data-lgt="${n}">${n ? 'Top ' + n : '全部 ' + ok.length}</button>`).join('') +
+    `<button class="chip sub ${lgStrong ? 'active' : ''}" id="lgStrongBtn" title="只顯示 🚀 加速轉強 及 🟢 穩步強勢 的基金">${lgStrong ? '✓ ' : ''}🚀🟢 只看強勢（${strongN}）</button>`;
 
   list.innerHTML = (shown.length ? shown.map(({ f, r, a }, i) => {
     const alpha = f.bench.type === 'self' ? `<span class="ab a-bench">${f.bench.label}</span>`
@@ -2554,15 +2581,14 @@ function renderLeague() {
       <div class="lg-rank ${i < 3 ? 'top' : ''}">${i + 1}</div>
       <div class="lg-main">
         <div class="lg-name"><span class="ptag">${esc(f.providerName)}</span>${esc(f.zh || f.name)}</div>
-        <div class="lg-sub">${etf}${leagueDate(f)}</div>
+        <div class="lg-sub"><span class="badge ${f.sig.cls}">${f.sig.label}</span>${leagueDate(f)}${etf}</div>
       </div>
       <div class="lg-right">
         <div class="lg-ret ${clsPct(r)}">${fmtPct(r)}<small>${label}回報</small></div>
         <div class="lg-al" title="${f.bench.type === 'self' ? '此基金本身即為基準' : `跑贏大市 Alpha（${label}）＝基金回報 − ${esc(f.bench.label || '基準')}回報`}">${alpha}</div>
       </div>
     </div>`;
-  }).join('') : '<div class="hint">此週期及類別下沒有足夠數據的基金</div>') +
-    (ok.length > LG_TOP ? `<button class="btn-action cyan" id="lgMore" style="justify-self:center;margin-top:6px;">${lgShowAll ? `收起，只顯示 Top ${LG_TOP}` : `展開全部 ${ok.length} 隻`}</button>` : '');
+  }).join('') : '<div class="hint">此週期及篩選條件下沒有基金</div>');
 
   document.getElementById('lgNote').innerHTML = [
     naN ? `另有 ${naN} 隻基金的歷史未滿「${label}」，未列入此週期排名。` : '',
@@ -2574,10 +2600,13 @@ function renderLeague() {
     lgDays = +b.dataset.lgd; try { localStorage.setItem('mpf_lgdays_v1', String(lgDays)); } catch (e) {}
     renderLeague();
   });
-  document.querySelectorAll('[data-lgc]').forEach(b => b.onclick = () => { lgCat = b.dataset.lgc; lgShowAll = false; renderLeague(); });
+  document.querySelectorAll('[data-lgc]').forEach(b => b.onclick = () => { lgCat = b.dataset.lgc; renderLeague(); });
+  document.querySelectorAll('[data-lgt]').forEach(b => b.onclick = () => {
+    lgTop = +b.dataset.lgt; try { localStorage.setItem('mpf_lgtop_v1', String(lgTop)); } catch (e) {}
+    renderLeague();
+  });
+  document.getElementById('lgStrongBtn').onclick = () => { lgStrong = !lgStrong; renderLeague(); };
   list.querySelectorAll('[data-lkey]').forEach(el => el.onclick = () => openPro(el.dataset.lkey, 'league'));
-  const more = document.getElementById('lgMore');
-  if (more) more.onclick = () => { lgShowAll = !lgShowAll; renderLeague(); };
   if (proKey && proAnchor === 'league') { placePro(); renderPro(); }
 }
 
@@ -2807,7 +2836,7 @@ function renderPro() {
   });
   proEl.querySelectorAll('[data-proetf]').forEach(btn => btn.onclick = () => {
     pickShadow(f, btn.dataset.proetf);
-    if (view === 'home') renderLeague(); else renderCompany(); // 同步更新各處的相似 ETF 徽章
+    renderCompany(); // 同步更新各處的相似 ETF 徽章
   });
   const nb = proEl.querySelector('#proNearBtn');
   if (nb) nb.onclick = () => { proNear = !proNear; renderPro(); };

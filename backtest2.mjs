@@ -46,11 +46,28 @@ function readCsv(file) {
 }
 
 // ---------- 數據 ----------
+// Yahoo 對 range=max 會自動改為每月數據，所以改為分段（每段 8 年）下載每日數據再合併
 async function fetchYahoo(symbol, range) {
+  if (range !== 'max') return fetchYahooChunk(symbol, `range=${range}`);
+  const now = Math.floor(Date.now() / 1000), Y8 = 8 * 365 * 86400, all = new Map();
+  let lastErr = '';
+  for (let p2 = now; p2 > Date.UTC(2001, 0, 1) / 1000; p2 -= Y8) {
+    try { (await fetchYahooChunk(symbol, `period1=${p2 - Y8}&period2=${p2}`)).forEach(r => all.set(r.date, r)); }
+    catch (e) { lastErr = e.message; if (all.size) break; } // 已到上市日期之前
+    await sleep(250);
+  }
+  if (!all.size) throw new Error(lastErr || '沒有數據');
+  const rows = [...all.values()].sort((a, b) => a.date < b.date ? -1 : 1);
+  // 確認真的是每日數據（相鄰兩個價的日期差距中位數應為 1 日）
+  const gaps = rows.slice(1).map((r, i) => (Date.parse(r.date) - Date.parse(rows[i].date)) / 86400000).sort((a, b) => a - b);
+  if (gaps.length && gaps[gaps.length >> 1] > 4) throw new Error('取得的不是每日數據');
+  return rows;
+}
+async function fetchYahooChunk(symbol, query) {
   let lastErr = '';
   for (const host of ['query1', 'query2']) {
     try {
-      const url = `https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d&includePrePost=false`;
+      const url = `https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?${query}&interval=1d&includePrePost=false`;
       const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(45000) });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const j = await res.json();

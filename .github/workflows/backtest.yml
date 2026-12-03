@@ -3,11 +3,11 @@ name: 影子 ETF 訊號回測（手動啟動）
 on:
   workflow_dispatch:
     inputs:
-      range:
-        description: '回測年期（Yahoo 每日數據）'
+      which:
+        description: '回測項目：2 = 第二輪（其他規則＋強弱輪動）；1 = 第一輪（200天線＋J2）'
         type: choice
-        options: ['10y', '5y', 'max']
-        default: '10y'
+        options: ['2', '1']
+        default: '2'
       corr:
         description: '相似度門檻（0.9 = 九成；0.95 = 九成半）'
         type: string
@@ -33,13 +33,16 @@ jobs:
 
       - name: 執行回測
         env:
-          BT_RANGE: ${{ inputs.range }}
           BT_CORR: ${{ inputs.corr }}
           BT_DELAY: ${{ inputs.delay }}
-        run: node backtest.mjs
-
-      - name: 在本頁顯示報告
-        run: cat backtest/report.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [ "${{ inputs.which }}" = "1" ]; then
+            node backtest.mjs
+            cat backtest/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            node backtest2.mjs
+            cat backtest/report2.md >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: 儲存報告至 GitHub
         run: |
@@ -47,7 +50,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add backtest
-            git commit -m "chore: 更新影子 ETF 訊號回測報告"
+            git commit -m "chore: 更新回測報告"
             git pull --rebase
             git push
           else

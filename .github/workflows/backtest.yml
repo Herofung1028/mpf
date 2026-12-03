@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       which:
-        description: '回測項目：3 = 成交量；2 = 其他規則＋強弱輪動；1 = 200天線＋J2'
+        description: '回測項目：4 = 跌到某個百分比才入市；3 = 成交量；2 = 其他規則＋強弱輪動；1 = 200天線＋J2'
         type: choice
-        options: ['3', '2', '1']
-        default: '3'
+        options: ['4', '3', '2', '1']
+        default: '4'
       corr:
         description: '相似度門檻（0.9 = 九成；0.95 = 九成半）'
         type: string
@@ -42,9 +42,12 @@ jobs:
           elif [ "${{ inputs.which }}" = "2" ]; then
             node backtest2.mjs
             cat backtest/report2.md >> "$GITHUB_STEP_SUMMARY"
-          else
+          elif [ "${{ inputs.which }}" = "3" ]; then
             node backtest3.mjs
             cat backtest/report3.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            node backtest4.mjs
+            cat backtest/report4.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: 儲存報告至 GitHub

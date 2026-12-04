@@ -1,0 +1,10 @@
+{
+ "updated": "2026-12-04T15:19:30.661Z",
+ "excluded": [
+  {
+   "symbol": "3010.HK",
+   "name": "iShares核心MSCI亞洲除日本",
+   "date": "2025-10-24"
+  }
+ ]
+}

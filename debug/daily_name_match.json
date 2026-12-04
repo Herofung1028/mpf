@@ -15,219 +15,219 @@
   },
   {
     "provider": "manulife",
-    "source": "MPF人民幣債券基金",
-    "matched": "Manulife MPF RMB Bond Fund",
+    "source": "MPF香港股票基金",
+    "matched": "Manulife MPF Hong Kong Equity Fund",
     "sim": 1,
     "priceRatio": 1,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF保守基金",
-    "matched": "Manulife MPF Conservative Fund",
-    "sim": 1,
-    "priceRatio": 1.0001,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF增長基金",
-    "matched": "Manulife MPF Growth Fund",
-    "sim": 1,
-    "priceRatio": 0.9998,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 65歲後基金",
-    "matched": "Manulife MPF Age 65 Plus Fund",
-    "sim": 1,
-    "priceRatio": 1.0002,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF核心累積基金",
-    "matched": "Manulife MPF Core Accumulation Fund",
-    "sim": 1,
-    "priceRatio": 1.0007,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF北美股票基金",
-    "matched": "Manulife MPF North American Equity Fund",
-    "sim": 1,
-    "priceRatio": 0.9993,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF富達增長基金",
-    "matched": "Manulife MPF Fidelity Growth Fund",
-    "sim": 1,
-    "priceRatio": 0.9988,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF退休收益基金",
-    "matched": "Manulife MPF Retirement Income Fund",
-    "sim": 1,
-    "priceRatio": 0.9988,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2035 退休基金",
-    "matched": "Manulife MPF 2035 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 0.9986,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2040 退休基金",
-    "matched": "Manulife MPF 2040 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 0.9986,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2030 退休基金",
-    "matched": "Manulife MPF 2030 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 0.9986,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2045 退休基金",
-    "matched": "Manulife MPF 2045 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 0.9985,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2025 退休基金",
-    "matched": "Manulife MPF 2025 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 0.9984,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF穩健基金",
-    "matched": "Manulife MPF Stable Fund",
-    "sim": 1,
-    "priceRatio": 0.9984,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF富達平穩增長基金",
-    "matched": "Manulife MPF Fidelity Stable Growth Fund",
-    "sim": 1,
-    "priceRatio": 0.9984,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF香港債券基金",
-    "matched": "Manulife MPF Hong Kong Bond Fund",
-    "sim": 1,
-    "priceRatio": 0.9974,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF亞太股票基金",
-    "matched": "Manulife MPF Pacific Asia Equity Fund",
-    "sim": 1,
-    "priceRatio": 0.997,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF日本股票基金",
-    "matched": "Manulife MPF Japan Equity Fund",
-    "sim": 1,
-    "priceRatio": 1.0034,
-    "gapDays": 1
+    "gapDays": 0
   },
   {
     "provider": "manulife",
     "source": "MPF恒指 ESG 基金",
     "matched": "Manulife MPF Hang Seng Index ESG Fund",
     "sim": 1,
-    "priceRatio": 0.9957,
-    "gapDays": 1
+    "priceRatio": 1,
+    "gapDays": 0
   },
   {
     "provider": "manulife",
-    "source": "MPF香港股票基金",
-    "matched": "Manulife MPF Hong Kong Equity Fund",
+    "source": "MPF日本股票基金",
+    "matched": "Manulife MPF Japan Equity Fund",
     "sim": 1,
-    "priceRatio": 0.9946,
-    "gapDays": 1
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF北美股票基金",
+    "matched": "Manulife MPF North American Equity Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF亞太股票基金",
+    "matched": "Manulife MPF Pacific Asia Equity Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
   },
   {
     "provider": "manulife",
     "source": "MPF歐洲股票基金",
     "matched": "Manulife MPF European Equity Fund",
     "sim": 1,
-    "priceRatio": 1.0107,
-    "gapDays": 1
+    "priceRatio": 1,
+    "gapDays": 0
   },
   {
     "provider": "manulife",
     "source": "MPF康健護理基金",
     "matched": "Manulife MPF Healthcare Fund",
     "sim": 1,
-    "priceRatio": 1.0182,
-    "gapDays": 1
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF退休收益基金",
+    "matched": "Manulife MPF Retirement Income Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2025 退休基金",
+    "matched": "Manulife MPF 2025 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2030 退休基金",
+    "matched": "Manulife MPF 2030 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2035 退休基金",
+    "matched": "Manulife MPF 2035 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2040 退休基金",
+    "matched": "Manulife MPF 2040 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2045 退休基金",
+    "matched": "Manulife MPF 2045 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF富達增長基金",
+    "matched": "Manulife MPF Fidelity Growth Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF富達平穩增長基金",
+    "matched": "Manulife MPF Fidelity Stable Growth Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF增長基金",
+    "matched": "Manulife MPF Growth Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF穩健基金",
+    "matched": "Manulife MPF Stable Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF人民幣債券基金",
+    "matched": "Manulife MPF RMB Bond Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF香港債券基金",
+    "matched": "Manulife MPF Hong Kong Bond Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF保守基金",
+    "matched": "Manulife MPF Conservative Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF核心累積基金",
+    "matched": "Manulife MPF Core Accumulation Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 65歲後基金",
+    "matched": "Manulife MPF Age 65 Plus Fund",
+    "sim": 1,
+    "priceRatio": 1,
+    "gapDays": 0
   },
   {
     "provider": "manulife",
     "source": "MPF可持續亞太債券基金",
     "matched": "Manulife MPF Sustainable Pacific Asia Bond Fund",
     "sim": 0.75,
-    "priceRatio": 0.9994,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF國際股票基金",
-    "matched": "Manulife MPF International Equity Fund",
-    "sim": 0.5,
-    "priceRatio": 1.0006,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF國際債券基金",
-    "matched": "Manulife MPF International Bond Fund",
-    "sim": 0.5,
-    "priceRatio": 0.9988,
-    "gapDays": 1
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF智優裕退休基金",
-    "matched": "Manulife MPF 2020 Retirement Fund",
-    "sim": 0.5,
-    "priceRatio": 0.9984,
-    "gapDays": 1
+    "priceRatio": 1,
+    "gapDays": 0
   },
   {
     "provider": "manulife",
     "source": "MPF中華威力基金",
     "matched": "Manulife MPF China Value Fund",
     "sim": 0.5,
-    "priceRatio": 0.9916,
-    "gapDays": 1
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF國際股票基金",
+    "matched": "Manulife MPF International Equity Fund",
+    "sim": 0.5,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF智優裕退休基金",
+    "matched": "Manulife MPF 2020 Retirement Fund",
+    "sim": 0.5,
+    "priceRatio": 1,
+    "gapDays": 0
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF國際債券基金",
+    "matched": "Manulife MPF International Bond Fund",
+    "sim": 0.5,
+    "priceRatio": 1,
+    "gapDays": 0
   },
   {
     "provider": "manulife",

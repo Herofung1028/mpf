@@ -737,6 +737,8 @@ async function sendTelegram(text) {
   const token = process.env.TG_BOT_TOKEN;
   const chatId = process.env.TG_CHAT_ID;
   if (!token || !chatId) return;
+  // 已啟用個人化提醒（radar.mjs，設有 SUBS_KEY）時，不再發出舊版「轉勢預警」，避免與每月強弱名單互相矛盾
+  if (process.env.SUBS_KEY && process.env.FORCE_NOTIFY !== 'true') return;
   try {
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
@@ -836,10 +838,14 @@ async function updateBenchmarks() {
   const keep = new Map(); // symbol → rows（抓取失敗時保留舊數據）
   old.forEach(r => { if (!keep.has(r.symbol)) keep.set(r.symbol, []); keep.get(r.symbol).push(r); });
   let ok = 0;
-  const failed = [];
+  const failed = [], excluded = [];
   for (const [symbol, name, group] of BENCH_POOL) {
     try {
       const rows = (await fetchYahoo(symbol)).sort((a, b) => a.date < b.date ? -1 : 1);
+      // 數據檢查：ETF 單日升跌超過 35% 視為來源數據錯誤（例如未調整的拆股），整隻剔除，
+      // 讓相似度配對自動改用下一隻最相似的 ETF（3010.HK 曾出現這類錯誤）
+      const bad = rows.find((r, i) => i && Math.abs(r.close / rows[i - 1].close - 1) > 0.35);
+      if (bad) { keep.delete(symbol); excluded.push({ symbol, name, date: bad.date }); console.log(`  ⚠ ${symbol} ${name}：${bad.date} 價格異常，已剔除`); continue; }
       keep.set(symbol, compressBench(rows).map(r => ({ symbol, name, group, ...r })));
       ok++;
       console.log(`  ✔ ${symbol} ${name}：${rows.length} 個交易日`);
@@ -849,6 +855,7 @@ async function updateBenchmarks() {
     }
     await new Promise(r => setTimeout(r, 400));
   }
+  fs.writeFileSync('data/bench_excluded.json', JSON.stringify({ updated: new Date().toISOString(), excluded }, null, 1) + '\n');
   if (!ok && !old.length) return;
   const valid = new Set(BENCH_POOL.map(b => b[0]));
   const meta = new Map(BENCH_POOL.map(([sym, name, group]) => [sym, { name, group }]));

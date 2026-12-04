@@ -394,6 +394,47 @@
     .pro-lab { min-width: 100%; }
     .pro-ctl .seg-btn { padding: 6px 9px; }
   }
+  /* ====== 我的強積金：每月強弱名單、戶口設定、外面觀察 ====== */
+  .my-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; }
+  .my-card.red { border-color: rgba(248,113,113,0.45); } .my-card.yellow { border-color: rgba(251,191,36,0.45); } .my-card.ok { border-color: rgba(74,222,128,0.3); }
+  .my-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.92rem; }
+  .my-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .my-badge.red { background: rgba(248,113,113,0.16); color: #f87171; border: 1px solid rgba(248,113,113,0.4); }
+  .my-badge.yellow { background: rgba(251,191,36,0.16); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); }
+  .my-badge.ok { background: rgba(74,222,128,0.12); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+  .my-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 4px; border-top: 1px solid var(--border); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+  .my-row.in .my-rk { color: var(--accent); }
+  .my-rk { font-weight: 800; color: var(--muted); text-align: center; }
+  .my-nm { min-width: 0; line-height: 1.5; }
+  .my-held { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 0 6px; border-radius: 6px; background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); white-space: nowrap; }
+  .my-held.cash { background: rgba(148,163,184,0.12); color: #cbd5e1; border-color: rgba(148,163,184,0.35); }
+  .my-gap { text-align: center; color: var(--muted); font-size: 0.8rem; line-height: 1; padding: 2px 0; border-top: 1px solid var(--border); }
+  .my-sigs { display: grid; gap: 5px; margin-top: 8px; }
+  .my-sig { font-size: 0.82rem; line-height: 1.55; padding: 7px 10px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
+  .my-sig.red { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.35); }
+  .my-sig.yellow { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.35); }
+  .my-sig.info { color: #cbd5e1; }
+  .acc-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .acc-top, .acc-row, .acc-foot { display: flex; gap: 8px; align-items: center; }
+  .acc-foot { justify-content: space-between; flex-wrap: wrap; }
+  .acc-box select, .acc-box input { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 8px; font-size: 16px; min-width: 0; }
+  .acc-box select { flex: 1 1 0; width: 0; }
+  .acc-top .acc-x, .acc-row .acc-x { flex: 0 0 auto; }
+  .acc-pct { flex: 0 0 auto; }
+  .acc-pct { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 0.85rem; }
+  .acc-pct input { width: 74px; text-align: right; }
+  .acc-x { background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; cursor: pointer; white-space: nowrap; min-height: 40px; }
+  .acc-x:hover { color: var(--down); border-color: rgba(248,113,113,0.5); }
+  .w-row { display: grid; grid-template-columns: minmax(0, 150px) 1fr auto; gap: 10px; align-items: center; padding: 6px 4px; border-radius: 8px; cursor: pointer; font-size: 0.83rem; }
+  .w-row:hover { background: rgba(255,255,255,0.03); }
+  .w-row.me { background: rgba(56,189,248,0.08); font-weight: 700; }
+  .w-nm small, .w-val small { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 500; }
+  .w-bar { height: 10px; background: rgba(255,255,255,0.04); border-radius: 4px; overflow: hidden; }
+  .w-bar i { display: block; height: 100%; border-radius: 4px; background: rgba(148,163,184,0.55); }
+  .w-row.me .w-bar i { background: var(--cyan); }
+  .w-bar i.neg { background: rgba(248,113,113,0.6); }
+  .w-val { text-align: right; font-variant-numeric: tabular-nums; min-width: 64px; }
+  @media (max-width: 640px) { .w-row { grid-template-columns: minmax(0, 112px) 1fr auto; gap: 7px; } .acc-pct input { width: 62px; } .pf-actions .btn-action { flex: 1 1 46%; } }
 </style>
 </head>
 <body>
@@ -409,21 +450,43 @@
     <div id="status" class="hint" style="margin-top:6px;font-size:.76rem;">載入最新數據中…</div>
   </header>
 
-  <!-- 置頂：我的組合白話診斷 -->
+  <!-- 置頂：我的強積金（每月強弱名單） -->
   <div class="panel pf-top" id="pfPanel">
-    <div class="panel-head"><h2>💼 我的組合白話診斷</h2><span class="hint" style="font-size:.72rem;">持倉只存於本機瀏覽器</span></div>
+    <div class="panel-head"><h2>💼 我的強積金：每月強弱名單</h2><span class="hint" style="font-size:.72rem;">持倉只存於本機瀏覽器</span></div>
     <div id="pfBanner"></div>
+    <div id="myLists"></div>
     <div class="pf-actions">
-      <button class="btn-action" id="btnShareLink">🔗 複製專屬持倉連結</button>
-      <button class="btn-action" id="btnIcs">📅 加入下季檢視日曆</button>
-      <button class="btn-action" id="btnReport">📋 複製今日診斷報告</button>
+      <button class="btn-action" id="btnTgCode">📨 複製我的提醒設定（貼給 Telegram bot）</button>
+      <button class="btn-action" id="btnShareLink">🔗 複製備份連結</button>
+      <button class="btn-action" id="btnReport">📋 複製本月名單</button>
+      <button class="btn-action" id="btnIcs">📅 加入每月檢視日曆</button>
     </div>
-    <div class="tiles" id="pfTiles" style="margin-top:10px;"></div>
-    <details id="pfMore"><summary>⚖️ 再平衡計算與雙軌操作建議</summary>
-      <div class="advice" id="pfAdvice" style="margin-top:8px;"></div>
-      <div class="rb-list" id="pfRebal"></div>
+    <div class="hint" id="tgHint" style="font-size:.74rem;margin-top:6px;"></div>
+    <details id="pfDetails"><summary>✏️ 設定我的戶口（揀公司 → 揀基金 → 輸入百分比）</summary><div id="accEditor" style="margin-top:8px;"></div></details>
+    <details id="watchBox"><summary>🔭 外面觀察：同一個方法在各間公司的過往成績</summary><div id="watchBody" style="margin-top:8px;"></div></details>
+    <details id="methodBox"><summary>ℹ️ 這個名單怎樣計算、回測結果及限制</summary>
+      <div class="hint" style="margin-top:8px;font-size:.8rem;line-height:1.7;">
+        <b style="color:var(--text)">規則</b>
+        <ul style="margin:2px 0 8px 18px;">
+          <li>每個月底，把你那間公司的<b>股票基金</b>按過去 6 個月升幅排名（只在同一間公司之內比較）。</li>
+          <li>持有頭 2 名；你持有的基金跌出頭 2 名，才出現轉換訊號。</li>
+          <li>入選的基金如果 6 個月升幅是負數，該名額改為持有保守基金。</li>
+          <li>平日的「資訊提示」（相似 ETF 跌穿 200 天線、由高位回落 20%／30%）只陳述事實及歷史數字，不是轉換訊號。</li>
+        </ul>
+        <b style="color:var(--text)">回測結果（2026 年 12 月，四輪）</b>
+        <ul style="margin:2px 0 8px 18px;">
+          <li>以 ETF 模擬約 24 年：輪動年回報約 +10.8%、最大跌幅約 26%；同期平均持有全部股票 ETF 約 +8.1%、最大跌幅約 57%。</li>
+          <li>以 9 間公司的真實基金價模擬約 5 年：輪動年回報 +6% 至 +13.6%，全部高於同公司的核心累積基金（+5% 至 +6.9%）；平均每年換基金 3 至 4 次。</li>
+          <li>其他測試過但<b>沒有</b>採用的做法：200 天線等入市／離場規則（跌幅減半但回報低於長揸）、KDJ 買賣訊號、成交量條件、跌到某個百分比才入市。</li>
+        </ul>
+        <b style="color:var(--text)">限制</b>
+        <ul style="margin:2px 0 0 18px;">
+          <li>真實基金只有約 5 年數據，而該段時間的市況對輪動特別有利；回測假設月底價即日成交，實際轉換需時一至兩個工作天。</li>
+          <li>輪動可以連續一兩年跑輸長揸，期間最大跌幅仍可達兩至三成。</li>
+          <li>以上為按固定規則計算的訊號及過往數據，只供參考，並非投資建議。過往表現不代表將來表現。</li>
+        </ul>
+      </div>
     </details>
-    <details id="pfDetails"><summary>✏️ 輸入 / 修改持有單位與目標佔比</summary><div id="pfInputs" style="margin-top:6px;"></div></details>
   </div>
 
   <!-- 第一層：公司網格 -->
@@ -519,7 +582,7 @@
     <div class="vol-info" id="volInfo" style="display:none;"></div>
     <div class="chart-msg" id="chartMsg"></div>
     <div class="hint" style="margin-top:8px;">
-      💡 <b>轉勢指標說明：</b>「🚀 加速轉強」代表近 3 個月升幅已超越過去半年平均速度且均線向上；「⚠️ 動能轉差」代表從 1 年高點回撤超過 6% 或近一季轉跌；「🔴 長線轉弱」代表跌穿 10個月均線 -2%（建議存量轉入保守基金避險）。圖表同時有基金及其基準時，游標提示會顯示「相對大市超額表現」。<br>
+      💡 <b>轉勢指標說明：</b>「🚀 加速轉強」代表近 3 個月升幅已超越過去半年平均速度且均線向上；「⚠️ 動能轉差」代表從 1 年高點回撤超過 6% 或近一季轉跌；「🔴 長線轉弱」代表跌穿 10個月均線 -2%。這些是趨勢狀態的描述；回測顯示單靠趨勢訊號入市／離場會減少跌幅但回報低於長揸，是否轉換請以置頂的「每月強弱名單」為準。圖表同時有基金及其基準時，游標提示會顯示「相對大市超額表現」。<br>
       🕯️ <b>K線說明：</b>強積金每日只有一個單位價，K線以每週／每月價格組成：開市＝上一期收市、收市＝期內最後價格、最高／最低＝期內最高／最低價。綠色＝該期上升，紅色＝該期下跌。只有每月數據的期間，K線只有實體、沒有影線。
     </div>
   </div>
@@ -598,7 +661,7 @@
   <footer>
     數據來源：恒生強積金每日價格 ＋ 積金局（MPFA）全港每月綜合價格表（涵蓋恒生、宏利、滙豐、永明、友邦、海通、中銀保誠、BCT、富達、信安、東亞）。<br>
     ETF 開高低收及成交量來自 Yahoo Finance 公開數據（data/benchmarks.csv）；宏觀情境由 data/macro_outlook.json 設定。<br>
-    ⚠️ 本網站所有量化趨勢、技術指標、宏觀情景推演、替代配對及再平衡計算，均屬客觀數據整理及情景分析，僅供個人參考，不構成任何投資建議或要約，亦不保證任何回報。過往表現不代表將來表現。作出任何強積金投資決定前，請參閱受託人的銷售文件，如有需要請諮詢持牌中介人。
+    ⚠️ 本網站的每月強弱名單、訊號、資訊提示、量化趨勢、技術指標及宏觀情景推演，均屬按固定規則計算的數據整理及情景分析，僅供個人參考，不構成任何投資建議或要約，亦不保證任何回報。過往表現不代表將來表現。作出任何強積金投資決定前，請參閱受託人的銷售文件，如有需要請諮詢持牌中介人。
   </footer>
 </div>
 
@@ -1025,6 +1088,7 @@ async function load() {
   const official = new Map();
   Object.entries(namesJson || {}).forEach(([p, m]) => Object.entries(m || {}).forEach(([en, zh]) => official.set(keyOf(p, en), zh)));
   setMacro(macroJson);
+  [ROT, BOT, ETF_ALERTS] = await Promise.all([getJson('data/rotation.json'), getJson('data/bot.json'), getJson('data/etf_alerts.json')]);
   BENCHES = buildBenches(benchRows);
   const map = new Map();
   const add = (provider, name, d, v, isDaily) => {
@@ -1087,6 +1151,7 @@ async function load() {
   });
   computeScores();
   computeShadows();
+  migrateLegacyHoldings();
 
   const st = document.getElementById('status');
   if (!FUNDS.length) {
@@ -1114,7 +1179,7 @@ async function load() {
 
   AVAIL = availProviders;
   route();
-  if (restored) toast('✅ 已從專屬連結還原持倉');
+  if (restored) toast('✅ 已從備份連結還原戶口設定');
 }
 
 function getFilteredFunds() {
@@ -1884,101 +1949,213 @@ window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() =
   if (proKey && proEl.offsetParent && Math.abs((proEl.querySelector('#proStack')?.clientWidth || 0) - proDrawnW) > 2) renderPro();
 }, 200); });
 
-/* ================= 我的組合：雙軌再平衡 ================= */
-function renderPortfolio(pool) {
-  const box = document.getElementById('pfInputs');
-  if (!pool.length) {
-    box.innerHTML = '<div class="hint">進入任何一間強積金公司後，即可在此輸入該公司基金的持有單位及目標佔比。</div>';
-    updatePortfolio();
-    return;
-  }
-  box.innerHTML = `<div class="pf-head"><span>基金</span><span>持有單位</span><span>目標 %</span></div>` +
-    pool.map(f => `<div class="pf-row"><div><span class="ptag">${esc(f.providerName)}</span>${esc(f.zh || f.name)} <span class="badge ${f.sig.cls}" style="margin-left:4px;">${f.sig.label}</span><div class="hint" style="font-size:.72rem;">${esc(f.name)}</div></div>
-    <input type="number" inputmode="decimal" min="0" step="any" placeholder="單位" data-unit="${f.key}" value="${holdings[f.key] ?? ''}">
-    <input type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="%" data-target="${f.key}" value="${targets[f.key] ?? ''}"></div>`).join('');
-  box.querySelectorAll('[data-unit]').forEach(inp => inp.oninput = () => {
-    const v = parseFloat(inp.value);
-    if (v > 0) holdings[inp.dataset.unit] = v; else delete holdings[inp.dataset.unit];
-    try { localStorage.setItem('mpf_units_v2', JSON.stringify(holdings)); } catch (e) {}
-    updatePortfolio();
-  });
-  box.querySelectorAll('[data-target]').forEach(inp => inp.oninput = () => {
-    const v = parseFloat(inp.value);
-    if (v > 0) targets[inp.dataset.target] = Math.min(100, v); else delete targets[inp.dataset.target];
-    try { localStorage.setItem('mpf_targets_v2', JSON.stringify(targets)); } catch (e) {}
-    updatePortfolio();
-  });
-  updatePortfolio();
+/* ================= 我的強積金：戶口設定 ＋ 每月強弱名單 ================= */
+// 戶口資料：[{ provider, funds: [{ key, pct }] }]；可以多於一個戶口（例如僱主計劃 ＋ 僱員自選安排轉往的個人帳戶）
+let accounts = [], ecaYear = null;
+try { const a = JSON.parse(localStorage.getItem('mpf_accounts_v1') || 'null'); if (a && Array.isArray(a.accounts)) { accounts = a.accounts; ecaYear = a.ecaYear || null; } } catch (e) {}
+const saveAccounts = () => { try { localStorage.setItem('mpf_accounts_v1', JSON.stringify({ accounts, ecaYear })); } catch (e) {} };
+let ROT = null, BOT = null, ETF_ALERTS = null; // data/rotation.json、data/bot.json、data/etf_alerts.json（由 radar.mjs 產生）
+const ROT_TOP = () => ROT?.rule?.top || 2;
+const stripClass = name => String(name).replace(/\s*[-–—]\s*class\s*[a-z0-9]{1,2}\s*$/i, '').trim();
+const fundByKey = k => FUNDS.find(f => f.key === k || (f.aliasKeys || []).includes(k));
+const baseOfKey = k => { const f = fundByKey(k); return f ? keyOf(f.provider, stripClass(f.name)) : k; };
+const fundLabel = k => { const f = fundByKey(k); return f ? (f.zh || f.name) : k; };
+const ymLabel = ym => ym ? `${ym.slice(0, 4)} 年 ${+ym.slice(5, 7)} 月` : '';
+// 排名內的基金名稱：同一基金的不同收費類別只計一次，所以不顯示「（A類）」等字眼
+const rotName = x => { if (!x) return ''; const f = fundByKey(x.key); return (f ? (f.zh || stripClass(f.name)) : (x.zh || stripClass(x.name))).replace(/（[A-Za-z0-9]{1,2}類）$/, ''); };
+const cleanAccounts = () => accounts.map(a => ({ provider: a.provider, funds: (a.funds || []).filter(h => h.key && fundByKey(h.key)).map(h => ({ key: fundByKey(h.key).key, pct: +h.pct > 0 ? Math.min(100, +h.pct) : 0 })) })).filter(a => a.provider && a.funds.length);
+
+// 舊版以「持有單位」儲存的持倉 → 自動轉為新格式（按現值計算百分比）
+function migrateLegacyHoldings() {
+  if (accounts.length || !Object.values(holdings).some(v => v > 0)) return;
+  const by = {};
+  FUNDS.forEach(f => { if (holdings[f.key] > 0) (by[f.provider] = by[f.provider] || []).push({ key: f.key, val: holdings[f.key] * f.pts[f.pts.length - 1].v }); });
+  accounts = Object.entries(by).map(([provider, arr]) => { const tot = arr.reduce((a, b) => a + b.val, 0); return { provider, funds: arr.map(x => ({ key: x.key, pct: Math.round(x.val / tot * 100) })) }; });
+  saveAccounts();
 }
 
-function updatePortfolio() {
-  document.getElementById('pfBanner').innerHTML = bannerHtml(false);
-  const tiles = document.getElementById('pfTiles'), adv = document.getElementById('pfAdvice'), rb = document.getElementById('pfRebal');
-  const items = FUNDS.filter(f => holdings[f.key] > 0 || targets[f.key] > 0).map(f => ({
-    f, val: (holdings[f.key] || 0) * f.pts[f.pts.length - 1].v, tgt: (targets[f.key] || 0) / 100
-  }));
-  const total = items.reduce((a, b) => a + b.val, 0);
-  if (!total) {
-    tiles.innerHTML = '<div class="hint">尚未輸入持有單位（展開下方列表即可輸入單位及目標佔比）。</div>';
-    adv.innerHTML = ''; rb.innerHTML = '';
-    return;
-  }
-  const tgtSum = items.reduce((a, b) => a + b.tgt, 0);
-  const hasTargets = tgtSum > 0;
-  let riskVal = 0;
-  items.forEach(it => {
-    it.act = it.val / total;
-    it.dev = it.act - it.tgt;
-    if (it.f.sig.code === 'BEAR' || it.f.sig.code === 'FADING') riskVal += it.val;
+// 個人化訊號（與 radar.mjs 的 accountSignals 相同邏輯）
+function accountSignals(acc, prov) {
+  const top = ROT_TOP(), rk = prov.ranking, picks = prov.picks;
+  const cashName = prov.cash ? rotName(prov.cash) : '保守基金';
+  const allCash = picks.every(x => !x);
+  const gap23 = rk.length > top ? rk[top - 1].mom - rk[top].mom : null;
+  const held = acc.funds.map(h => {
+    const base = baseOfKey(h.key), f = fundByKey(h.key);
+    const r = rk.find(x => x.key === h.key) || rk.find(x => x.base === base) || (f ? rk.find(x => (f.aliasKeys || []).includes(x.key)) : null);
+    const isCash = prov.cash && (prov.cash.key === h.key || prov.cash.base === base);
+    return { ...h, base, r, isCash, f };
   });
-  const needRb = hasTargets ? items.filter(it => Math.abs(it.dev) >= 0.05).length : 0;
-  const sumOk = Math.abs(tgtSum - 1) < 0.005;
-
-  tiles.innerHTML = `
-    <div class="tile"><div>組合總值</div><b>${money(total)}</b></div>
-    <div class="tile"><div>處於「轉差 / 轉弱」資產</div><b class="${riskVal > 0 ? 'down' : 'up'}">${money0(riskVal)}（${(riskVal / total * 100).toFixed(0)}%）</b></div>
-    <div class="tile"><div>目標佔比合計</div><b class="${!hasTargets ? 'flat' : sumOk ? 'up' : 'warn'}">${hasTargets ? (tgtSum * 100).toFixed(1) + '%' : '未設定'}</b>${hasTargets && !sumOk ? '<div class="warn" style="font-size:.7rem;">應合共 100%</div>' : ''}</div>
-    <div class="tile"><div>需再平衡基金</div><b class="${needRb ? 'warn' : 'up'}">${hasTargets ? needRb + ' 隻' : '—'}</b></div>`;
-
-  // 再平衡清單
-  items.sort((a, b) => b.val - a.val);
-  rb.innerHTML = items.map(it => {
-    const f = it.f;
-    let action = '';
-    if (hasTargets) {
-      if (it.dev >= 0.05) action = `<span class="act act-sell">建議減持鎖利 · 轉出 ${money0(it.dev * total)}</span>`;
-      else if (it.dev <= -0.05) action = `<span class="act act-buy">建議低位增持 · 轉入 ${money0(-it.dev * total)}</span>` +
-        (f.sig.code === 'BEAR' ? `<div class="warn" style="font-size:.72rem;margin-top:3px;">⚠️ 此基金處於長線轉弱，建議改以未來新供款分段增持，而非一次性轉入存量。</div>` : '');
-      else action = `<span class="act act-ok">✅ 配置合理</span>`;
-    }
-    return `<div class="rb-item">
-      <div class="rb-top"><div class="rb-name"><span class="ptag">${esc(f.providerName)}</span>${esc(f.zh || f.name)} <span class="badge ${f.sig.cls}">${f.sig.label}</span></div><div>${action}</div></div>
-      <div class="rb-meta">${f.scP ? `評分 公司 <b class="${scCls(f.scP.score)}">${Math.round(f.scP.score)}</b> · 全港 <b class="${scCls(f.scA?.score)}">${f.scA ? Math.round(f.scA.score) : '—'}</b> ｜ ` : ''}現值 <b>${money0(it.val)}</b> · 實際 <b>${(it.act * 100).toFixed(1)}%</b>${hasTargets ? ` / 目標 <b>${(it.tgt * 100).toFixed(1)}%</b> · 偏離 <b class="${Math.abs(it.dev) >= 0.05 ? 'warn' : ''}">${it.dev >= 0 ? '+' : ''}${(it.dev * 100).toFixed(1)}%</b>` : ''}</div>
-      <div class="track"><div class="fill" style="width:${Math.min(100, it.act * 100).toFixed(1)}%"></div>${hasTargets ? `<div class="mark" style="left:calc(${Math.min(100, it.tgt * 100).toFixed(1)}% - 1px)" title="目標"></div>` : ''}</div>
-    </div>`;
-  }).join('') + (hasTargets ? '' : '<div class="hint">💡 在下方輸入「目標 %」後，即可計算偏離值及轉換金額。</div>');
-
-  // 雙軌建議
-  const held = items.filter(it => it.val > 0);
-  const risky = held.filter(it => it.f.sig.code === 'BEAR' || it.f.sig.code === 'FADING');
-  const provs = [...new Set(risky.map(it => it.f.provider))];
-  const consNames = provs.map(p => { const c = consOf(p); return c ? `${PROVIDERS[p] || p}「${c.zh || c.name}」` : null; }).filter(Boolean);
-  const stockHtml = risky.length
-    ? `建議將 <b class="down">${money0(riskVal)}</b>（佔組合 ${(riskVal / total * 100).toFixed(0)}%）存量暫轉入${consNames.length ? consNames.join('、') : '同計劃強積金保守基金'}避險，待重新站穩 10 月線 +2% 再分段轉回。
-       <ul>${risky.map(it => `<li>${esc(it.f.zh || it.f.name)}：${it.f.sig.label} · ${money0(it.val)}</li>`).join('')}</ul>`
-    : `✅ 目前持倉沒有處於「動能轉差」或「長線轉弱」的基金，存量可維持現有配置。`;
-
-  const dips = items.filter(it => it.f.cat === '股票' && it.f.sig.dev != null && it.f.sig.dev < 0
-    && ((it.f.y1 != null && it.f.y1 > 0) || (it.f.a1 != null && it.f.a1 >= 0) || (it.f.risk && it.f.coreRR != null && it.f.risk.rr >= it.f.coreRR)));
-  const flowHtml = dips.length
-    ? `以下優質股票基金正處於 10 月均線下方的回調期，未來每月新供款可維持投入，利用平均成本法吸納廉價單位：
-       <ul>${dips.map(it => `<li>${esc(it.f.zh || it.f.name)}：偏離 ${fmtPct1(it.f.sig.dev)} · 1年 ${fmtPct1(it.f.y1)}${it.f.a1 != null ? ` · 1年Alpha ${fmtPct1(it.f.a1)}` : ''}</li>`).join('')}</ul>`
-    : `目前未見持有的優質股票基金處於回調期。未來新供款可${hasTargets ? '按目標佔比' : '按現有比例'}分配；若想做平均成本法，可優先投入跑贏大市（Alpha ≥ 0）的股票基金。`;
-
-  adv.innerHTML = `
-    <div class="adv stock"><h3>🏦 存量結餘建議</h3>${stockHtml}</div>
-    <div class="adv flow"><h3>💧 未來新供款建議</h3>${flowHtml}</div>`;
+  const heldBases = new Set(held.map(h => h.r ? h.r.base : h.base));
+  const want = picks.filter(Boolean).filter(x => !heldBases.has(x.base));
+  const lines = []; let level = 'ok';
+  const up = l => { if (l === 'red' || (l === 'yellow' && level === 'ok')) level = l; };
+  for (const h of held) {
+    const label = `${fundLabel(h.key)}${h.pct ? ` ${h.pct}%` : ''}`;
+    if (h.r) {
+      const at = `（排第 ${h.r.rank}，6個月 ${fmtPct1(h.r.mom)}）`;
+      if (allCash) { lines.push(['red', `${label}${at}：連最強的股票基金 6 個月升幅都是負數，按規則這部分轉往${cashName}。`]); up('red'); }
+      else if (h.r.rank <= top && h.r.mom > 0) {
+        if (h.r.rank === top && gap23 != null && gap23 < 0.01) { lines.push(['yellow', `${label}${at}：仍在頭 ${top} 名，但與第 ${top + 1} 名只差 ${(gap23 * 100).toFixed(1)} 個百分點，留意下月名次。`]); up('yellow'); }
+        else lines.push(['ok', `${label}${at}：在頭 ${top} 名之內，不用轉換。`]);
+      } else if (h.r.rank <= top) { lines.push(['red', `${label}${at}：升幅為負，按規則這個名額轉往${cashName}。`]); up('red'); }
+      else { lines.push(['red', `${label}${at}：已跌出頭 ${top} 名${want.length ? `，可考慮轉往 ${want.map(rotName).join('、')}` : ''}。`]); up('red'); }
+    } else if ((prov.quality?.excluded || []).some(x => x.key === h.key || x.base === h.base)) {
+      lines.push(['yellow', `${label}：價格數據未通過核對，本月暫不納入排名，待數據核實後再看。`]); up('yellow');
+    } else if (h.isCash) {
+      lines.push(['info', allCash ? `${label}：按規則現時正是持有保守基金。` : `${label}：按規則現時持有的是股票基金（${picks.filter(Boolean).map(rotName).join('、')}）。`]);
+    } else lines.push(['info', h.f && h.f.cat === '股票' ? `${label}：價格數據不足（需要最近 6 個月的月底價齊備），本月暫未納入排名。` : `${label}：不屬股票基金，不參與強弱排名。`]);
+  }
+  return { level, lines, want, allCash, held };
 }
+const SIG_ICON = { red: '🔴', yellow: '🟡', ok: '✅', info: 'ℹ️' };
+
+// 相似 ETF 的現況（資訊提示；只陳述事實）
+function etfNotes(sig) {
+  if (!ETF_ALERTS?.states) return [];
+  const out = [], seen = new Set();
+  sig.held.forEach(h => {
+    const sym = h.f?.shadow?.symbol, st = sym && ETF_ALERTS.states[sym];
+    if (!st || seen.has(sym)) return; seen.add(sym);
+    const bits = [];
+    if (st.below200) bits.push(`收市低於 200 天線${st.streak ? `（連續 ${st.streak} 日）` : ''}`);
+    if (st.dd <= -0.2) bits.push(`由一年高位回落 ${(Math.abs(st.dd) * 100).toFixed(0)}%`);
+    if (bits.length) out.push(`${fundLabel(h.key)} 的相似 ETF ${sym}（${st.name}）：${bits.join('、')}。這是資訊提示，不是轉換訊號。`);
+  });
+  return out;
+}
+
+// 數據核對結果（由 radar.mjs 計算）：每日價對積金局官方月底價、單日異常跳動、價格停滯
+function qualityNote(prov) {
+  const q = prov.quality; if (!q) return '';
+  const ex = q.excluded.length ? `<div class="my-sig yellow" style="margin-top:6px;">⚠️ 以下基金的價格未通過核對，暫不納入排名：${q.excluded.map(e => `${esc(rotName(e))}（${esc(e.detail)}）`).join('；')}</div>` : '';
+  const txt = !q.daily ? '數據來源：積金局每月官方價格。'
+    : q.checked ? `數據核對：${q.checked}／${q.total} 隻股票基金的每日價已與積金局官方月底價（${fmtDate(q.lastCmp)}）核對，最大相差 ${(q.maxDiff * 100).toFixed(2)}%。` : '數據核對：暫時未有可與積金局官方價同日比較的數據。';
+  return `${ex}<div class="hint" style="font-size:.72rem;margin-top:6px;">🔎 ${txt}</div>`;
+}
+function accountCard(acc, idx) {
+  const prov = ROT?.providers?.[acc.provider], pname = PROVIDERS[acc.provider] || acc.provider;
+  if (!prov) return `<div class="my-card"><div class="my-head"><b>${esc(pname)}</b></div><div class="hint">這間公司暫時未有足夠數據計算每月名單（需要至少 3 隻股票基金及 6 個月價格）。</div></div>`;
+  const top = ROT_TOP(), sig = accountSignals(acc, prov);
+  const heldRank = new Map(sig.held.filter(h => h.r).map(h => [h.r.rank, h]));
+  const showRanks = new Set([...Array(Math.min(top + 1, prov.ranking.length)).keys()].map(i => i + 1).concat([...heldRank.keys()]));
+  let prev = 0;
+  const rows = prov.ranking.filter(x => showRanks.has(x.rank)).map(x => {
+    const gap = x.rank - prev > 1 ? '<div class="my-gap">…</div>' : ''; prev = x.rank;
+    const h = heldRank.get(x.rank);
+    return `${gap}<div class="my-row ${x.rank <= top ? 'in' : ''}"><span class="my-rk">${x.rank}</span><span class="my-nm">${esc(rotName(x))}${h ? ` <span class="my-held">你持有${h.pct ? ' ' + h.pct + '%' : ''}</span>` : ''}${x.rank <= top && x.mom <= 0 ? ' <span class="my-held cash">升幅為負 → 保守基金</span>' : ''}</span><b class="${clsPct(x.mom)}">${fmtPct1(x.mom)}</b></div>`;
+  }).join('');
+  // 數據新舊：lag ≥ 1＝最新一個月的價格未齊備（只有每月數據的公司在月初常見），此時不顯示轉換訊號
+  const lag = prov.lag || 0, age = prov.asOfDate ? Math.max(0, Math.round((toT(todayHK()) - toT(prov.asOfDate)) / DAY)) : null;
+  const stale = lag >= 1 || (age != null && age > 45); // 最新月份未齊備，或數據更新已停了一段時間
+  if (stale) { sig.level = 'stale'; sig.lines = sig.lines.map(([lv, t]) => ['info', t.replace(/，可考慮轉往[^。]*。/, '。')]); }
+  const badge = { red: '<span class="my-badge red">有轉換訊號</span>', yellow: '<span class="my-badge yellow">留意名次</span>', ok: '<span class="my-badge ok">不用轉換</span>', stale: '<span class="my-badge yellow">數據滯後</span>' }[sig.level];
+  const ageNote = age == null ? '' : `<div class="my-sig ${stale || age > 20 ? 'yellow' : 'info'}" style="margin-bottom:6px;">${stale ? `⚠️ 這間公司最新一個月的價格仍未齊備，以下是${lag >= 2 || age > 75 ? '較舊' : '上一期'}的名單（價格截至 ${fmtDate(prov.asOfDate)}，約 ${age} 日前）。期間走勢可能已經改變，暫不作轉換訊號，待最新數據齊備後再看。`
+    : age > 20 ? `⚠️ 這間公司只有每月數據，名單所用的價格截至 ${fmtDate(prov.asOfDate)}（約 ${age} 日前），期間走勢可能已經改變。` : `價格截至 ${fmtDate(prov.asOfDate)}（約 ${age} 日前）`}</div>`;
+  const pf = prov.perf, r = pf.rotation;
+  const perf = pf.months >= 12 ? `輪動過往成績（${pf.from?.replace('-', '/')} 起 ${pf.months} 個月）：近 1 年 <b class="${clsPct(r.y1)}">${fmtPct1(r.y1)}</b>${r.y3 != null ? `、近 3 年年率 <b class="${clsPct(r.y3)}">${fmtPct1(r.y3)}</b>` : ''}、期內最大跌幅 ${(r.mdd * 100).toFixed(0)}%${pf.caf && pf.caf.y1 != null ? `；同期核心累積基金近 1 年 ${fmtPct1(pf.caf.y1)}${pf.caf.y3 != null ? `、近 3 年年率 ${fmtPct1(pf.caf.y3)}` : ''}` : ''}${pf.switchesPerYear != null ? `；平均每年換基金 ${pf.switchesPerYear} 次` : ''}。` : '';
+  const hist = (prov.history || []).slice(-6).map(hh => `<span>${hh.ym.slice(2).replace('-', '/')} <b>${hh.picks.map(esc).join('、')}</b></span>`).join('');
+  return `<div class="my-card ${sig.level}">
+    <div class="my-head"><b>${esc(pname)} · ${ymLabel(prov.asOfYm)}底名單</b>${badge}</div>
+    ${ageNote}
+    <div class="hint" style="font-size:.72rem;margin-bottom:4px;">股票基金排名（6 個月升幅 · 共 ${prov.ranking.length} 隻 · 頭 ${top} 名為入選）</div>
+    ${rows}
+    <div class="my-sigs">${sig.lines.map(([lv, t]) => `<div class="my-sig ${lv}">${SIG_ICON[lv]} ${esc(t)}</div>`).join('')}${etfNotes(sig).map(t => `<div class="my-sig info">🟡 ${esc(t)}</div>`).join('')}</div>
+    ${hist ? `<div class="rk-list" style="margin-top:8px;" title="過去 6 個月的入選名單">${hist}</div>` : ''}
+    ${perf ? `<div class="hint" style="font-size:.72rem;margin-top:6px;">${perf}</div>` : ''}
+    ${qualityNote(prov)}
+    <div style="margin-top:8px;"><button class="bar-btn" data-goto="${esc(acc.provider)}">查看 ${esc(pname)} 全部基金 →</button></div>
+  </div>`;
+}
+
+// 外面觀察的觸發條件（與 radar.mjs 相同）：近 1 年高 5 個百分點以上，而且近 3 年年率亦高 2 個百分點以上
+function watchBetter() {
+  const mine = cleanAccounts(); if (!mine.length || !ROT) return [];
+  const me = ROT.providers[mine[0].provider]?.perf?.rotation; if (!me || me.y1 == null || me.y3 == null) return [];
+  const held = new Set(mine.map(a => a.provider));
+  return Object.entries(ROT.providers).filter(([k, v]) => !held.has(k) && v.perf.rotation.y1 != null && v.perf.rotation.y3 != null && v.perf.rotation.y1 - me.y1 >= 0.05 && v.perf.rotation.y3 - me.y3 >= 0.02)
+    .sort((a, b) => b[1].perf.rotation.y3 - a[1].perf.rotation.y3);
+}
+let watchPeriod = 'y3';
+function renderWatch() {
+  const box = document.getElementById('watchBody');
+  if (!ROT || !Object.keys(ROT.providers || {}).length) { box.innerHTML = '<div class="hint">尚未有每月名單數據（data/rotation.json）。請到 GitHub Actions 運行一次數據更新。</div>'; return; }
+  const held = new Set(cleanAccounts().map(a => a.provider));
+  const labels = { y1: '近 1 年', y3: '近 3 年年率', y5: '近 5 年年率', all: '全期年率' };
+  let rows = Object.entries(ROT.providers).map(([k, v]) => ({ k, v, x: v.perf.rotation[watchPeriod], c: v.perf.caf ? v.perf.caf[watchPeriod] : null })).filter(r => r.x != null);
+  if (!rows.length && watchPeriod !== 'y1') { watchPeriod = 'y1'; return renderWatch(); }
+  rows.sort((a, b) => b.x - a.x);
+  const max = Math.max(0.01, ...rows.map(r => Math.abs(r.x)));
+  const year = new Date(Date.now() + 8 * 3600e3).getUTCFullYear();
+  box.innerHTML = `<div class="segmented" id="watchSeg" style="max-width:420px;margin-bottom:8px;">${Object.entries(labels).map(([k, l]) => `<button class="seg-btn ${k === watchPeriod ? 'active' : ''}" data-wp="${k}">${l}</button>`).join('')}</div>
+    <div class="hint" style="font-size:.74rem;margin-bottom:6px;">每間公司都用同一個規則（每月持有最強 2 隻股票基金）模擬的過往年回報；括號內是同期核心累積基金。</div>
+    ${rows.map(r => `<div class="w-row ${held.has(r.k) ? 'me' : ''}" data-goto="${esc(r.k)}"><span class="w-nm">${esc(PROVIDERS[r.k] || r.k)}${held.has(r.k) ? '（你）' : ''}<small>${r.v.nEquity} 隻股票基金</small></span><span class="w-bar"><i style="width:${Math.max(2, Math.abs(r.x) / max * 100).toFixed(1)}%" class="${r.x < 0 ? 'neg' : ''}"></i></span><span class="w-val"><b class="${clsPct(r.x)}">${fmtPct1(r.x)}</b><small>${r.c != null ? `（${fmtPct1(r.c)}）` : ''}</small></span></div>`).join('')}
+    <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.8rem;cursor:pointer;"><input type="checkbox" id="ecaChk" ${ecaYear === year ? 'checked' : ''} style="width:16px;height:16px;"> ${year} 年已經用過「僱員自選安排」（每個曆年只可以把自己供款的部分一筆過轉往另一計劃一次），今年不用再提示</label>
+    <div class="hint" style="font-size:.72rem;margin-top:8px;line-height:1.6;">⚠️ 這是過往成績的對照，不是轉移建議。公司之間相差一兩個百分點可能只是運氣；差距大而且持續多年才值得留意。轉移期間資金會有一段時間不在市場內。數據不足的公司不會顯示。</div>`;
+  box.querySelectorAll('[data-wp]').forEach(b => b.onclick = () => { watchPeriod = b.dataset.wp; renderWatch(); });
+  box.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => goCompany(b.dataset.goto));
+  document.getElementById('ecaChk').onchange = e => { ecaYear = e.target.checked ? year : null; saveAccounts(); renderMy(); };
+}
+
+// 戶口設定：揀公司 → 揀基金 → 輸入百分比
+const CAT_ORDER = ['股票', '混合資產', '債券', '保守', '保證', '其他'];
+function fundOptions(provider, cur) {
+  const fs = FUNDS.filter(f => f.provider === provider);
+  return '<option value="">— 揀選基金 —</option>' + CAT_ORDER.map(c => {
+    const g = fs.filter(f => f.cat === c).sort((a, b) => (a.zh || a.name).localeCompare(b.zh || b.name, 'zh-HK'));
+    return g.length ? `<optgroup label="${c}">${g.map(f => `<option value="${f.key}" ${f.key === cur ? 'selected' : ''}>${esc(f.zh || f.name)}${f.zh ? '' : ''}</option>`).join('')}</optgroup>` : '';
+  }).join('');
+}
+function renderEditor() {
+  const box = document.getElementById('accEditor');
+  const provs = Object.keys(PROVIDERS).concat(AVAIL.filter(id => !PROVIDERS[id])).filter(id => AVAIL.includes(id));
+  const sumOf = a => (a.funds || []).reduce((s, h) => s + (+h.pct || 0), 0);
+  box.innerHTML = (accounts.length ? '' : '<div class="hint" style="margin-bottom:8px;">按「加入戶口」，揀選你的強積金公司，再揀你持有的基金及大約佔比。</div>') +
+    accounts.map((a, i) => `<div class="acc-box">
+      <div class="acc-top"><select data-aprov="${i}" aria-label="強積金公司"><option value="">— 揀選強積金公司 —</option>${provs.map(id => `<option value="${id}" ${id === a.provider ? 'selected' : ''}>${esc(PROVIDERS[id] || id)}</option>`).join('')}</select><button class="acc-x" data-adel="${i}" title="刪除這個戶口">刪除戶口</button></div>
+      ${a.provider ? (a.funds || []).map((h, j) => `<div class="acc-row"><select data-afund="${i}:${j}" aria-label="基金">${fundOptions(a.provider, h.key)}</select><span class="acc-pct"><input type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="%" data-apct="${i}:${j}" value="${h.pct || ''}" aria-label="百分比">%</span><button class="acc-x" data-afdel="${i}:${j}" aria-label="移除這隻基金">✕</button></div>`).join('') +
+        `<div class="acc-foot"><button class="btn-action cyan" data-aadd="${i}">＋ 加基金</button><span class="hint" data-asum="${i}"></span></div>` : ''}
+    </div>`).join('') + `<button class="btn-action" id="accAdd">＋ 加入${accounts.length ? '另一個' : ''}戶口</button>
+    <div class="hint" style="font-size:.72rem;margin-top:8px;">百分比＝該基金佔這個戶口現有結餘的大約比例，不用很準確。轉換基金後記得回來更新，並重新把設定貼給 Telegram bot。</div>`;
+  const showSums = () => accounts.forEach((a, i) => { const el = box.querySelector(`[data-asum="${i}"]`); if (!el) return; const s = sumOf(a); el.innerHTML = a.funds.length ? `合共 <b class="${Math.abs(s - 100) < 0.6 ? 'up' : 'warn'}">${+s.toFixed(1)}%</b>${Math.abs(s - 100) < 0.6 ? '' : '（建議合共 100%）'}` : ''; });
+  showSums();
+  const done = full => { saveAccounts(); if (full) renderEditor(); else showSums(); renderMyLists(); };
+  box.querySelectorAll('[data-aprov]').forEach(s => s.onchange = () => { const a = accounts[+s.dataset.aprov]; a.provider = s.value; a.funds = s.value ? [{ key: '', pct: '' }] : []; done(true); });
+  box.querySelectorAll('[data-adel]').forEach(b => b.onclick = () => { accounts.splice(+b.dataset.adel, 1); done(true); });
+  box.querySelectorAll('[data-aadd]').forEach(b => b.onclick = () => { accounts[+b.dataset.aadd].funds.push({ key: '', pct: '' }); done(true); });
+  box.querySelectorAll('[data-afund]').forEach(s => s.onchange = () => { const [i, j] = s.dataset.afund.split(':').map(Number); accounts[i].funds[j].key = s.value; done(false); });
+  box.querySelectorAll('[data-apct]').forEach(inp => inp.oninput = () => { const [i, j] = inp.dataset.apct.split(':').map(Number); const v = parseFloat(inp.value); accounts[i].funds[j].pct = v > 0 ? Math.min(100, v) : ''; done(false); });
+  box.querySelectorAll('[data-afdel]').forEach(b => b.onclick = () => { const [i, j] = b.dataset.afdel.split(':').map(Number); accounts[i].funds.splice(j, 1); done(true); });
+  document.getElementById('accAdd').onclick = () => { accounts.push({ provider: '', funds: [] }); done(true); };
+}
+
+function renderMyLists() {
+  const mine = cleanAccounts(), banner = document.getElementById('pfBanner'), lists = document.getElementById('myLists');
+  const hint = document.getElementById('tgHint');
+  hint.innerHTML = BOT?.username ? `Telegram 提醒：設定好戶口後按「複製我的提醒設定」，再貼給 <a href="https://t.me/${esc(BOT.username)}" target="_blank" rel="noopener" style="color:var(--cyan)">@${esc(BOT.username)}</a>。之後每月名單及資訊提示會自動發給你；轉換基金後重貼一次即可更新。`
+    : 'Telegram 提醒：設定好戶口後按「複製我的提醒設定」，再貼給這個網站的 Telegram bot。';
+  if (!ROT || !Object.keys(ROT.providers || {}).length) {
+    banner.innerHTML = '<div class="banner empty">尚未有每月強弱名單數據。請到 GitHub Actions 運行一次「更新強積金價格與長線趨勢提醒」。</div>'; lists.innerHTML = ''; return;
+  }
+  if (!mine.length) {
+    banner.innerHTML = '<div class="banner empty">尚未設定戶口：展開下方「✏️ 設定我的戶口」，揀選你的強積金公司及持有的基金，即可看到你那間公司的每月強弱名單及轉換訊號。</div>';
+    lists.innerHTML = ''; return;
+  }
+  const staleProv = pv => pv.lag >= 1 || (pv.asOfDate && (toT(todayHK()) - toT(pv.asOfDate)) / DAY > 45);
+  const sigs = mine.map(a => { const pv = ROT.providers[a.provider]; return pv && !staleProv(pv) ? accountSignals(a, pv).level : null; });
+  const red = sigs.filter(s => s === 'red').length, yel = sigs.filter(s => s === 'yellow').length;
+  const year = new Date(Date.now() + 8 * 3600e3).getUTCFullYear(), better = ecaYear === year ? [] : watchBetter();
+  banner.innerHTML = (red ? `<div class="banner risk">🔴 <b>本月有轉換訊號：</b>${red} 個戶口有持倉跌出頭 ${ROT_TOP()} 名，詳情見下方。轉換後記得更新戶口設定。</div>`
+    : yel ? '<div class="banner risk">🟡 <b>本月不用轉換</b>，但有需要留意的地方（名次接近，或有基金的價格待核實），詳情見下方。</div>'
+    : sigs.every(x => x == null) ? '<div class="banner empty" style="color:var(--text);">⏳ <b>暫時未有本月訊號：</b>你那間公司最新一個月的價格仍未齊備，數據更新後會顯示。</div>'
+    : '<div class="banner ok">✅ <b>本月不用轉換：</b>' + (sigs.some(x => x == null) ? '數據已更新的戶口，持有的股票基金都在頭 ' + ROT_TOP() + ' 名之內；另有戶口的數據仍未齊備。' : '你持有的股票基金都在頭 ' + ROT_TOP() + ' 名之內。') + '</div>') +
+    (better.length ? `<div class="banner empty" style="margin-top:8px;color:var(--text);">📌 <b>外面觀察：</b>${better.slice(0, 3).map(([k, v]) => esc(v.label)).join('、')} 用同一個方法的近 1 年及近 3 年成績都明顯高於 ${esc(PROVIDERS[mine[0].provider] || mine[0].provider)}，而你 ${year} 年未記錄用過僱員自選安排。詳情見下方「🔭 外面觀察」。這是過往數據對照，不是轉移建議。</div>` : '');
+  lists.innerHTML = mine.map(accountCard).join('');
+  lists.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => goCompany(b.dataset.goto));
+}
+function renderMy() { renderMyLists(); renderEditor(); renderWatch(); }
+// 沿用舊函數名稱：首頁及公司頁都會呼叫
+function renderPortfolio() { renderMy(); }
 
 // ===== 技術指標引擎（前端 index.html 與後端 update.mjs 共用同一套計法） =====
 // 每日數據足夠（≥210 個每日價）→ 雙均線用 50日/200日、其他指標用週線；否則用月線（3月/10月線、14個月 RSI 等）
@@ -2443,103 +2620,86 @@ function renderBars(pool) {
   if (more) more.onclick = () => { barShowAll = !barShowAll; renderBars(pool); };
 }
 
-/* ================= 置頂組合：白話健康橫幅 ================= */
-function weakReason(f) {
-  if (f.sig.code === 'BEAR') return '長線轉弱';
-  if (f.sig.code === 'FADING') return '動能轉差';
-  const a = f.a1 ?? f.a6;
-  if (f.bench.type !== 'self' && a != null && a <= -ALPHA_TH) return `弱於大市 ${fmtPct1(a)}`;
-  return null;
+/* ================= 設定碼、備份連結、日曆、名單文字 ================= */
+// 設定碼格式（radar.mjs 的 parseSettings 讀取同一格式）：MPF1|受託人:基金key=百分比,…|受託人:…|eca=年份
+function settingsCode() {
+  const mine = cleanAccounts();
+  if (!mine.length) return '';
+  const year = new Date(Date.now() + 8 * 3600e3).getUTCFullYear();
+  return ['MPF1', ...mine.map(a => `${a.provider}:${a.funds.map(h => `${h.key}=${+(+h.pct || 0).toFixed(1)}`).join(',')}`), ...(ecaYear === year ? [`eca=${year}`] : [])].join('|');
 }
-function portfolioAlt(f) {
-  const cands = FUNDS.filter(g => g.provider === f.provider && g !== f && isStrong(g) && !weakReason(g));
-  const sameCls = cands.filter(g => g.cat === f.cat && (f.cat !== '股票' || regionGroup(g.region) === regionGroup(f.region)));
-  const sameCat = cands.filter(g => g.cat === f.cat);
-  const by = arr => arr.sort((a, b) => (b.scP?.score ?? 0) - (a.scP?.score ?? 0))[0];
-  const a = by(sameCls); if (a) return { f: a, label: '同類替代' };
-  const b = by(sameCat); if (b) return { f: b, label: `其他${f.cat}基金` };
-  const c = by(cands.filter(g => g.cat !== '保守' && g.cat !== '保證'));
-  return c ? { f: c, label: '其他強勢基金' } : null;
-}
-function portfolioState() {
-  const items = FUNDS.filter(f => holdings[f.key] > 0).map(f => ({ f, val: holdings[f.key] * f.pts[f.pts.length - 1].v }));
-  const total = items.reduce((a, b) => a + b.val, 0);
-  const weak = items.filter(it => weakReason(it.f)).sort((a, b) => b.val - a.val);
-  return { items, total, weak, weakVal: weak.reduce((a, b) => a + b.val, 0) };
-}
-function bannerHtml(plain) {
-  const st = portfolioState();
-  const strip = h => plain ? h.replace(/<[^>]+>/g, '') : h;
-  if (!st.total) return strip('<div class="banner empty">尚未輸入持倉：進入你的強積金公司 → 展開下方「✏️ 輸入持有單位」，即可獲得白話健康診斷。</div>');
-  if (!st.weak.length) return strip(`<div class="banner ok">✅ <b>組合狀態健康：</b>你持有的基金全數處於強勢或平穩區，可繼續持有並維持每月新供款。</div>`);
-  const pct = Math.round(st.weakVal / st.total * 100);
-  const names = st.weak.slice(0, 3).map(it => `【${esc(it.f.zh || it.f.name)}】（${weakReason(it.f)}）`).join('、');
-  const main = st.weak[0].f, altR = portfolioAlt(main), alt = altR?.f;
-  const altTxt = alt ? ` 同公司目前表現較佳的${altR.label}為<b>【${esc(alt.zh || alt.name)}（${alt.a6 != null && alt.bench.type !== 'self' && alt.a6 >= ALPHA_TH ? `強於大市 ${fmtPct1(alt.a6)}` : `6月 ${fmtPct1(alt.mom6)}`}）】</b>${altR.label === '同類替代' ? '' : '（同公司暫無同地區的強勢基金）'}。` : '';
-  return strip(`<div class="banner risk">⚠️ <b>風險提示：</b>你組合中有 <b>${pct}%</b> 資產（如${names}${st.weak.length > 3 ? ` 等 ${st.weak.length} 隻` : ''}）已轉弱或跑輸大市。${altTxt}</div>`);
-}
-
-/* ================= 專屬連結、日曆、報告、CSV ================= */
-function mostHeldProvider() {
-  const m = {}; FUNDS.forEach(f => { if (holdings[f.key] > 0) m[f.provider] = (m[f.provider] || 0) + holdings[f.key] * f.pts[f.pts.length - 1].v; });
-  return Object.entries(m).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+function applySettingsCode(code) {
+  const parts = String(code || '').split('|').map(s => s.trim()).filter(Boolean);
+  if (parts.shift() !== 'MPF1') return false;
+  const acc = []; let eca = null;
+  parts.forEach(part => {
+    const m = part.match(/^eca=(\d{4})$/); if (m) { eca = +m[1]; return; }
+    const i = part.indexOf(':'); if (i < 1) return;
+    const provider = part.slice(0, i);
+    const funds = part.slice(i + 1).split(',').map(kv => kv.match(/^([a-z0-9_]{3,120})=(\d{1,3}(?:\.\d+)?)$/)).filter(Boolean).map(m2 => ({ key: m2[1], pct: Math.min(100, +m2[2]) }));
+    if (/^[a-z]+$/.test(provider) && funds.length) acc.push({ provider, funds });
+  });
+  if (!acc.length) return false;
+  accounts = acc; ecaYear = eca; saveAccounts();
+  return true;
 }
 function shareUrl() {
-  const enc = obj => Object.entries(obj).filter(([k, v]) => v > 0 && /^[a-z0-9_]+$/.test(k)).map(([k, v]) => `${k}:${+v}`).join(',');
-  const u = enc(holdings), t = enc(targets);
-  const p = view === 'company' && providerFilter !== 'all' ? providerFilter : mostHeldProvider();
-  const q = [p && `p=${p}`, u && `u=${u}`, t && `t=${t}`].filter(Boolean).join('&');
-  return location.origin + location.pathname + (q ? '?' + q : '') + (p ? `#/${p}` : '');
+  const code = settingsCode(), p = accounts[0]?.provider || '';
+  return location.origin + location.pathname + (code ? '?s=' + encodeURIComponent(code) : '');
 }
 function readShareParams() {
   const qs = new URLSearchParams(location.search);
-  const parse = str => Object.fromEntries((str || '').split(',').map(x => x.split(':')).filter(([k, v]) => /^[a-z0-9_]+$/.test(k || '') && +v > 0).map(([k, v]) => [k, +v]));
   let restored = false;
-  if (qs.get('u')) { holdings = parse(qs.get('u')); restored = true; }
-  if (qs.get('t')) { targets = parse(qs.get('t')); restored = true; }
-  if (restored) {
-    try { localStorage.setItem('mpf_units_v2', JSON.stringify(holdings)); localStorage.setItem('mpf_targets_v2', JSON.stringify(targets)); } catch (e) {}
-  }
+  if (qs.get('s')) restored = applySettingsCode(qs.get('s'));
+  // 舊版連結（以持有單位儲存）：先讀入，載入基金價格後由 migrateLegacyHoldings() 轉為新格式
+  const parse = str => Object.fromEntries((str || '').split(',').map(x => x.split(':')).filter(([k, v]) => /^[a-z0-9_]+$/.test(k || '') && +v > 0).map(([k, v]) => [k, +v]));
+  if (!restored && qs.get('u')) { holdings = parse(qs.get('u')); accounts = []; restored = true; }
   const p = qs.get('p');
   if (qs.toString()) history.replaceState('', document.title, location.pathname + (location.hash || (p ? `#/${p}` : '')));
   return restored;
 }
-document.getElementById('btnShareLink').onclick = () => {
-  if (!Object.values(holdings).some(v => v > 0)) { toast('請先輸入持有單位'); return; }
-  copyText(shareUrl(), '✅ 已複製專屬持倉連結（請自行保管，連結內含持倉單位）');
+document.getElementById('btnTgCode').onclick = () => {
+  const code = settingsCode();
+  if (!code) { toast('請先設定戶口及基金'); document.getElementById('pfDetails').open = true; return; }
+  copyText(code, BOT?.username ? `✅ 已複製設定，請貼給 @${BOT.username}` : '✅ 已複製設定，請貼給 Telegram bot');
 };
-document.getElementById('btnIcs').onclick = () => {
-  const d = new Date(Date.now() + 90 * DAY), d2 = new Date(d.getTime() + DAY);
-  const ymd = x => x.toISOString().slice(0, 10).replace(/-/g, '');
-  const url = shareUrl();
-  const escIcs = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
-  const fold = line => { const out = []; let s = line; while (s.length > 70) { out.push(s.slice(0, 70)); s = ' ' + s.slice(70); } out.push(s); return out.join('\r\n'); };
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MPF Radar//ZH-HK', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-    `UID:mpf-radar-${Date.now()}@mpf-radar`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
-    `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(d2)}`,
-    `SUMMARY:${escIcs('📡 強積金雷達：每季組合檢視')}`,
-    `DESCRIPTION:${escIcs('打開專屬連結檢視持倉、轉勢訊號及再平衡建議：\n' + url)}`, `URL:${url}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escIcs('檢視強積金組合')}`, 'TRIGGER:PT9H', 'END:VALARM',
-    'END:VEVENT', 'END:VCALENDAR'];
-  download('mpf-radar-quarterly-review.ics', lines.map(fold).join('\r\n') + '\r\n', 'text/calendar;charset=utf-8');
-  toast(`📅 已下載日曆提醒（${fmtDate(d.toISOString().slice(0, 10))}）`);
+document.getElementById('btnShareLink').onclick = () => {
+  if (!cleanAccounts().length) { toast('請先設定戶口及基金'); return; }
+  copyText(shareUrl(), '✅ 已複製備份連結（請存入書籤或傳給自己；換手機或清除瀏覽器資料後可用它還原）');
 };
 function reportText() {
-  const st = portfolioState();
-  const L = [`📡 強積金雷達 MPF Radar 診斷報告（${fmtDate(todayHK())}）`, ''];
-  if (st.total) {
-    L.push(`組合總值：${money(st.total)}`, bannerHtml(true).trim(), '', '持倉：');
-    st.items.sort((a, b) => b.val - a.val).forEach(({ f, val }) => {
-      const a = f.bench.type === 'self' ? '大市基準' : (f.a1 ?? f.a6) != null ? `${(f.a1 ?? f.a6) >= 0 ? '強於' : '弱於'}大市 ${fmtPct1(f.a1 ?? f.a6)}` : '';
-      L.push(`• [${f.providerName}] ${f.zh || f.name}：${f.sig.label}｜6月 ${fmtPct1(f.mom6)}${a ? '｜' + a : ''}｜佔 ${(val / st.total * 100).toFixed(0)}%`);
-    });
-  } else L.push('（尚未輸入持倉）');
-  L.push('', `宏觀情境：${Object.keys(MACRO_LABELS).map(k => `${MACRO_LABELS[k]._} ${MACRO_LABELS[k][MACRO[k]]}`).join('｜')}`);
-  if (st.total) L.push('', `專屬連結：${shareUrl()}`);
-  L.push('', '⚠️ 以上為量化數據整理及情景分析，僅供參考，不構成投資建議。');
+  const mine = cleanAccounts();
+  const L = [`📡 強積金雷達 MPF Radar 每月強弱名單（${fmtDate(todayHK())}）`, ''];
+  if (!mine.length || !ROT) L.push('（尚未設定戶口）');
+  mine.forEach(a => {
+    const prov = ROT?.providers?.[a.provider]; if (!prov) return;
+    const sig = accountSignals(a, prov), top = ROT_TOP();
+    L.push(`【${PROVIDERS[a.provider] || a.provider}｜${ymLabel(prov.asOfYm)}底】`, `最強 ${top} 隻股票基金（6 個月升幅）：`);
+    prov.ranking.slice(0, top + 1).forEach(x => L.push(`${x.rank}. ${rotName(x)}（${fmtPct1(x.mom)}）${x.rank > top ? ' ← 候補' : ''}`));
+    L.push('持倉：', ...sig.lines.map(([lv, t]) => `${SIG_ICON[lv]} ${t}`), '');
+  });
+  L.push('⚠️ 以上為按固定規則計算的訊號及過往數據，只供參考，並非投資建議。過往表現不代表將來表現。');
   return L.join('\n');
 }
-document.getElementById('btnReport').onclick = () => copyText(reportText(), '📋 已複製今日診斷報告');
+document.getElementById('btnReport').onclick = () => copyText(reportText(), '📋 已複製本月名單');
+document.getElementById('btnIcs').onclick = () => {
+  // 每月 3 號提醒一次（月底價格通常在翌月首兩個工作天齊備）
+  const now = new Date(Date.now() + 8 * 3600e3);
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + (now.getUTCDate() >= 3 ? 1 : 0), 3)), d2 = new Date(d.getTime() + DAY);
+  const ymd = x => x.toISOString().slice(0, 10).replace(/-/g, '');
+  const url = shareUrl();
+  const escIcs = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const fold = line => { const out = []; let s = line; while (s.length > 70) { out.push(s.slice(0, 70)); s = ' ' + s.slice(70); } out.push(s); return out.join('\r\n'); };
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MPF Radar//ZH-HK', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    `UID:mpf-radar-monthly-${Date.now()}@mpf-radar`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+    `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(d2)}`, 'RRULE:FREQ=MONTHLY;BYMONTHDAY=3',
+    `SUMMARY:${escIcs('📡 強積金雷達：查看本月強弱名單')}`,
+    `DESCRIPTION:${escIcs('打開連結查看本月名單及轉換訊號：\n' + url)}`, `URL:${url}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escIcs('查看強積金本月強弱名單')}`, 'TRIGGER:PT9H', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'];
+  download('mpf-radar-monthly-review.ics', lines.map(fold).join('\r\n') + '\r\n', 'text/calendar;charset=utf-8');
+  toast('📅 已下載每月提醒（每月 3 號）');
+};
 document.getElementById('btnCsv').onclick = () => {
   const pool = getFilteredFunds();
   const pc = v => v == null || !isFinite(v) ? '' : (v * 100).toFixed(2);

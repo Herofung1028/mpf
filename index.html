@@ -1117,7 +1117,9 @@ async function load() {
     {
       const off = official.get(f.key) || (f.aliasKeys || []).map(k => official.get(k)).find(Boolean);
       const cm = f.name.match(/\bclass\s*([A-Za-z0-9]{1,2})\b/i);
-      if (!obj.zh && off) obj.zh = off;                                 // 內置字典沒有的基金 → 用官方中文名稱
+      // 有積金局官方中文名稱就一律用官方全名（與受託人及積金易戶口內顯示的名稱一致）；
+      // 內置字典的簡稱只在未有官方名稱時使用，但仍用來判斷基金類別
+      if (off) obj.zh = off + (cm && !/類|class/i.test(off) ? `（${cm[1].toUpperCase()}類）` : '');
       else if (cm && obj.zh) obj.zh += `（${cm[1].toUpperCase()}類）`;   // 同一基金的不同單位類別
       if (obj.cat === '其他' && off) obj.cat = catFromZh(off) || obj.cat;
     }
@@ -1140,6 +1142,21 @@ async function load() {
     FUNDS = FUNDS.filter(isLive);
   }
 
+  // 同一間公司內如有兩隻基金顯示成同一個中文名（例如「亞太股票基金」與「智優逸亞太股票追蹤指數基金」），
+  // 改用積金局官方中文全名；沒有官方名稱的，在後面加上英文名，確保每隻基金都分得清
+  {
+    const offOf = f => official.get(f.key) || (f.aliasKeys || []).map(k => official.get(k)).find(Boolean) || '';
+    const groups = {};
+    FUNDS.forEach(f => { const k = f.provider + '|' + (f.zh || f.name); (groups[k] = groups[k] || []).push(f); });
+    Object.values(groups).filter(g => g.length > 1).forEach(g => {
+      g.forEach(f => { f._off = offOf(f); });
+      g.forEach(f => {
+        const cm = f.name.match(/\bclass\s*([A-Za-z0-9]{1,2})\b/i);
+        const uniqueOff = f._off && g.filter(x => x._off === f._off).length === 1;
+        f.zh = uniqueOff ? f._off : f._off ? `${f._off}${cm ? `（${cm[1].toUpperCase()}類）` : ''}` : `${f.zh || ''}（${f.name}）`;
+      });
+    });
+  }
   FUNDS.forEach(f => { f.region = regionOf(f); });
   FUNDS.forEach(f => { f.bench = assignBenchmark(f); });
   FUNDS.forEach(f => {

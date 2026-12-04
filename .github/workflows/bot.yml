@@ -1,0 +1,50 @@
+name: Telegram bot 讀取訊息（登記、更新持倉、停止）
+
+on:
+  schedule:
+    # 每 30 分鐘檢查一次用戶傳給 bot 的訊息並回覆（GitHub 排程間中會延遲）
+    # 想回覆快些可改為 '*/15 * * * *'；如倉庫是私人倉庫，留意 Actions 每月免費分鐘數
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mpf-data
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 讀取並回覆訊息
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          SUBS_KEY: ${{ secrets.SUBS_KEY }}
+          TG_INVITE: ${{ secrets.TG_INVITE }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ ! -f data/rotation.json ]; then node radar.mjs build; fi
+          node radar.mjs poll
+
+      - name: 儲存用戶設定（已加密）
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data
+            git commit -m "chore: 更新 Telegram 提醒設定"
+            git pull --rebase
+            git push
+          else
+            echo "沒有新訊息"
+          fi

@@ -162,7 +162,7 @@ function buildRotation() {
       const split = R => Math.pow(1 + R, 1 / m) - 1; // 跨多個月時攤分為每月回報
       const rot = split(mean(pk.map(f => f ? fwd(f) : (has(cash) ? fwd(cash) : 0)))), ew = split(mean(r.map(x => fwd(x.f)))), cf = split(has(caf) ? fwd(caf) : 0);
       for (let j = 1; j <= m; j++) { rets.push(rot); ewR.push(ew); cafR.push(cf); months.push(yms[k + j]); }
-      hist.push({ ym: yms[k], picks: pk.map(f => f ? (f.zh || f.name) : '保守基金'), ret: +(Math.pow(1 + rot, m) - 1).toFixed(5), months: m }); // ret＝持有至下一期的回報
+      hist.push({ ym: yms[k], picks: pk.map(f => f ? (f.zh || f.name) : '保守基金'), ret: +(Math.pow(1 + rot, m) - 1).toFixed(5), ew: +(Math.pow(1 + ew, m) - 1).toFixed(5), months: m }); // ret＝持有至下一期的回報；ew＝同期平均持有全部股票基金的回報
     }
     const model = nextHold(simHeld, ranked); // 一直跟足規則的話，現時的持倉
     hist.push({ ym: yms[kNow], picks: model.map(f => f ? (f.zh || f.name) : '保守基金'), ret: null });
@@ -180,7 +180,7 @@ function buildRotation() {
         excluded: flagged.map(f => ({ key: f.key, base: f.base, name: f.name, zh: f.zh, issue: f.q.issue, detail: f.q.detail })) },
       perf: { months: rets.length, from: months[0] || null, to: months[months.length - 1] || null, gaps, rotation: perfOf(rets), caf: caf ? perfOf(cafR) : null, ew: perfOf(ewR),
         switchesPerYear: hist.length > 12 ? +(changes / RULE.top / ((hist.length - 1) / 12)).toFixed(1) : null },
-      history: hist.slice(-13),
+      history: hist, // 由有數據開始的全部紀錄（網頁按年份顯示）
     };
   }
   writeJson('rotation.json', out);
@@ -250,7 +250,11 @@ function accountSignals(acc, prov) {
     return { ...h, r, isCash };
   });
   const heldBases = new Set(held.map(h => h.r ? h.r.base : h.base));
-  const want = picks.filter(Boolean).filter(x => !heldBases.has(x.base));
+  // 空出的名額：最多持有 top 隻；仍可保留的持倉（頭 buf 名內而且升幅為正）佔去名額，其餘名額由頭 top 名之中未持有的基金補上
+  const kept = new Set(held.filter(h => h.r && h.r.rank <= buf && h.r.mom > 0).map(h => h.r.base)).size;
+  const slots = Math.max(0, top - kept);
+  const want = picks.filter(Boolean).filter(x => !heldBases.has(x.base)).slice(0, slots);
+  const dest = want.length ? `可考慮轉往 ${want.map(nm).join('、')}` : slots === 0 ? '可考慮併入已持有的入選基金' : `按規則這部分轉往${cashName}`;
   const lines = []; let level = 'ok';
   const up = l => { if (l === 'red' || (l === 'yellow' && level === 'ok')) level = l; };
   for (const h of held) {
@@ -258,10 +262,10 @@ function accountSignals(acc, prov) {
     if (h.r) {
       const at = `（排第 ${h.r.rank}，6個月 ${pctS(h.r.mom)}）`;
       if (allCash) { lines.push(`🔴 ${label}${at}：連最強的股票基金 6 個月升幅都是負數，按規則這部分轉往${cashName}。`); up('red'); }
-      else if (h.r.rank <= buf && h.r.mom <= 0) { lines.push(`🔴 ${label}${at}：升幅為負，按規則這部分轉往${cashName}。`); up('red'); }
+      else if (h.r.rank <= buf && h.r.mom <= 0) { lines.push(`🔴 ${label}${at}：升幅為負，${dest}。`); up('red'); }
       else if (h.r.rank <= top) lines.push(`✅ ${label}${at}：在頭 ${top} 名之內，不用轉換。`);
       else if (h.r.rank <= buf) { lines.push(`🟡 ${label}${at}：已跌出頭 ${top} 名，但仍在頭 ${buf} 名之內，暫時不用轉換。`); up('yellow'); }
-      else { lines.push(`🔴 ${label}${at}：已跌出頭 ${buf} 名${want.length ? `，可考慮轉往 ${want.map(nm).join('、')}` : ''}。`); up('red'); }
+      else { lines.push(`🔴 ${label}${at}：已跌出頭 ${buf} 名，${dest}。`); up('red'); }
     } else if ((prov.quality?.excluded || []).some(x => x.key === h.key || x.base === h.base)) {
       lines.push(`⚠️ ${label}：價格數據未通過核對，本月暫不納入排名，待數據核實後再看。`); up('yellow');
     } else if (h.isCash) {
@@ -269,7 +273,7 @@ function accountSignals(acc, prov) {
       else lines.push(`ℹ️ ${label}：按規則現時持有的是股票基金（${picks.filter(Boolean).map(nm).join('、')}）。`);
     } else lines.push(h.eq ? `ℹ️ ${label}：價格數據不足（需要最近 6 個月的月底價齊備），本月暫未納入排名。` : `ℹ️ ${label}：不屬股票基金，不參與強弱排名。`);
   }
-  return { level, lines, want, allCash };
+  return { level, lines, want, allCash, dest };
 }
 const dataAge = prov => Math.max(0, Math.round((Date.parse(hkDate()) - Date.parse(prov.asOfDate)) / 86400000));
 // 名單是否過時：最新月份未齊備（lag ≥ 1），或者價格已超過 45 日（例如數據更新停了）
@@ -344,11 +348,11 @@ function saveSubs(state) {
   fs.writeFileSync(p(SUBS_FILE), Buffer.concat([iv, enc.getAuthTag(), body]).toString('base64') + '\n');
 }
 
-// ---------- 設定碼（由網頁「複製我的提醒設定」產生） ----------
+// ---------- 設定碼（由網頁「複製設定，貼給 Telegram bot」產生） ----------
 // 格式：MPF1|受託人:基金key=百分比,基金key=百分比|受託人:…|eca=2026
 function parseSettings(text, rot) {
   const parts = text.trim().split('|').map(s => s.trim()).filter(Boolean);
-  if (parts.shift() !== 'MPF1') return { error: '設定碼格式不正確。請到網頁按「複製我的提醒設定」，再整段貼上。' };
+  if (parts.shift() !== 'MPF1') return { error: '設定碼格式不正確。請到網頁按「複製設定，貼給 Telegram bot」，再整段貼上。' };
   const sig = readJson('signals.json', { funds: [] }) || { funds: [] };
   const known = new Map((sig.funds || []).map(f => [f.key, f]));
   const zh = new Map(); Object.entries(readJson('fund_names.json', {}) || {}).forEach(([pv, m]) => Object.entries(m || {}).forEach(([en, z]) => zh.set(keyOf(pv, en), z)));
@@ -374,7 +378,7 @@ function parseSettings(text, rot) {
 
 const HELP = [
   '我可以按你的持倉，每月發一次「強弱名單」，並在相關 ETF 跌穿 200 天線或大幅回落時通知你。', '',
-  '<b>設定／更新持倉</b>：到網頁揀選公司及基金 → 按「複製我的提醒設定」→ 把整段貼給我。',
+  '<b>設定／更新持倉</b>：到網頁揀選公司及基金 → 按「複製設定，貼給 Telegram bot」→ 把整段貼給我。',
   '<b>名單</b>：即時查看本月名單', '<b>狀態</b>：查看已登記的持倉', '<b>暫停</b>／<b>恢復</b>：暫停或恢復提醒',
   '<b>已搬</b>：今年已用過僱員自選安排，不用再提「外面觀察」', '<b>停止</b>：停止提醒並刪除你的資料',
 ].join('\n');
@@ -414,7 +418,7 @@ async function handleMessage(state, msg, rot) {
   if (['/resume', '恢復'].includes(first)) { user.paused = false; return void await reply('已恢復提醒。'); }
   if (['/moved', '已搬'].includes(first)) { user.ecaYear = hkNow().getUTCFullYear(); return void await reply(`已記錄：${user.ecaYear} 年已用過僱員自選安排，今年不會再發「外面觀察」。`); }
   if (['/list', '名單'].includes(first)) {
-    if (!user.accounts.length) return void await reply('你未設定持倉。' + (SITE_URL ? `請到 ${SITE_URL} ` : '請到網頁') + '揀選基金後，按「複製我的提醒設定」再貼給我。');
+    if (!user.accounts.length) return void await reply('你未設定持倉。' + (SITE_URL ? `請到 ${SITE_URL} ` : '請到網頁') + '揀選基金後，按「複製設定，貼給 Telegram bot」再貼給我。');
     for (const a of user.accounts) if (rot.providers[a.provider]) await send(id, listMessage(a, rot.providers[a.provider]));
     return;
   }

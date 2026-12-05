@@ -460,6 +460,7 @@
   .rk-n { text-align: center; font-weight: 800; color: var(--muted); } .rk-row.in .rk-n { color: var(--accent); }
   .rk-nm { min-width: 0; line-height: 1.5; overflow-wrap: anywhere; }
   .rk-chip { display: inline-block; margin-left: 6px; font-size: 0.66rem; font-weight: 700; padding: 0 6px; border-radius: 6px; white-space: nowrap; vertical-align: 1px; }
+  .rk-chip.buf { background: rgba(56,189,248,0.1); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
   .rk-chip.in { background: rgba(251,191,36,0.14); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); } .rk-chip.neg { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
   .rk-row.held { background: rgba(56,189,248,0.07); border-radius: 8px; border-bottom-color: transparent; box-shadow: inset 3px 0 0 var(--cyan); }
   .rk-row.held.red { background: rgba(248,113,113,0.09); box-shadow: inset 3px 0 0 #f87171; } .rk-row.held.yellow { background: rgba(251,191,36,0.08); box-shadow: inset 3px 0 0 #fbbf24; } .rk-row.held.ok { background: rgba(74,222,128,0.07); box-shadow: inset 3px 0 0 #4ade80; }
@@ -470,7 +471,7 @@
   .my-more { margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; }
   .my-more > summary { cursor: pointer; padding: 10px 0; font-size: 0.84rem; color: #cbd5e1; list-style-position: inside; }
   .my-more[open] { padding-bottom: 10px; }
-  .rk-hist { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; font-size: 0.8rem; padding: 4px 0; border-top: 1px solid var(--border); } .rk-hist span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rk-hist { display: grid; grid-template-columns: 62px minmax(0, 1fr) 62px; gap: 8px; font-size: 0.8rem; padding: 4px 0; border-top: 1px solid var(--border); } .rk-hist > span:first-child { color: var(--muted); font-variant-numeric: tabular-nums; } .rk-hist .rk-hp { color: var(--text); overflow-wrap: anywhere; } .rk-hist b { text-align: right; font-variant-numeric: tabular-nums; }
   .more-box { margin-top: 8px; } .more-box > summary { cursor: pointer; font-size: 0.8rem; color: var(--muted); padding: 6px 0; }
   #pfActions { margin-top: 12px; }
   /* 相似 ETF */
@@ -2046,6 +2047,7 @@ try { const a = JSON.parse(localStorage.getItem('mpf_accounts_v1') || 'null'); i
 const saveAccounts = () => { try { localStorage.setItem('mpf_accounts_v1', JSON.stringify({ accounts, ecaYear })); } catch (e) {} };
 let ROT = null, BOT = null, ETF_ALERTS = null; // data/rotation.json、data/bot.json、data/etf_alerts.json（由 radar.mjs 產生）
 const ROT_TOP = () => ROT?.rule?.top || 2;
+const ROT_BUF = () => ROT?.rule?.buf || ROT_TOP(); // 緩衝：已持有的基金跌出頭 buf 名才換
 const stripClass = name => String(name).replace(/\s*[-–—]\s*class\s*[a-z0-9]{1,2}\s*$/i, '').trim();
 const fundByKey = k => FUNDS.find(f => f.key === k || (f.aliasKeys || []).includes(k));
 const baseOfKey = k => { const f = fundByKey(k); return f ? keyOf(f.provider, stripClass(f.name)) : k; };
@@ -2070,16 +2072,20 @@ const INFO = {
   method: ['每月強弱名單：怎樣計算', `
     <h4>規則</h4><ul>
       <li>每個月底，把你那間公司的<b>股票基金</b>按過去 6 個月升幅排名（月底價 ÷ 6 個月前的月底價 − 1）。只在同一間公司之內比較，沒有用 ETF。</li>
-      <li>持有頭 2 名。你持有的基金跌出頭 2 名，才出現轉換訊號。</li>
-      <li>入選的基金如果 6 個月升幅是負數，該名額改為持有保守基金。</li>
-      <li>名單每月更新一次；平均每年大約換基金 3 至 4 次。</li></ul>
-    <h4>回測結果（2026 年 12 月）</h4><ul>
-      <li>以 ETF 模擬約 24 年：輪動年回報約 +10.8%、最大跌幅約 26%；同期平均持有全部股票 ETF 約 +8.1%、最大跌幅約 57%。</li>
-      <li>以 9 間公司的真實基金價模擬約 5 年：輪動年回報 +6% 至 +13.6%，全部高於同公司的核心累積基金（+5% 至 +6.9%）。</li>
-      <li>測試過但沒有採用：200 天線等入市／離場規則、KDJ 買賣訊號、成交量條件、跌到某個百分比才入市。</li></ul>
-    <h4>限制</h4><ul>
-      <li>真實基金只有約 5 年數據，而該段時間的市況對輪動特別有利；回測假設月底價即日成交，實際轉換需時一至兩個工作天。</li>
-      <li>輪動可以連續一兩年跑輸長揸，期間最大跌幅仍可達兩至三成。</li></ul>
+      <li>買入只揀頭 2 名。</li>
+      <li>已持有的基金，要<b>跌出頭 3 名</b>才建議更換；排第 3 名可以繼續持有，但不會新買入。</li>
+      <li>基金的 6 個月升幅是負數時，該部分改為持有保守基金。</li>
+      <li>名單每月更新一次。</li></ul>
+    <h4>回測結果（2026 年 12 月，第五輪）</h4><ul>
+      <li>10 間公司的真實基金價，約 2021 至 2026 年（中位數）：年回報約 +11%、最大跌幅約 15%、每年換基金約 2.6 次；同期平均持有全部股票基金約 +4.8%、最大跌幅約 33%。</li>
+      <li>以 ETF 模擬約 24 年：年回報約 +11.3%、最大跌幅約 26%；平均持有約 +7.9%、最大跌幅約 57%。</li>
+      <li>「頭 3 名才換」與「頭 2 名就換」回報相若或略高，但換基金次數較少，所以採用。</li>
+      <li>遲至月底後約兩星期才轉換，年回報減少約 1 個百分點。</li></ul>
+    <h4>必須知道的限制</h4><ul>
+      <li><b>不是每段時間都有效。</b>ETF 回測顯示，2010 至 2019 年這十年間，輪動每年<b>跑輸</b>平均持有約 4 至 5 個百分點；優勢主要來自 2005 至 2009 年及 2020 年之後。</li>
+      <li>賺錢的月份只有約五成半；2022 年跟足名單仍然虧損約 13%。</li>
+      <li>真實基金的數據只有約 6 年，剛好落在輪動表現較好的時期。</li>
+      <li>回測假設月底價即日成交，實際轉換需時一至兩個工作天。</li></ul>
     <p class="hint">以上為按固定規則計算的訊號及過往數據，只供參考，並非投資建議。過往表現不代表將來表現。</p>`],
   nonrank: ['不參與排名的基金', '<p>混合資產（例如核心累積基金）、債券及保證基金不參與強弱排名，系統不會就這些基金發出轉換訊號。</p><p>保守基金是「避風港」：當最強的股票基金 6 個月升幅都是負數，規則會改為持有保守基金。</p><p>「價格待核實」＝該基金的每日價與積金局官方月底價不符或出現異常，本月暫不排名。「數據不足」＝未有齊最近 6 個月的月底價。</p>'],
   etf: ['相似 ETF 走勢', '<p>列出這間公司每隻股票基金，以及與它走勢相似度達九成或以上的公開 ETF（按近 3 年每月回報計算）。按一下可以看該 ETF 的走勢圖。</p><p>ETF 每日有價，可以用來參考相關市場的近況；強積金基金價則會遲一至兩個工作天。</p><p>這裡只供參考走勢。回測顯示，用均線、RSI、MACD、KD、成交量等指標決定入市／離場並沒有優勢，所以是否轉換基金，仍以每月強弱名單為準。</p><p>ETF 數據每個交易日更新兩次，並非即時報價；每日數據約保留最近兩年。</p>'],
@@ -2099,10 +2105,9 @@ const iBtn = key => `<button class="i-btn" data-info="${key}" aria-label="說明
 
 /* ---------- 個人化訊號（與 radar.mjs 的 accountSignals 相同邏輯） ---------- */
 function accountSignals(acc, prov) {
-  const top = ROT_TOP(), rk = prov.ranking, picks = prov.picks;
+  const top = ROT_TOP(), buf = ROT_BUF(), rk = prov.ranking, picks = prov.picks;
   const cashName = prov.cash ? rotName(prov.cash) : '保守基金';
   const allCash = picks.every(x => !x);
-  const gap23 = rk.length > top ? rk[top - 1].mom - rk[top].mom : null;
   const excl = prov.quality?.excluded || [];
   const held = acc.funds.map(h => {
     const base = baseOfKey(h.key), f = fundByKey(h.key);
@@ -2120,12 +2125,11 @@ function accountSignals(acc, prov) {
     if (h.r) {
       const at = `（排第 ${h.r.rank}，6個月 ${fmtPct1(h.r.mom)}）`;
       if (allCash) set('ranked', 'red', `按規則轉往${cashName}`, `${at}：連最強的股票基金 6 個月升幅都是負數，按規則這部分轉往${cashName}。`);
-      else if (h.r.rank <= top && h.r.mom > 0) {
-        if (h.r.rank === top && gap23 != null && gap23 < 0.01) set('ranked', 'yellow', `仍在頭 ${top} 名，但與第 ${top + 1} 名只差 ${(gap23 * 100).toFixed(1)} 個百分點`, `${at}：仍在頭 ${top} 名，但與第 ${top + 1} 名只差 ${(gap23 * 100).toFixed(1)} 個百分點，留意下月名次。`);
-        else set('ranked', 'ok', `在頭 ${top} 名內，不用轉換`, `${at}：在頭 ${top} 名之內，不用轉換。`);
-      } else if (h.r.rank <= top) set('ranked', 'red', `升幅為負，按規則轉往${cashName}`, `${at}：升幅為負，按規則這個名額轉往${cashName}。`);
-      else set('ranked', 'red', `已跌出頭 ${top} 名${want.length ? ` → 可考慮轉往 ${want.map(rotName).join('、')}` : ''}`, `${at}：已跌出頭 ${top} 名${want.length ? `，可考慮轉往 ${want.map(rotName).join('、')}` : ''}。`);
-    } else if (excl.some(x => x.key === h.key || x.base === base_(h))) set('excluded', 'yellow', '價格待核實', '：價格數據未通過核對，本月暫不納入排名，待數據核實後再看。');
+      else if (h.r.rank <= buf && h.r.mom <= 0) set('ranked', 'red', `升幅為負，按規則轉往${cashName}`, `${at}：升幅為負，按規則這部分轉往${cashName}。`);
+      else if (h.r.rank <= top) set('ranked', 'ok', `在頭 ${top} 名內，不用轉換`, `${at}：在頭 ${top} 名之內，不用轉換。`);
+      else if (h.r.rank <= buf) set('ranked', 'yellow', `仍在頭 ${buf} 名內，暫時不用轉換`, `${at}：已跌出頭 ${top} 名，但仍在頭 ${buf} 名之內，暫時不用轉換。`);
+      else set('ranked', 'red', `已跌出頭 ${buf} 名${want.length ? ` → 可考慮轉往 ${want.map(rotName).join('、')}` : ''}`, `${at}：已跌出頭 ${buf} 名${want.length ? `，可考慮轉往 ${want.map(rotName).join('、')}` : ''}。`);
+    } else if (excl.some(x => x.key === h.key || x.base === h.base)) set('excluded', 'yellow', '價格待核實', '：價格數據未通過核對，本月暫不納入排名，待數據核實後再看。');
     else if (h.isCash) set('cash', 'info', '', allCash ? '：按規則現時正是持有保守基金。' : `：按規則現時持有的是股票基金（${picks.filter(Boolean).map(rotName).join('、')}）。`);
     else if (h.f && h.f.cat === '股票') set('nodata', 'info', '', '：價格數據不足（需要最近 6 個月的月底價齊備），本月暫未納入排名。');
     else set('other', 'info', '', '：不屬股票基金，不參與強弱排名。');
@@ -2159,15 +2163,15 @@ function provCard(provider, acc) {
   if (stale) verdict = ['yellow', `⏳ 最新一個月的價格未齊備，以下是較早的名單（價格截至 ${fmtDate(prov.asOfDate)}），暫不作轉換訊號。`];
   else if (!sig) verdict = ['info', allCash ? `全部股票基金 6 個月升幅都是負數；按規則持有${esc(cashName)}。` : `頭 ${top} 名：<b>${pickNames.map(esc).join('、')}</b>`];
   else if (sig.allCash && sig.held.some(h => h.r)) verdict = ['red', `🔴 <b>本月訊號：</b>連最強的股票基金 6 個月升幅都是負數。按規則，股票基金部分轉往<b>${esc(cashName)}</b>。`];
-  else if (sig.level === 'red') verdict = ['red', `🔴 <b>本月訊號：</b>${sig.held.filter(h => h.lv === 'red').length} 隻持倉需要留意${sig.want.length ? `，可考慮轉往 <b>${sig.want.map(rotName).map(esc).join('、')}</b>` : ''}。`];
-  else if (sig.level === 'yellow') verdict = ['yellow', '🟡 <b>本月不用轉換</b>，但有持倉需要留意（見下表）。'];
+  else if (sig.level === 'red') verdict = ['red', `🔴 <b>本月訊號：</b>${sig.held.filter(h => h.lv === 'red').length} 隻持倉已跌出頭 ${ROT_BUF()} 名或升幅轉負${sig.want.length ? `，可考慮轉往 <b>${sig.want.map(rotName).map(esc).join('、')}</b>` : ''}。`];
+  else if (sig.level === 'yellow') verdict = ['yellow', `🟡 <b>本月不用轉換。</b>有持倉已跌出頭 ${top} 名，但仍在頭 ${ROT_BUF()} 名之內，可以繼續持有。`];
   else verdict = ['ok', '✅ <b>本月不用轉換。</b>'];
   const badge = { red: '<span class="my-badge red">有轉換訊號</span>', yellow: '<span class="my-badge yellow">留意</span>', ok: '<span class="my-badge ok">不用轉換</span>', stale: '<span class="my-badge yellow">數據滯後</span>', none: '' }[level];
   // 完整排名表
   const heldBy = new Map(); (sig ? sig.held : []).filter(h => h.r).forEach(h => heldBy.set(h.r.rank, h));
   const rows = prov.ranking.map(x => {
     const h = heldBy.get(x.rank), pick = x.rank <= top;
-    const chip = pick ? (x.mom > 0 ? '<span class="rk-chip in">入選</span>' : '<span class="rk-chip neg">升幅為負</span>') : '';
+    const chip = pick ? (x.mom > 0 ? '<span class="rk-chip in">入選</span>' : '<span class="rk-chip neg">升幅為負</span>') : (x.rank <= ROT_BUF() && x.mom > 0 ? '<span class="rk-chip buf">已持有可留</span>' : '');
     const lv = h ? (stale ? 'info' : h.lv) : '';
     return `<div class="rk-row ${pick ? 'in' : ''} ${h ? 'held ' + lv : ''}">
       <span class="rk-n">${x.rank}</span>
@@ -2177,7 +2181,7 @@ function provCard(provider, acc) {
   // 不在排名表內的持倉：一行過
   const grp = k => (sig ? sig.held : []).filter(h => h.kind === k).map(h => `${esc(fundLabel(h.key))}${h.pct ? ' ' + h.pct + '%' : ''}`);
   const others = [['other', '不參與排名'], ['cash', '保守基金'], ['excluded', '價格待核實'], ['nodata', '數據不足，暫不排名']].map(([k, l]) => { const g = grp(k); return g.length ? `<div class="rk-other"><span>${l}</span>${g.join('、')}</div>` : ''; }).join('');
-  const hist = (prov.history || []).slice(-6).reverse().map(hh => `<div class="rk-hist"><span>${hh.ym.replace('-', '/')}</span>${hh.picks.map(esc).join('、')}</div>`).join('');
+  const hist = (prov.history || []).slice(-7).reverse().map(hh => `<div class="rk-hist"><span>${hh.ym.replace('-', '/')}</span><span class="rk-hp">${[...new Set(hh.picks)].map(esc).join('、')}</span><b class="${clsPct(hh.ret)}">${hh.ret == null ? '進行中' : fmtPct1(hh.ret)}</b></div>`).join('');
   const pf = prov.perf, r = pf.rotation;
   const perf = pf.months >= 12 ? `按這個規則模擬的過往成績（${pf.from?.replace('-', '/')} 至 ${pf.to?.replace('-', '/')}）：近 1 年 <b class="${clsPct(r.y1)}">${fmtPct1(r.y1)}</b>${r.y3 != null ? `、近 3 年年率 <b class="${clsPct(r.y3)}">${fmtPct1(r.y3)}</b>` : ''}、期內最大跌幅 ${(r.mdd * 100).toFixed(0)}%${pf.caf && pf.caf.y1 != null ? `；同期核心累積基金近 1 年 ${fmtPct1(pf.caf.y1)}${pf.caf.y3 != null ? `、近 3 年年率 ${fmtPct1(pf.caf.y3)}` : ''}` : ''}${pf.switchesPerYear != null ? `；平均每年換基金 ${pf.switchesPerYear} 次` : ''}。${(pf.gaps || []).length ? `<br>⚠️ 數據缺少 ${pf.gaps.map(g => g.replace('-', '/')).join('、')} 的月底價，該段成績以前後月份推算。` : ''}` : '未有足夠數據計算過往成績。';
   return `<div class="my-card ${level}">
@@ -2187,7 +2191,7 @@ function provCard(provider, acc) {
     <div class="rk-head"><span>#</span><span>股票基金（共 ${prov.ranking.length} 隻）${iBtn('method')}</span><span>6個月升幅</span></div>
     ${rows}
     ${others ? `<div class="rk-others">${others}${iBtn('nonrank')}</div>` : ''}
-    <details class="my-more"><summary>過去 6 個月每月入選名單</summary><div class="hint" style="font-size:.72rem;margin:4px 0;">每個月底按同一規則入選的 2 隻基金（年/月）。</div>${hist}</details>
+    <details class="my-more"><summary>過去 6 個月：按規則的持倉及之後回報</summary><div class="hint" style="font-size:.72rem;margin:4px 0;">每個月底（年/月）按規則持有的基金，以及持有至下一個月底的回報。有賺有蝕，並非每月都是正數。</div>${hist}</details>
     <details class="my-more"><summary>過往成績及數據核對</summary><div class="hint" style="font-size:.76rem;line-height:1.6;margin-top:4px;">${perf}<br>價格截至 ${fmtDate(prov.asOfDate)}${age != null ? `（約 ${age} 日前）` : ''}。</div>${qualityNote(prov)}</details>
     ${etfBlock(provider, sig)}
     <div style="margin-top:10px;"><button class="bar-btn" data-goto="${esc(provider)}">${esc(pname)} 全部基金詳情 →</button></div>

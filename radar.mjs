@@ -18,7 +18,8 @@ const MOCK = process.env.TG_MOCK || ''; // 只供本機測試：以檔案模擬 
 const SITE_URL = process.env.SITE_URL || '';
 
 // 規則（經回測後定下，改動前請重新回測）：每月底按 6 個月升幅排名，持有最強 2 隻股票基金；升幅為負的名額轉往保守基金
-const RULE = { look: 6, top: 2, abs: true };
+// buf＝緩衝：已持有的基金跌出頭 buf 名才換（第五輪回測：頭 3 名才換的回報相若或略高，換基金次數由每年約 3.5 次減至約 2.6 次）
+const RULE = { look: 6, top: 2, buf: 3, abs: true };
 const DISCLAIMER = '以上為按固定規則計算的訊號及過往數據，只供參考，並非投資建議。過往表現不代表將來。';
 
 const PROVIDERS = { hangseng: '恒生智選', manulife: '宏利環球精選', hsbc: '滙豐智選', sunlife: '永明彩虹', aia: '友邦精選', haitong: '海通退休金', bocp: '中銀保誠簡易', bct: 'BCT積金之選', fidelity: '富達退休集成', principal: 'BCT 800系列（前信安800）', bea: '東亞集成信託' };
@@ -140,6 +141,15 @@ function buildRotation() {
     // 過去成績：每個「有足夠數據的月底」按規則揀基金，持有至下一個有足夠數據的月底。
     // 中間如有缺數據的月份（例如積金局某月檔案未能下載），不會中斷：該段回報平均攤分到各月，並把缺少的月份記錄下來。
     const rets = [], cafR = [], ewR = [], months = [], hist = [], gaps = [];
+    // 按規則持倉：已持有的基金只要仍在頭 buf 名之內而且升幅為正就繼續持有；空出的名額由第 1 名起補入
+    const nextHold = (held, r) => {
+      const rankOf = new Map(r.map((x, j) => [x.f, j + 1])), momOf = new Map(r.map(x => [x.f, x.s]));
+      const next = held.filter(f => f && rankOf.has(f) && rankOf.get(f) <= RULE.buf && (!RULE.abs || momOf.get(f) > 0)).slice(0, RULE.top);
+      for (const x of r) { if (next.length >= RULE.top) break; if (next.includes(x.f)) continue; if (RULE.abs && x.s <= 0) break; next.push(x.f); }
+      while (next.length < RULE.top) next.push(null);
+      return next;
+    };
+    let simHeld = [];
     const dec = []; for (let k = 12; k <= kNow; k++) if (rankAt(k).length >= 4) dec.push(k);
     for (let i = 0; i < dec.length - 1; i++) {
       const k = dec[i], n = dec[i + 1], m = n - k;
@@ -148,13 +158,14 @@ function buildRotation() {
       if (r.length < 4) continue;
       const fwd = f => f.month.get(yms[n]) / f.month.get(yms[k]) - 1;
       const has = f => f && f.month.has(yms[k]) && f.month.has(yms[n]);
-      const pk = pickOf(r); while (pk.length < RULE.top) pk.push(null);
+      const pk = nextHold(simHeld, r); simHeld = pk;
       const split = R => Math.pow(1 + R, 1 / m) - 1; // 跨多個月時攤分為每月回報
       const rot = split(mean(pk.map(f => f ? fwd(f) : (has(cash) ? fwd(cash) : 0)))), ew = split(mean(r.map(x => fwd(x.f)))), cf = split(has(caf) ? fwd(caf) : 0);
       for (let j = 1; j <= m; j++) { rets.push(rot); ewR.push(ew); cafR.push(cf); months.push(yms[k + j]); }
-      hist.push({ ym: yms[k], picks: pk.map(f => f ? (f.zh || f.name) : '保守基金') });
+      hist.push({ ym: yms[k], picks: pk.map(f => f ? (f.zh || f.name) : '保守基金'), ret: +(Math.pow(1 + rot, m) - 1).toFixed(5), months: m }); // ret＝持有至下一期的回報
     }
-    hist.push({ ym: yms[kNow], picks: picks.map(f => f ? (f.zh || f.name) : '保守基金') });
+    const model = nextHold(simHeld, ranked); // 一直跟足規則的話，現時的持倉
+    hist.push({ ym: yms[kNow], picks: model.map(f => f ? (f.zh || f.name) : '保守基金'), ret: null });
     const perfOf = r => ({ y1: tailStat(r, 12)?.ann ?? null, y3: tailStat(r, 36)?.ann ?? null, y5: tailStat(r, 60)?.ann ?? null, all: r.length >= 12 ? statM(r).ann : null, mdd: r.length ? statM(r).mdd : null });
     let changes = 0; for (let i = 1; i < hist.length; i++) changes += hist[i].picks.filter(x => !hist[i - 1].picks.includes(x)).length;
     out.providers[prov] = {
@@ -162,7 +173,7 @@ function buildRotation() {
       // asOfDate＝名單所用價格的月底日期；lag＝比「上一個完整月份」落後幾多個月（0＝最新；只有每月數據的公司在月初會是 1）
       asOfDate: new Date(Date.UTC(+yms[kNow].slice(0, 4), +yms[kNow].slice(5, 7), 0)).toISOString().slice(0, 10), lag: yms.length - 1 - kNow,
       ranking: ranked.map((x, i) => ({ rank: i + 1, key: x.f.key, base: x.f.base, name: x.f.name, zh: x.f.zh, mom: +x.s.toFixed(5) })),
-      picks: picks.map(fundRef), cash: fundRef(cash), caf: fundRef(caf),
+      picks: picks.map(fundRef), model: model.map(fundRef), cash: fundRef(cash), caf: fundRef(caf),
       // 數據核對結果：checked＝有幾多隻股票基金的每日價已與積金局官方月底價核對；maxDiff＝最大相差；excluded＝未通過而暫不納入排名的基金
       quality: { daily: eq.some(f => f.hasDaily), checked: eq.filter(f => f.q.checked && !f.q.issue).length, total: eq.length, maxDiff: +Math.max(0, ...eq.filter(f => !f.q.issue).map(f => f.q.maxDiff)).toFixed(5),
         lastCmp: eq.map(f => f.q.lastCmp || '').sort().pop() || null,
@@ -229,11 +240,10 @@ function buildEtfAlerts() {
 // 3. 個人化訊號（網頁 index.html 內有相同邏輯）
 // =====================================================================
 function accountSignals(acc, prov) {
-  const top = RULE.top, rk = prov.ranking, picks = prov.picks;
+  const top = RULE.top, buf = RULE.buf, rk = prov.ranking, picks = prov.picks;
   const nm = x => x ? (x.zh || x.name) : '';
   const cashName = prov.cash ? nm(prov.cash) : '保守基金';
   const allCash = picks.every(x => !x);
-  const gap23 = rk.length > top ? rk[top - 1].mom - rk[top].mom : null;
   const held = (acc.funds || []).map(h => {
     const r = rk.find(x => x.key === h.key) || rk.find(x => x.base === h.base);
     const isCash = prov.cash && (prov.cash.key === h.key || prov.cash.base === h.base);
@@ -246,12 +256,12 @@ function accountSignals(acc, prov) {
   for (const h of held) {
     const label = `${h.label || (h.r ? nm(h.r) : h.key)}${h.pct ? ` ${h.pct}%` : ''}`;
     if (h.r) {
-      if (allCash) { lines.push(`🔴 ${label}（排第 ${h.r.rank}，6個月 ${pctS(h.r.mom)}）：連最強的股票基金 6 個月升幅都是負數，按規則這部分轉往${cashName}。`); up('red'); }
-      else if (h.r.rank <= top && h.r.mom > 0) {
-        if (h.r.rank === top && gap23 != null && gap23 < 0.01) { lines.push(`🟡 ${label}（排第 ${h.r.rank}，6個月 ${pctS(h.r.mom)}）：仍在頭 ${top} 名，但與第 ${top + 1} 名只差 ${(gap23 * 100).toFixed(1)} 個百分點，留意下月名次。`); up('yellow'); }
-        else lines.push(`✅ ${label}（排第 ${h.r.rank}，6個月 ${pctS(h.r.mom)}）：在頭 ${top} 名之內，不用轉換。`);
-      } else if (h.r.rank <= top) { lines.push(`🔴 ${label}（排第 ${h.r.rank}，6個月 ${pctS(h.r.mom)}）：升幅為負，按規則這個名額轉往${cashName}。`); up('red'); }
-      else { lines.push(`🔴 ${label}（排第 ${h.r.rank}，6個月 ${pctS(h.r.mom)}）：已跌出頭 ${top} 名${want.length ? `，可考慮轉往 ${want.map(nm).join('、')}` : ''}。`); up('red'); }
+      const at = `（排第 ${h.r.rank}，6個月 ${pctS(h.r.mom)}）`;
+      if (allCash) { lines.push(`🔴 ${label}${at}：連最強的股票基金 6 個月升幅都是負數，按規則這部分轉往${cashName}。`); up('red'); }
+      else if (h.r.rank <= buf && h.r.mom <= 0) { lines.push(`🔴 ${label}${at}：升幅為負，按規則這部分轉往${cashName}。`); up('red'); }
+      else if (h.r.rank <= top) lines.push(`✅ ${label}${at}：在頭 ${top} 名之內，不用轉換。`);
+      else if (h.r.rank <= buf) { lines.push(`🟡 ${label}${at}：已跌出頭 ${top} 名，但仍在頭 ${buf} 名之內，暫時不用轉換。`); up('yellow'); }
+      else { lines.push(`🔴 ${label}${at}：已跌出頭 ${buf} 名${want.length ? `，可考慮轉往 ${want.map(nm).join('、')}` : ''}。`); up('red'); }
     } else if ((prov.quality?.excluded || []).some(x => x.key === h.key || x.base === h.base)) {
       lines.push(`⚠️ ${label}：價格數據未通過核對，本月暫不納入排名，待數據核實後再看。`); up('yellow');
     } else if (h.isCash) {
@@ -279,15 +289,16 @@ function listMessage(acc, prov) {
   if (isStale(prov)) L.push(`⚠️ 這間公司最新一個月的價格仍未齊備，以下是${prov.lag >= 2 || age > 75 ? '較舊' : '上一期'}的名單，期間走勢可能已經改變，暫時只供參考。`);
   else if (age > 20) L.push(`⚠️ 這間公司只有每月數據，名單所用的價格已是約 ${age} 日前，期間走勢可能已經改變。`);
   L.push('');
-  L.push(`最強 ${RULE.top} 隻股票基金（6 個月升幅）：`);
-  prov.ranking.slice(0, RULE.top + 1).forEach(x => L.push(`${x.rank}. ${esc(nm(x))}（${pctS(x.mom)}）${x.rank > RULE.top ? ' ← 候補' : ''}`));
+  L.push(`頭 ${RULE.buf} 名股票基金（6 個月升幅）：`);
+  prov.ranking.slice(0, RULE.buf).forEach(x => L.push(`${x.rank}. ${esc(nm(x))}（${pctS(x.mom)}）${x.mom <= 0 ? ' ← 升幅為負' : x.rank > RULE.top ? ' ← 已持有的可繼續持有' : ' ← 入選'}`));
+  L.push(`規則：買入只揀頭 ${RULE.top} 名；已持有的基金跌出頭 ${RULE.buf} 名才換。`);
   if (sig.allCash) L.push(`（全部為負數 → 按規則持有${esc(prov.cash ? nm(prov.cash) : '保守基金')}）`);
   L.push('', '你的持倉：');
   // 數據滯後時只列出當時名次，不寫成轉換訊號
   sig.lines.forEach(l => L.push(esc(isStale(prov) ? l.replace(/^(🔴|🟡|✅)/, 'ℹ️').replace(/，可考慮轉往[^。]*。/, '。') : l)));
   L.push('');
   if (isStale(prov)) L.push('ℹ️ 數據滯後，暫不作轉換訊號；最新一個月的價格齊備後會再發一次。');
-  else L.push(sig.level === 'red' ? '🔴 本月有轉換訊號。轉換後請到網頁更新持倉，再把新設定貼給我。' : sig.level === 'yellow' ? '🟡 本月不用轉換，但有需要留意的地方（見上）。' : '✅ 本月不用轉換。');
+  else L.push(sig.level === 'red' ? '🔴 本月有轉換訊號。轉換後請到網頁更新持倉，再把新設定貼給我。' : sig.level === 'yellow' ? '🟡 本月不用轉換；有持倉已跌出頭 2 名但仍在頭 3 名內，或有其他需要留意的地方（見上）。' : '✅ 本月不用轉換。');
   const qn = qualityNote(prov); if (qn) L.push('', qn);
   L.push('', DISCLAIMER, '不想再收？回覆「停止」。');
   return L.join('\n');

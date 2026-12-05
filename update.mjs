@@ -1,4 +1,6 @@
-// 全港 11 大強積金受託人長線趨勢決策系統：數據抓取 ＋ 轉強轉差預警 ＋ 自動提醒
+// 強積金雷達：數據抓取（積金局每月價、各公司每日價、ETF 數據）＋ 相似 ETF 配對
+// 2026-12-05 簡化版：舊趨勢分析、技術指標、宏觀情境、舊 Telegram 及 GitHub Issue 預警已全部移除。
+// 排名、訊號及 Telegram 提醒由 radar.mjs 負責（須在本檔之後運行）。抓數據的部分沒有改動。
 import fs from 'node:fs';
 
 const HS_PAGES = process.env.HS_URL ? [process.env.HS_URL] : [
@@ -422,107 +424,13 @@ async function monthlyUpdate() {
   return out;
 }
 
-// ---------- 3. 進階量化引擎：10月均線 ＋ 斜率 ＋ 動能加速度 ＋ 1年高點回撤 ----------
+// ---------- 3. 相似 ETF 配對 ----------
+// 基金識別碼：index.html、update.mjs、radar.mjs 三處必須一致
 const keyOf = (provider, name) => `${provider}_${String(name).toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '')}`;
 const DAY = 86400000;
 const toT = d => Date.parse(d + 'T00:00:00Z');
-const isEquity = name => /equity|index|north america|europe|asia|chinese|china|hang seng|healthcare|tech|japan|pacific|us |u\.s\.|global|korea|taiwan/i.test(name)
-  && !/bond|conservative|guaranteed|balanced|stable|growth|age 65|core|retirement|money market|interest|capital preservation/i.test(name);
 
-function calcSmaAt(pts, targetT) {
-  const vals = [];
-  for (let m = 0; m < 10; m++) {
-    const cut = targetT - m * 30.4375 * DAY;
-    let best = null;
-    for (const p of pts) { if (p.t <= cut) best = p; else break; }
-    if (best) vals.push(best.v);
-  }
-  if (vals.length < 8) return null;
-  return vals.reduce((a, b) => a + b, 0) / vals.length;
-}
-
-// ===== 技術指標引擎（前端 index.html 與後端 update.mjs 共用同一套計法） =====
-// 每日數據足夠（≥210 個每日價）→ 雙均線用 50日/200日、其他指標用週線；否則用月線（3月/10月線、14個月 RSI 等）
-const TECH_DAY = 86400000;
-function techResample(pts, frame) {
-  const out = [];
-  for (const p of pts) {
-    const d = new Date(p.t);
-    const key = frame === 'M' ? d.getUTCFullYear() * 12 + d.getUTCMonth() : Math.floor((p.t / TECH_DAY + 3) / 7);
-    const last = out[out.length - 1];
-    if (last && last.k === key) { last.v = p.v; last.t = p.t; } else out.push({ k: key, t: p.t, v: p.v });
-  }
-  return out;
-}
-function techSma(vals, n, i) { if (i + 1 < n || i < 0) return null; let s = 0; for (let k = i - n + 1; k <= i; k++) s += vals[k]; return s / n; }
-function techEma(vals, n) { const a = 2 / (n + 1); let e = null; return vals.map(v => (e = e == null ? v : v * a + e * (1 - a))); }
-function techRsi(vals, n = 14) {
-  if (vals.length < n + 1) return null;
-  let g = 0, l = 0;
-  for (let i = 1; i <= n; i++) { const d = vals[i] - vals[i - 1]; if (d > 0) g += d; else l -= d; }
-  g /= n; l /= n;
-  for (let i = n + 1; i < vals.length; i++) { const d = vals[i] - vals[i - 1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; }
-  return l === 0 ? 100 : 100 - 100 / (1 + g / l);
-}
-function techIndicators(pts) {
-  if (!pts || pts.length < 12) return null;
-  const daily = pts.filter(p => p.daily);
-  const useDaily = daily.length >= 210;
-  const frame = useDaily ? 'W' : 'M';
-  const series = techResample(useDaily ? daily : pts, frame);
-  const vals = series.map(s => s.v), n = vals.length, L = n - 1;
-  const res = { frame, periods: n, cross: null, rsi: null, macd: null, boll: null };
-
-  // 1. 雙均線交叉
-  {
-    let cv, fastN, slowN, back, label;
-    if (useDaily) { cv = daily.map(p => p.v); fastN = 50; slowN = 200; back = 15; label = '50日 / 200日線'; }
-    else { cv = techResample(pts, 'M').map(s => s.v); fastN = 3; slowN = 10; back = 3; label = '3個月 / 10個月線'; }
-    const i = cv.length - 1;
-    const f = techSma(cv, fastN, i), s = techSma(cv, slowN, i);
-    if (f && s) {
-      const r = f / s - 1;
-      const fp = techSma(cv, fastN, i - back), sp = techSma(cv, slowN, i - back);
-      const rp = fp && sp ? fp / sp - 1 : null;
-      const state = Math.abs(r) < 0.005 ? 'NEUTRAL' : r > 0 ? 'GOLDEN_CROSS' : 'DEATH_CROSS';
-      res.cross = { state, label, gap: r, recent: rp != null && Math.sign(rp) !== Math.sign(r) && Math.abs(r) >= 0.005 };
-    }
-  }
-  // 2. RSI(14)
-  const rsi = techRsi(vals, 14);
-  if (rsi != null) res.rsi = { value: rsi, state: rsi > 70 ? 'OVERBOUGHT' : rsi < 30 ? 'OVERSOLD' : 'NORMAL' };
-  // 3. MACD(12,26,9) 與背馳
-  if (n >= 35) {
-    const e12 = techEma(vals, 12), e26 = techEma(vals, 26);
-    const macd = vals.map((_, i) => e12[i] - e26[i]);
-    const sig = techEma(macd, 9);
-    const hist = macd.map((m, i) => m - sig[i]);
-    const rec = [L - 2, L - 1, L], pri = []; for (let i = L - 11; i <= L - 3; i++) pri.push(i);
-    const mn = (a, idx) => Math.min(...idx.map(i => a[i])), mx = (a, idx) => Math.max(...idx.map(i => a[i]));
-    let div = 'NONE';
-    if (mn(vals, rec) < mn(vals, pri) && mn(hist, rec) > mn(hist, pri) && hist[L] > hist[L - 1]) div = 'BULL_DIV';
-    else if (mx(vals, rec) > mx(vals, pri) && mx(hist, rec) < mx(hist, pri) && hist[L] < hist[L - 1]) div = 'BEAR_DIV';
-    res.macd = { hist: hist[L], dir: hist[L] >= hist[L - 1] ? 'UP' : 'DOWN', above: hist[L] >= 0, div };
-  }
-  // 4. 布林通道(20, ±2SD)：%B 與收窄
-  if (n >= 20) {
-    const bandAt = i => {
-      const m = techSma(vals, 20, i); if (m == null) return null;
-      let v = 0; for (let k = i - 19; k <= i; k++) v += (vals[k] - m) ** 2;
-      const sd = Math.sqrt(v / 20);
-      return { m, up: m + 2 * sd, lo: m - 2 * sd, w: m ? 4 * sd / m : 0 };
-    };
-    const b = bandAt(L);
-    const widths = []; for (let i = Math.max(19, L - 35); i <= L; i++) { const x = bandAt(i); if (x) widths.push(x.w); }
-    const sorted = [...widths].sort((a, c) => a - c);
-    const p20 = sorted[Math.floor(sorted.length * 0.2)];
-    const pctB = b.up > b.lo ? (vals[L] - b.lo) / (b.up - b.lo) : 0.5;
-    res.boll = { pctB, width: b.w, squeeze: widths.length >= 12 && b.w <= p20, state: pctB > 1 ? 'UPPER' : pctB < 0 ? 'LOWER' : 'MID' };
-  }
-  return res;
-}
-
-// ---------- 3b. 影子 ETF 配對（月度對數回報 Pearson 相關，r ≥ 0.90）與成交量倍數 ----------
+// 每月對數回報的相關係數 ≥ 0.90 才算相似（網頁用同一計法）
 function loadBenchSeries() {
   const m = new Map();
   readCsv('data/benchmarks.csv').forEach(r => {
@@ -557,196 +465,6 @@ function shadowMatch(pts, benches) {
   const ma20 = d.length === 20 ? d.reduce((a, c) => a + c.v, 0) / 20 : null;
   const v5 = d.length === 20 ? d.slice(-5).reduce((a, c) => a + c.v, 0) / 5 : null;
   return { symbol: best.b.symbol, name: best.b.name, corr: +best.r.toFixed(4), months: best.n, matched: best.r >= 0.9, etfVolRatio: ma20 ? +(v5 / ma20).toFixed(2) : null };
-}
-
-// ---------- 3c. 宏觀情境：以市場數據自動判斷（可在 JSON 內手動覆蓋個別因子） ----------
-// data/macro_outlook.json：
-//   mode: "auto"（預設，每次運行自動更新）或 "manual"（完全手動，腳本不會改動）
-//   override: { "chinaPolicy": "strong_stim" } → 只覆蓋指定因子，其餘照樣自動判斷
-const MACRO_OPTIONS = {
-  rateCycle: 'cutting（減息週期）/ high_hold（高息維持）/ hiking（重啟加息風險）',
-  geopolitics: 'calm（平穩）/ elevated（局部摩擦、關稅）/ high_tension（戰事與能源衝擊）',
-  aiCapexCycle: 'boom（算力擴張）/ consolidation（高位消化估值）/ slowdown（資本開支放緩）',
-  chinaPolicy: 'strong_stim（強力刺激）/ targeted_stim（溫和托底）/ weak（觀望）'
-};
-const MACRO_VALID = {
-  rateCycle: ['cutting', 'high_hold', 'hiking'], geopolitics: ['calm', 'elevated', 'high_tension'],
-  aiCapexCycle: ['boom', 'consolidation', 'slowdown'], chinaPolicy: ['strong_stim', 'targeted_stim', 'weak']
-};
-const MACRO_DEFAULTS = { rateCycle: 'high_hold', geopolitics: 'elevated', aiCapexCycle: 'consolidation', chinaPolicy: 'targeted_stim' };
-// 純函數：由各市場序列（[{date, close}] 由舊至新）推斷四大宏觀因子；缺數據的因子回傳 null
-function inferMacro(S) {
-  const last = a => a?.[a.length - 1]?.close;
-  const back = (a, n) => a && a.length > n ? a[a.length - 1 - n].close : null;
-  const ret = (a, n) => { const b = back(a, n); return b ? last(a) / b - 1 : null; };
-  const sma = (a, n) => a && a.length >= n ? a.slice(-n).reduce((s, x) => s + x.close, 0) / n : null;
-  const avg = (a, n) => a && a.length >= n ? a.slice(-n).reduce((s, x) => s + x.close, 0) / n : null;
-  const pct = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
-  const pp = v => (v >= 0 ? '+' : '') + v.toFixed(2) + ' 個百分點';
-  const out = {}, ev = {};
-  // 1. 利率：13 週美國國庫券息率（^IRX，單位 %）
-  {
-    const a = S['^IRX'];
-    if (a && a.length > 130) {
-      const now = last(a), d3 = now - back(a, 63), d6 = now - back(a, 126);
-      out.rateCycle = (d6 <= -0.5 || d3 <= -0.3) ? 'cutting' : d3 >= 0.3 ? 'hiking' : now >= 3 ? 'high_hold' : 'cutting';
-      const tnx = last(S['^TNX']);
-      ev.rateCycle = `13週美國國庫券息率 ${now.toFixed(2)}%（3個月 ${pp(d3)}、6個月 ${pp(d6)}）${tnx ? `；10年期美債息率 ${tnx.toFixed(2)}%` : ''}。規則：6個月跌 ≥0.5 或 3個月跌 ≥0.3 → 減息週期；3個月升 ≥0.3 → 加息風險；其餘息率 ≥3% → 高息維持。`;
-    }
-  }
-  // 2. 地緣政治：VIX 20日平均 ＋ 布蘭特期油 3個月升幅
-  {
-    const vix = avg(S['^VIX'], 20), oil = ret(S['BZ=F'], 63);
-    if (vix != null || oil != null) {
-      const v = vix ?? 0, o = oil ?? 0;
-      out.geopolitics = (v >= 28 || o >= 0.25) ? 'high_tension' : (v >= 18 || o >= 0.10) ? 'elevated' : 'calm';
-      ev.geopolitics = `VIX 恐慌指數 20日平均 ${vix != null ? vix.toFixed(1) : '—'}；布蘭特期油 3個月 ${oil != null ? pct(oil) : '—'}。規則：VIX ≥28 或油價 3個月升 ≥25% → 戰事與能源衝擊；VIX ≥18 或油價升 ≥10% → 局部摩擦；其餘 → 平穩。`;
-    }
-  }
-  // 3. AI 週期：半導體 ETF（SMH）相對標普500 ＋ 200日線
-  {
-    const smh = S['SMH'], spy = S['SPY'];
-    const m200 = sma(smh, 200), r6 = ret(smh, 126), s6 = ret(spy, 126);
-    if (m200 && r6 != null && s6 != null) {
-      const above = last(smh) > m200, rel = r6 - s6;
-      out.aiCapexCycle = above && rel >= 0.05 ? 'boom' : !above && rel <= -0.05 ? 'slowdown' : 'consolidation';
-      ev.aiCapexCycle = `半導體 ETF（SMH）${above ? '高於' : '低於'} 200日線 ${pct(last(smh) / m200 - 1)}；近6個月 ${pct(r6)}，相對標普500 ${pct(rel)}。規則：高於200日線且跑贏 ≥5% → 算力擴張；低於200日線且跑輸 ≥5% → 資本開支放緩；其餘 → 高位消化估值。`;
-    }
-  }
-  // 4. 內地政策（市場反映）：滬深300 ETF（3188.HK）＋ 國企指數 ETF（2828.HK）
-  {
-    const xs = ['3188.HK', '2828.HK'].map(k => S[k]).filter(a => a && a.length > 200);
-    if (xs.length) {
-      const r3 = xs.reduce((s, a) => s + ret(a, 63), 0) / xs.length;
-      const below = xs.every(a => last(a) < sma(a, 200));
-      out.chinaPolicy = r3 >= 0.15 ? 'strong_stim' : (r3 <= -0.08 && below) ? 'weak' : 'targeted_stim';
-      ev.chinaPolicy = `滬深300 及國企指數 ETF 近3個月平均 ${pct(r3)}，${below ? '均低於' : '未全部低於'} 200日線（以市場走勢推斷政策力度，並非直接追蹤政策公告）。規則：3個月升 ≥15% → 強力刺激；跌 ≥8% 且低於200日線 → 觀望；其餘 → 溫和托底。`;
-    }
-  }
-  return { values: out, evidence: ev };
-}
-async function updateMacroOutlook() {
-  const file = 'data/macro_outlook.json';
-  let cur = {};
-  try { if (fs.existsSync(file)) cur = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { console.log('  ⚠ macro_outlook.json 格式有誤，將重新建立'); }
-  const mode = cur.mode === 'manual' ? 'manual' : 'auto';
-  const override = cur.override && typeof cur.override === 'object' ? cur.override : {};
-  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-  const next = { updated: cur.updated || today, mode, ...MACRO_DEFAULTS };
-  Object.keys(MACRO_VALID).forEach(k => { if (MACRO_VALID[k].includes(cur[k])) next[k] = cur[k]; });
-  const sources = { ...(cur.sources || {}) }, evidence = { ...(cur.evidence || {}) };
-  if (mode === 'auto') {
-    const S = {};
-    for (const sym of ['^IRX', '^TNX', '^VIX', 'BZ=F', 'SMH', 'SPY', '3188.HK', '2828.HK']) {
-      try { S[sym] = (await fetchYahoo(sym, '2y')).sort((a, b) => a.date < b.date ? -1 : 1); }
-      catch (e) { console.log(`  ⚠ 宏觀指標 ${sym} 抓取失敗：${e.message}`); }
-      await new Promise(r => setTimeout(r, 300));
-    }
-    const { values, evidence: ev } = inferMacro(S);
-    Object.keys(MACRO_VALID).forEach(k => {
-      if (values[k]) { next[k] = values[k]; sources[k] = 'auto'; evidence[k] = ev[k]; }
-      else { sources[k] = 'previous'; evidence[k] = '（數據暫缺，沿用上次）' + String(evidence[k] || '').replace(/^（數據暫缺，沿用上次）/, ''); }
-    });
-    next.updated = today;
-  }
-  Object.entries(override).forEach(([k, v]) => { if (MACRO_VALID[k]?.includes(v)) { next[k] = v; sources[k] = 'manual'; } });
-  if (mode === 'manual') Object.keys(MACRO_VALID).forEach(k => { if (!override[k]) sources[k] = 'manual'; });
-  const outObj = { ...next, override, sources, evidence, _options: MACRO_OPTIONS,
-    _說明: 'mode 設為 "auto" 會每次運行自動以市場數據判斷；設為 "manual" 則完全手動。override 可只覆蓋個別因子，例如 {"chinaPolicy": "strong_stim"}。' };
-  fs.writeFileSync(file, JSON.stringify(outObj, null, 2) + '\n');
-  console.log(`  ✔ 宏觀情境（${mode === 'auto' ? '自動' : '手動'}）：利率 ${next.rateCycle}｜地緣 ${next.geopolitics}｜AI ${next.aiCapexCycle}｜內地 ${next.chinaPolicy}${Object.keys(override).length ? `（手動覆蓋：${Object.keys(override).join(', ')}）` : ''}`);
-}
-
-function runAnalysis(dailyRows, monthlyRows) {
-  const map = new Map();
-  const add = (provider, name, d, v, isDaily) => {
-    if (!d || !(v > 0)) return;
-    const p = provider || 'hangseng';
-    const k = keyOf(p, name);
-    if (!map.has(k)) map.set(k, { key: k, provider: p, name, pts: new Map() });
-    const f = map.get(k);
-    if (isDaily) f.name = name;
-    if (isDaily || !f.pts.has(d)) f.pts.set(d, { d, t: toT(d), v, daily: isDaily });
-  };
-  monthlyRows.forEach(r => add(r.provider, r.fund, r.date, +r.price, false));
-  dailyRows.forEach(r => add(r.provider, r.fund, r.date, +r.bid, true));
-
-  const results = [];
-  for (const f of map.values()) {
-    const pts = [...f.pts.values()].sort((a, b) => a.t - b.t);
-    if (pts.length < 8) continue;
-    const last = pts[pts.length - 1];
-
-    const smaNow = calcSmaAt(pts, last.t);
-    const sma1mAgo = calcSmaAt(pts, last.t - 31 * DAY);
-    if (!smaNow) continue;
-
-    const dev = last.v / smaNow - 1;
-    const smaSlope = sma1mAgo ? (smaNow / sma1mAgo - 1) : 0;
-
-    const getRet = days => {
-      let base = null;
-      for (const p of pts) { if (p.t <= last.t - days * DAY) base = p; else break; }
-      return base ? (last.v / base.v - 1) : null;
-    };
-    const mom3 = getRet(91);
-    const mom6 = getRet(182);
-
-    // 計算距離過去 1 年最高點的回撤幅度
-    const pts1y = pts.filter(p => p.t >= last.t - 365 * DAY);
-    const high1y = pts1y.length ? Math.max(...pts1y.map(p => p.v)) : last.v;
-    const ddFromHigh = last.v / high1y - 1;
-
-    // 判斷綜合狀態（結合轉強 / 轉差先行預警）
-    let state = 'WARN';
-    if (dev <= -0.02) {
-      state = 'BEAR'; // 長線跌浪
-    } else if (dev >= 0.02 && (ddFromHigh <= -0.06 || (mom3 !== null && mom3 < -0.02))) {
-      state = 'FADING'; // 高位回撤超6%或近一季轉負 -> 動能轉差預警
-    } else if (mom3 !== null && mom6 !== null && (mom3 * 2 > mom6) && smaSlope > 0 && dev > -0.01) {
-      state = 'RISING'; // 3月動能加速超越6月且均線向上 -> 加速轉強
-    } else if (dev >= 0.02) {
-      state = 'BULL'; // 穩步強勢
-    }
-
-    // 綜合強勢評分（用於 Top 5 排行榜）
-    const score = (mom6 ?? 0) * 0.5 + (mom3 ?? 0) * 0.3 + dev * 0.2;
-
-    results.push({
-      key: f.key,
-      provider: f.provider,
-      name: f.name,
-      date: last.d,
-      price: last.v,
-      sma10m: +smaNow.toFixed(4),
-      dev: +(dev * 100).toFixed(2),
-      mom3: mom3 != null ? +(mom3 * 100).toFixed(2) : null,
-      mom6: mom6 != null ? +(mom6 * 100).toFixed(2) : null,
-      dd: +(ddFromHigh * 100).toFixed(2),
-      score: +(score * 100).toFixed(2),
-      state,
-      isEquity: isEquity(f.name),
-      tech: techIndicators(pts),
-      etf: BENCH_SERIES.size && !/conservative|guaranteed/i.test(f.name) ? shadowMatch(pts, BENCH_SERIES) : null
-    });
-  }
-  return results;
-}
-
-async function sendTelegram(text) {
-  const token = process.env.TG_BOT_TOKEN;
-  const chatId = process.env.TG_CHAT_ID;
-  if (!token || !chatId) return;
-  // 已啟用個人化提醒（radar.mjs，設有 SUBS_KEY）時，不再發出舊版「轉勢預警」，避免與每月強弱名單互相矛盾
-  if (process.env.SUBS_KEY && process.env.FORCE_NOTIFY !== 'true') return;
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML' })
-    });
-    if (res.ok) console.log('  ✔ 已發送 Telegram 提醒');
-  } catch (e) {}
 }
 
 // ---------- 4. 公開市場影子標的（ETF）真實日線 OHLC 與成交量（Yahoo Finance 公開圖表 API） ----------
@@ -922,60 +640,30 @@ try { newDaily.push(...await scrapeOtherDaily()); } catch (e) { console.log('✘
 console.log('▶ 2b. 更新公開市場影子標的（ETF）真實日線 OHLC 與成交量');
 try { await updateBenchmarks(); } catch (e) { console.log('✘ 影子標的更新失敗（不影響強積金數據）：' + e.message); }
 
-console.log('▶ 2c. 自動判斷宏觀情境（利率、地緣政治、AI 週期、內地政策）');
-try { await updateMacroOutlook(); } catch (e) { console.log('✘ 宏觀情境更新失敗（沿用上次設定）：' + e.message); }
-
-console.log('▶ 3. 執行全港 11 間公司長線趨勢與轉勢預警分析');
-const BENCH_SERIES = loadBenchSeries();
-const analysis = runAnalysis(readCsv('data/daily.csv'), readCsv('data/monthly.csv'));
-console.log(`  ✔ 成功完成 ${analysis.length} 隻基金的多維度量化分析`);
-
-const prevFile = 'data/signals.json';
-const prevData = fs.existsSync(prevFile) ? JSON.parse(fs.readFileSync(prevFile, 'utf8')) : { funds: [] };
-const prevMap = new Map((prevData.funds || []).map(f => [f.key, f]));
-
-const flips = [];
-for (const cur of analysis) {
-  if (!cur.isEquity) continue;
-  const prev = prevMap.get(cur.key);
-  if (prev && prev.state !== cur.state && ['BULL', 'BEAR', 'RISING', 'FADING'].includes(cur.state)) {
-    flips.push({ ...cur, oldState: prev.state });
+console.log('▶ 3. 計算相似 ETF');
+{
+  // data/signals.json：radar.mjs 用來辨認設定碼內的基金（key → 英文名）及找出每隻基金的相似 ETF（etf.matched）
+  const benches = loadBenchSeries();
+  const map = new Map();
+  const add = (provider, name, d, v, isDaily) => {
+    if (!d || !(v > 0)) return;
+    const p = provider || 'hangseng', k = keyOf(p, name);
+    if (!map.has(k)) map.set(k, { key: k, provider: p, name, pts: new Map() });
+    const f = map.get(k);
+    if (isDaily) f.name = name;
+    if (isDaily || !f.pts.has(d)) f.pts.set(d, { d, t: toT(d), v });
+  };
+  readCsv('data/monthly.csv').forEach(r => add(r.provider, r.fund, r.date, +r.price, false));
+  readCsv('data/daily.csv').forEach(r => add(r.provider, r.fund, r.date, +r.bid, true));
+  const funds = [];
+  for (const f of map.values()) {
+    const pts = [...f.pts.values()].sort((a, b) => a.t - b.t);
+    if (!pts.length) continue;
+    const last = pts[pts.length - 1];
+    funds.push({ key: f.key, provider: f.provider, name: f.name, date: last.d, price: last.v,
+      etf: benches.size && pts.length >= 8 && !/conservative|guaranteed/i.test(f.name) ? shadowMatch(pts, benches) : null });
   }
-}
-
-const providerLabel = id => (TARGET_SCHEMES.find(s => s.id === id) || {}).label || id;
-const topAll = analysis
-  .filter(f => f.isEquity && f.mom6 !== null)
-  .sort((a, b) => b.score - a.score)
-  .slice(0, 5);
-
-fs.writeFileSync(prevFile, JSON.stringify({ updated: new Date().toISOString(), funds: analysis }, null, 2) + '\n');
-fs.writeFileSync('data/status.json', JSON.stringify({ updated: new Date().toISOString(), flipsCount: flips.length }) + '\n');
-
-const latestDate = analysis.reduce((m, f) => f.date > m ? f.date : m, '') || new Date().toISOString().slice(0, 10);
-let reportLines = [
-  `📊 <b>全港 MPF 長線趨勢與轉勢預警 (${latestDate})</b>`,
-  ``,
-  `🏆 <b>全場綜合強勢 Top 5 股票基金：</b>`
-];
-topAll.forEach((f, idx) => {
-  reportLines.push(`${idx + 1}. [${providerLabel(f.provider)}] ${f.name}: 6月 <b>${f.mom6 > 0 ? '+' : ''}${f.mom6}%</b> | 3月 ${f.mom3 > 0 ? '+' : ''}${f.mom3}%`);
-});
-
-if (flips.length > 0) {
-  reportLines.push(``, `🚨 <b>重要轉勢預警（正在轉強 / 轉差）：</b>`);
-  flips.slice(0, 10).forEach(f => {
-    const mapTxt = {
-      RISING: '🚀 <b>加速轉強</b>（3月動能超越6月＋均線向上）',
-      BULL: '🟢 <b>突破牛市 (+2%)</b> → 穩步強勢',
-      FADING: '⚠️ <b>高位轉差</b>（回撤超6%或近季轉負）',
-      BEAR: '🔴 <b>跌穿熊市 (-2%)</b> → 建議避險'
-    };
-    reportLines.push(`• [${providerLabel(f.provider)}] <b>${f.name}</b>: ${mapTxt[f.state]}`);
-  });
-  const msg = reportLines.join('\n');
-  await sendTelegram(msg);
-  fs.writeFileSync('alert_issue.md', msg.replace(/<b>/g, '**').replace(/<\/b>/g, '**'));
-} else if (process.env.FORCE_NOTIFY === 'true') {
-  await sendTelegram(reportLines.join('\n') + '\n\n✅ 系統運作正常（今日無新轉勢訊號）');
+  fs.writeFileSync('data/signals.json', JSON.stringify({ updated: new Date().toISOString(), funds }, null, 1) + '\n');
+  fs.writeFileSync('data/status.json', JSON.stringify({ updated: new Date().toISOString() }) + '\n');
+  console.log(`  ✔ ${funds.length} 隻基金；其中 ${funds.filter(f => f.etf && f.etf.matched).length} 隻有相似 ETF`);
 }

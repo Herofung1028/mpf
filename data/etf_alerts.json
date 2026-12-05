@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:01:01.327Z",
+ "updated": "2026-12-05T02:03:25.820Z",
  "states": {
   "2800.HK": {
    "name": "盈富基金",
@@ -17,7 +17,7 @@
    "close": 20.58,
    "sma200": 24.1356,
    "below200": true,
-   "streak": 96,
+   "streak": 192,
    "dd": -0.2804,
    "ddLevel": 20
   },
@@ -47,7 +47,7 @@
    "close": 77.6,
    "sma200": 85.7403,
    "below200": true,
-   "streak": 88,
+   "streak": 192,
    "dd": -0.2031,
    "ddLevel": 20
   },
@@ -67,7 +67,7 @@
    "close": 3.446,
    "sma200": 4.4898,
    "below200": true,
-   "streak": 96,
+   "streak": 207,
    "dd": -0.4028,
    "ddLevel": 30
   },
@@ -77,7 +77,7 @@
    "close": 7.42,
    "sma200": 9.649,
    "below200": true,
-   "streak": 96,
+   "streak": 207,
    "dd": -0.3997,
    "ddLevel": 30
   },
@@ -117,7 +117,7 @@
    "close": 95.23,
    "sma200": 97.744,
    "below200": true,
-   "streak": 103,
+   "streak": 159,
    "dd": -0.0608,
    "ddLevel": 0
   },
@@ -177,7 +177,7 @@
    "close": 70.64,
    "sma200": 72.5057,
    "below200": true,
-   "streak": 103,
+   "streak": 186,
    "dd": -0.0603,
    "ddLevel": 0
   },
@@ -187,7 +187,7 @@
    "close": 47.45,
    "sma200": 47.7987,
    "below200": true,
-   "streak": 103,
+   "streak": 241,
    "dd": -0.0403,
    "ddLevel": 0
   },
@@ -197,7 +197,7 @@
    "close": 20.9,
    "sma200": 21.7777,
    "below200": true,
-   "streak": 103,
+   "streak": 193,
    "dd": -0.0945,
    "ddLevel": 0
   },
@@ -237,7 +237,7 @@
    "close": 89.72,
    "sma200": 94.3111,
    "below200": true,
-   "streak": 99,
+   "streak": 102,
    "dd": -0.0821,
    "ddLevel": 0
   },
@@ -307,7 +307,7 @@
    "close": 31.23,
    "sma200": 34.9284,
    "below200": true,
-   "streak": 103,
+   "streak": 197,
    "dd": -0.2342,
    "ddLevel": 20
   },
@@ -337,7 +337,7 @@
    "close": 102.97,
    "sma200": 106.8684,
    "below200": true,
-   "streak": 103,
+   "streak": 187,
    "dd": -0.0783,
    "ddLevel": 0
   },
@@ -347,7 +347,7 @@
    "close": 47.07,
    "sma200": 54.219,
    "below200": true,
-   "streak": 103,
+   "streak": 195,
    "dd": -0.2675,
    "ddLevel": 20
   },
@@ -377,7 +377,7 @@
    "close": 79.87,
    "sma200": 83.8139,
    "below200": true,
-   "streak": 103,
+   "streak": 186,
    "dd": -0.1206,
    "ddLevel": 0
   },

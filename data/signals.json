@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T02:01:00.958Z",
+  "updated": "2026-12-05T02:03:25.535Z",
   "funds": [
     {
       "key": "aia_age65plusfund",
@@ -44,7 +44,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9482,
+        "corr": 0.9481,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.92
@@ -93,7 +93,7 @@
       "etf": {
         "symbol": "LQD",
         "name": "投資級公司債 ETF",
-        "corr": 0.9678,
+        "corr": 0.9738,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.97
@@ -142,7 +142,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9498,
+        "corr": 0.9496,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.92
@@ -191,7 +191,7 @@
       "etf": {
         "symbol": "LQD",
         "name": "投資級公司債 ETF",
-        "corr": 0.9682,
+        "corr": 0.9729,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.97
@@ -289,7 +289,7 @@
       "etf": {
         "symbol": "EWY",
         "name": "MSCI韓國 ETF",
-        "corr": 0.9465,
+        "corr": 0.9419,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.77
@@ -338,7 +338,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.958,
+        "corr": 0.9571,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.04
@@ -387,7 +387,7 @@
       "etf": {
         "symbol": "EEM",
         "name": "MSCI新興市場 ETF",
-        "corr": 0.9581,
+        "corr": 0.9564,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.73
@@ -436,7 +436,7 @@
       "etf": {
         "symbol": "EMB",
         "name": "新興市場美元債 ETF",
-        "corr": 0.9459,
+        "corr": 0.9436,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.04
@@ -485,7 +485,7 @@
       "etf": {
         "symbol": "EEM",
         "name": "MSCI新興市場 ETF",
-        "corr": 0.963,
+        "corr": 0.9631,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.73
@@ -534,7 +534,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9663,
+        "corr": 0.9664,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -581,12 +581,12 @@
         }
       },
       "etf": {
-        "symbol": "AAXJ",
-        "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9752,
+        "symbol": "EEM",
+        "name": "MSCI新興市場 ETF",
+        "corr": 0.9729,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.04
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -669,7 +669,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.9934,
+        "corr": 0.9929,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.16
@@ -718,7 +718,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9366,
+        "corr": 0.9368,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -816,7 +816,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9234,
+        "corr": 0.9214,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -865,7 +865,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9279,
+        "corr": 0.9248,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -914,7 +914,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9433,
+        "corr": 0.9442,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.76
@@ -963,7 +963,7 @@
       "etf": {
         "symbol": "VPL",
         "name": "太平洋 ETF",
-        "corr": 0.9228,
+        "corr": 0.9237,
         "months": 24,
         "matched": true,
         "etfVolRatio": 2.05
@@ -1061,7 +1061,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.9934,
+        "corr": 0.992,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.86
@@ -1110,7 +1110,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.893,
+        "corr": 0.8939,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.83
@@ -1206,12 +1206,12 @@
         }
       },
       "etf": {
-        "symbol": "BND",
-        "name": "美國總體債券 ETF",
-        "corr": 0.9263,
+        "symbol": "AGG",
+        "name": "美國綜合債券 ETF",
+        "corr": 0.9366,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.89
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -1299,7 +1299,7 @@
       "etf": {
         "symbol": "EPP",
         "name": "MSCI太平洋(日本除外) ETF",
-        "corr": 0.7766,
+        "corr": 0.7751,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.81
@@ -1397,7 +1397,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9349,
+        "corr": 0.9347,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.96
@@ -1446,7 +1446,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9138,
+        "corr": 0.9132,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -1495,7 +1495,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.919,
+        "corr": 0.918,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -1544,7 +1544,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9213,
+        "corr": 0.9205,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -1593,7 +1593,7 @@
       "etf": {
         "symbol": "ACWI",
         "name": "MSCI全球 ETF",
-        "corr": 0.9963,
+        "corr": 0.9964,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.89
@@ -1642,7 +1642,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9748,
+        "corr": 0.9749,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -1691,7 +1691,7 @@
       "etf": {
         "symbol": "EWY",
         "name": "MSCI韓國 ETF",
-        "corr": 0.9392,
+        "corr": 0.9378,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.77
@@ -1740,7 +1740,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9181,
+        "corr": 0.918,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.96
@@ -1831,7 +1831,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.9871,
+        "corr": 0.9868,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.16
@@ -1880,7 +1880,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9632,
+        "corr": 0.9635,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.76
@@ -1929,7 +1929,7 @@
       "etf": {
         "symbol": "AGG",
         "name": "美國綜合債券 ETF",
-        "corr": 0.9509,
+        "corr": 0.9548,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.07
@@ -1978,7 +1978,7 @@
       "etf": {
         "symbol": "ACWI",
         "name": "MSCI全球 ETF",
-        "corr": 0.9848,
+        "corr": 0.984,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.89
@@ -2027,7 +2027,7 @@
       "etf": {
         "symbol": "AIA",
         "name": "iShares亞洲50",
-        "corr": 0.9349,
+        "corr": 0.9353,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.38
@@ -2074,12 +2074,12 @@
         }
       },
       "etf": {
-        "symbol": "VWO",
-        "name": "新興市場 ETF",
-        "corr": 0.9272,
+        "symbol": "EEM",
+        "name": "MSCI新興市場 ETF",
+        "corr": 0.9275,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -2174,7 +2174,7 @@
       "etf": {
         "symbol": "EWJ",
         "name": "MSCI日本 ETF",
-        "corr": 0.9253,
+        "corr": 0.9237,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.85
@@ -2265,7 +2265,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9943,
+        "corr": 0.9942,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.68
@@ -2314,7 +2314,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.7255,
+        "corr": 0.7263,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.76
@@ -2363,7 +2363,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9409,
+        "corr": 0.9413,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -2412,7 +2412,7 @@
       "etf": {
         "symbol": "FXI",
         "name": "iShares中國大型股",
-        "corr": 0.9784,
+        "corr": 0.9783,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.82
@@ -2508,12 +2508,12 @@
         }
       },
       "etf": {
-        "symbol": "AOK",
-        "name": "保守配置 30/70 ETF",
-        "corr": 0.967,
+        "symbol": "LQD",
+        "name": "投資級公司債 ETF",
+        "corr": 0.9721,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.92
+        "etfVolRatio": 0.97
       }
     },
     {
@@ -2559,7 +2559,7 @@
       "etf": {
         "symbol": "EEM",
         "name": "MSCI新興市場 ETF",
-        "corr": 0.9784,
+        "corr": 0.9767,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.73
@@ -2608,7 +2608,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9188,
+        "corr": 0.919,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -2657,7 +2657,7 @@
       "etf": {
         "symbol": "AGG",
         "name": "美國綜合債券 ETF",
-        "corr": 0.9524,
+        "corr": 0.9549,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.07
@@ -2804,7 +2804,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.9932,
+        "corr": 0.9929,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.16
@@ -2853,7 +2853,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9734,
+        "corr": 0.9737,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.76
@@ -2902,7 +2902,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.9966,
+        "corr": 0.9958,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.86
@@ -2951,7 +2951,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9397,
+        "corr": 0.9381,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -3049,7 +3049,7 @@
       "etf": {
         "symbol": "EWJ",
         "name": "MSCI日本 ETF",
-        "corr": 0.9436,
+        "corr": 0.942,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.85
@@ -3140,7 +3140,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.7342,
+        "corr": 0.7352,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.76
@@ -3238,7 +3238,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9377,
+        "corr": 0.9383,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -3287,7 +3287,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9184,
+        "corr": 0.9188,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -3336,7 +3336,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9303,
+        "corr": 0.9328,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -3385,7 +3385,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9346,
+        "corr": 0.9342,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -3434,7 +3434,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9203,
+        "corr": 0.9232,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -3483,7 +3483,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9363,
+        "corr": 0.9362,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -3532,7 +3532,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9249,
+        "corr": 0.9242,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.96
@@ -3726,12 +3726,12 @@
         }
       },
       "etf": {
-        "symbol": "AOA",
-        "name": "進取配置 80/20 ETF",
-        "corr": 0.9875,
+        "symbol": "VT",
+        "name": "全世界股票 ETF",
+        "corr": 0.9882,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 0.86
       }
     },
     {
@@ -3777,7 +3777,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.9925,
+        "corr": 0.9922,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.16
@@ -3826,7 +3826,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.985,
+        "corr": 0.9855,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.16
@@ -3875,7 +3875,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.9903,
+        "corr": 0.9904,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.16
@@ -3924,7 +3924,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9225,
+        "corr": 0.9229,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.92
@@ -3973,7 +3973,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9646,
+        "corr": 0.9642,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.76
@@ -4022,7 +4022,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9579,
+        "corr": 0.9578,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.76
@@ -4071,7 +4071,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9652,
+        "corr": 0.9656,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.76
@@ -4302,7 +4302,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9356,
+        "corr": 0.9355,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.96
@@ -4351,7 +4351,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9139,
+        "corr": 0.9133,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -4400,7 +4400,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9197,
+        "corr": 0.9189,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -4449,7 +4449,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.922,
+        "corr": 0.9211,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -4498,7 +4498,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9226,
+        "corr": 0.9217,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -4547,7 +4547,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9219,
+        "corr": 0.9212,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -4638,7 +4638,7 @@
       "etf": {
         "symbol": "AGG",
         "name": "美國綜合債券 ETF",
-        "corr": 0.9416,
+        "corr": 0.9465,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.07
@@ -4687,7 +4687,7 @@
       "etf": {
         "symbol": "AGG",
         "name": "美國綜合債券 ETF",
-        "corr": 0.9349,
+        "corr": 0.9397,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.07
@@ -4736,7 +4736,7 @@
       "etf": {
         "symbol": "AGG",
         "name": "美國綜合債券 ETF",
-        "corr": 0.9596,
+        "corr": 0.9646,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.07
@@ -4785,7 +4785,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.9905,
+        "corr": 0.9899,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.86
@@ -4834,7 +4834,7 @@
       "etf": {
         "symbol": "ACWI",
         "name": "MSCI全球 ETF",
-        "corr": 0.9855,
+        "corr": 0.9859,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.89
@@ -4883,7 +4883,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.9881,
+        "corr": 0.9873,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.86
@@ -4932,7 +4932,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9188,
+        "corr": 0.9243,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -4981,7 +4981,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.982,
+        "corr": 0.9811,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.86
@@ -5030,7 +5030,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9298,
+        "corr": 0.9287,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -5079,7 +5079,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9398,
+        "corr": 0.9417,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -5128,7 +5128,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9392,
+        "corr": 0.9375,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -5177,7 +5177,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9489,
+        "corr": 0.9508,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -5506,7 +5506,7 @@
       "etf": {
         "symbol": "BND",
         "name": "美國總體債券 ETF",
-        "corr": 0.9223,
+        "corr": 0.9318,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.89
@@ -5977,7 +5977,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9209,
+        "corr": 0.9222,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -6050,7 +6050,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9275,
+        "corr": 0.9288,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -6099,7 +6099,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9401,
+        "corr": 0.9417,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -6148,7 +6148,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9433,
+        "corr": 0.9455,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -6197,7 +6197,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9432,
+        "corr": 0.9457,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -6246,7 +6246,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9424,
+        "corr": 0.9448,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -6295,7 +6295,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9459,
+        "corr": 0.9458,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.92
@@ -6344,7 +6344,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9328,
+        "corr": 0.9303,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -6393,7 +6393,7 @@
       "etf": {
         "symbol": "AIA",
         "name": "iShares亞洲50",
-        "corr": 0.9376,
+        "corr": 0.9403,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.38
@@ -6484,7 +6484,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.9878,
+        "corr": 0.988,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.16
@@ -6533,7 +6533,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.8862,
+        "corr": 0.887,
         "months": 32,
         "matched": false,
         "etfVolRatio": 0.76
@@ -6582,7 +6582,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9353,
+        "corr": 0.9367,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -6631,7 +6631,7 @@
       "etf": {
         "symbol": "AOR",
         "name": "增長配置 60/40 ETF",
-        "corr": 0.9134,
+        "corr": 0.9116,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.2
@@ -6680,7 +6680,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9347,
+        "corr": 0.9368,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -6771,7 +6771,7 @@
       "etf": {
         "symbol": "IXJ",
         "name": "環球醫療保健 ETF",
-        "corr": 0.9716,
+        "corr": 0.9753,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.54
@@ -6820,7 +6820,7 @@
       "etf": {
         "symbol": "BND",
         "name": "美國總體債券 ETF",
-        "corr": 0.8831,
+        "corr": 0.8906,
         "months": 32,
         "matched": false,
         "etfVolRatio": 0.89
@@ -6918,7 +6918,7 @@
       "etf": {
         "symbol": "IGOV",
         "name": "國際國債(已發展) ETF",
-        "corr": 0.9353,
+        "corr": 0.9376,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1
@@ -6967,7 +6967,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.9854,
+        "corr": 0.9842,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.86
@@ -7016,7 +7016,7 @@
       "etf": {
         "symbol": "EWJ",
         "name": "MSCI日本 ETF",
-        "corr": 0.8591,
+        "corr": 0.8602,
         "months": 32,
         "matched": false,
         "etfVolRatio": 0.85
@@ -7065,7 +7065,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9857,
+        "corr": 0.9835,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.68
@@ -7156,7 +7156,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9575,
+        "corr": 0.9554,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.04
@@ -7205,7 +7205,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.7201,
+        "corr": 0.7187,
         "months": 32,
         "matched": false,
         "etfVolRatio": 0.92
@@ -7254,7 +7254,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9215,
+        "corr": 0.9216,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.96
@@ -7303,7 +7303,7 @@
       "etf": {
         "symbol": "EMB",
         "name": "新興市場美元債 ETF",
-        "corr": 0.844,
+        "corr": 0.8413,
         "months": 32,
         "matched": false,
         "etfVolRatio": 1.04
@@ -7352,7 +7352,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9915,
+        "corr": 0.9912,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.68
@@ -7450,7 +7450,7 @@
       "etf": {
         "symbol": "VTI",
         "name": "美國全市場 ETF",
-        "corr": 0.9948,
+        "corr": 0.9946,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.72
@@ -7499,7 +7499,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9825,
+        "corr": 0.9826,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -7548,7 +7548,7 @@
       "etf": {
         "symbol": "EEM",
         "name": "MSCI新興市場 ETF",
-        "corr": 0.9563,
+        "corr": 0.9538,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.73
@@ -7597,7 +7597,7 @@
       "etf": {
         "symbol": "EEM",
         "name": "MSCI新興市場 ETF",
-        "corr": 0.9562,
+        "corr": 0.9537,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.73
@@ -7828,7 +7828,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.9931,
+        "corr": 0.9929,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.16
@@ -7877,7 +7877,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9496,
+        "corr": 0.9489,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -7926,7 +7926,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9495,
+        "corr": 0.9488,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -7975,7 +7975,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.7125,
+        "corr": 0.7137,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.76
@@ -8024,7 +8024,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.713,
+        "corr": 0.7142,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.76
@@ -8120,12 +8120,12 @@
         }
       },
       "etf": {
-        "symbol": "BND",
-        "name": "美國總體債券 ETF",
-        "corr": 0.9086,
+        "symbol": "AGG",
+        "name": "美國綜合債券 ETF",
+        "corr": 0.9194,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.89
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -8269,7 +8269,7 @@
       "etf": {
         "symbol": "IGOV",
         "name": "國際國債(已發展) ETF",
-        "corr": 0.958,
+        "corr": 0.9594,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1
@@ -8318,7 +8318,7 @@
       "etf": {
         "symbol": "IGOV",
         "name": "國際國債(已發展) ETF",
-        "corr": 0.958,
+        "corr": 0.9594,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1
@@ -8367,7 +8367,7 @@
       "etf": {
         "symbol": "URTH",
         "name": "MSCI世界(已發展) ETF",
-        "corr": 0.975,
+        "corr": 0.9753,
         "months": 24,
         "matched": true,
         "etfVolRatio": 2.2
@@ -8416,7 +8416,7 @@
       "etf": {
         "symbol": "URTH",
         "name": "MSCI世界(已發展) ETF",
-        "corr": 0.975,
+        "corr": 0.9754,
         "months": 24,
         "matched": true,
         "etfVolRatio": 2.2
@@ -8465,7 +8465,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9226,
+        "corr": 0.9242,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -8514,7 +8514,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9222,
+        "corr": 0.9239,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -8689,7 +8689,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9247,
+        "corr": 0.9253,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -8738,7 +8738,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9246,
+        "corr": 0.9252,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -8787,7 +8787,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9974,
+        "corr": 0.9975,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.68
@@ -8836,7 +8836,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9974,
+        "corr": 0.9976,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.68
@@ -8885,7 +8885,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.7915,
+        "corr": 0.7924,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.76
@@ -8934,7 +8934,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9058,
+        "corr": 0.905,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.96
@@ -8983,7 +8983,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9323,
+        "corr": 0.9329,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -9032,7 +9032,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9246,
+        "corr": 0.9245,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.96
@@ -9179,7 +9179,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9736,
+        "corr": 0.9737,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.92
@@ -9228,7 +9228,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9752,
+        "corr": 0.973,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.04
@@ -9277,7 +9277,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9754,
+        "corr": 0.9732,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.04
@@ -9326,7 +9326,7 @@
       "etf": {
         "symbol": "AOR",
         "name": "增長配置 60/40 ETF",
-        "corr": 0.9213,
+        "corr": 0.9212,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.2
@@ -9375,7 +9375,7 @@
       "etf": {
         "symbol": "AOR",
         "name": "增長配置 60/40 ETF",
-        "corr": 0.922,
+        "corr": 0.9218,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.2
@@ -9508,7 +9508,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.9897,
+        "corr": 0.9891,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.16
@@ -9557,7 +9557,7 @@
       "etf": {
         "symbol": "AGG",
         "name": "美國綜合債券 ETF",
-        "corr": 0.9676,
+        "corr": 0.9707,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.07
@@ -9606,7 +9606,7 @@
       "etf": {
         "symbol": "AGG",
         "name": "美國綜合債券 ETF",
-        "corr": 0.9677,
+        "corr": 0.9709,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.07
@@ -9655,7 +9655,7 @@
       "etf": {
         "symbol": "AIA",
         "name": "iShares亞洲50",
-        "corr": 0.9201,
+        "corr": 0.9211,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.38
@@ -9704,7 +9704,7 @@
       "etf": {
         "symbol": "AIA",
         "name": "iShares亞洲50",
-        "corr": 0.92,
+        "corr": 0.9211,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.38
@@ -9753,7 +9753,7 @@
       "etf": {
         "symbol": "EEM",
         "name": "MSCI新興市場 ETF",
-        "corr": 0.9347,
+        "corr": 0.9343,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.73
@@ -9802,7 +9802,7 @@
       "etf": {
         "symbol": "EEM",
         "name": "MSCI新興市場 ETF",
-        "corr": 0.9349,
+        "corr": 0.9344,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.73
@@ -9849,12 +9849,12 @@
         }
       },
       "etf": {
-        "symbol": "BND",
-        "name": "美國總體債券 ETF",
-        "corr": 0.9195,
+        "symbol": "AGG",
+        "name": "美國綜合債券 ETF",
+        "corr": 0.9292,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.89
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -9898,12 +9898,12 @@
         }
       },
       "etf": {
-        "symbol": "BND",
-        "name": "美國總體債券 ETF",
-        "corr": 0.9191,
+        "symbol": "AGG",
+        "name": "美國綜合債券 ETF",
+        "corr": 0.9288,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.89
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -10047,7 +10047,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.9821,
+        "corr": 0.9799,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.86
@@ -10096,7 +10096,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.9822,
+        "corr": 0.98,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.86
@@ -10145,7 +10145,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.7197,
+        "corr": 0.7205,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.76
@@ -10194,7 +10194,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.7205,
+        "corr": 0.7213,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.76
@@ -10243,7 +10243,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9427,
+        "corr": 0.9426,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.96
@@ -10405,7 +10405,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9272,
+        "corr": 0.9291,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.83
@@ -10454,7 +10454,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9293,
+        "corr": 0.9279,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -10631,7 +10631,7 @@
       "etf": {
         "symbol": "AGG",
         "name": "美國綜合債券 ETF",
-        "corr": 0.9615,
+        "corr": 0.9637,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.07
@@ -10680,7 +10680,7 @@
       "etf": {
         "symbol": "ACWI",
         "name": "MSCI全球 ETF",
-        "corr": 0.9939,
+        "corr": 0.9946,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.89
@@ -10729,7 +10729,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9172,
+        "corr": 0.9166,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.96
@@ -10778,7 +10778,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9525,
+        "corr": 0.95,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -10827,7 +10827,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9523,
+        "corr": 0.9499,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -10874,12 +10874,12 @@
         }
       },
       "etf": {
-        "symbol": "EMB",
-        "name": "新興市場美元債 ETF",
-        "corr": 0.9676,
+        "symbol": "LQD",
+        "name": "投資級公司債 ETF",
+        "corr": 0.9688,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.04
+        "etfVolRatio": 0.97
       }
     },
     {
@@ -10925,7 +10925,7 @@
       "etf": {
         "symbol": "AOR",
         "name": "增長配置 60/40 ETF",
-        "corr": 0.9187,
+        "corr": 0.9185,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.2
@@ -10974,7 +10974,7 @@
       "etf": {
         "symbol": "AOR",
         "name": "增長配置 60/40 ETF",
-        "corr": 0.9187,
+        "corr": 0.9185,
         "months": 24,
         "matched": true,
         "etfVolRatio": 1.2
@@ -11121,7 +11121,7 @@
       "etf": {
         "symbol": "QQQ",
         "name": "納斯達克100 ETF",
-        "corr": 0.8802,
+        "corr": 0.885,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.71
@@ -11170,7 +11170,7 @@
       "etf": {
         "symbol": "QQQ",
         "name": "納斯達克100 ETF",
-        "corr": 0.8796,
+        "corr": 0.8844,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.71
@@ -11219,7 +11219,7 @@
       "etf": {
         "symbol": "XLK",
         "name": "科技行業 ETF",
-        "corr": 0.8782,
+        "corr": 0.8792,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.71
@@ -11268,7 +11268,7 @@
       "etf": {
         "symbol": "XLK",
         "name": "科技行業 ETF",
-        "corr": 0.8782,
+        "corr": 0.8791,
         "months": 24,
         "matched": false,
         "etfVolRatio": 0.71
@@ -11415,7 +11415,7 @@
       "etf": {
         "symbol": "EWY",
         "name": "MSCI韓國 ETF",
-        "corr": 0.9739,
+        "corr": 0.9689,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.77
@@ -11464,7 +11464,7 @@
       "etf": {
         "symbol": "EWY",
         "name": "MSCI韓國 ETF",
-        "corr": 0.9739,
+        "corr": 0.9689,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.77
@@ -11597,7 +11597,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9206,
+        "corr": 0.9196,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -11646,7 +11646,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9205,
+        "corr": 0.9197,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.83
@@ -11744,7 +11744,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9875,
+        "corr": 0.9876,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.96
@@ -11793,7 +11793,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9656,
+        "corr": 0.9648,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.04
@@ -11842,7 +11842,7 @@
       "etf": {
         "symbol": "EEM",
         "name": "MSCI新興市場 ETF",
-        "corr": 0.9722,
+        "corr": 0.9708,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.73
@@ -11891,7 +11891,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9647,
+        "corr": 0.9646,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.76
@@ -11940,7 +11940,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9688,
+        "corr": 0.9693,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.76
@@ -11989,7 +11989,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.999,
+        "corr": 0.9988,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.68
@@ -12038,7 +12038,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9991,
+        "corr": 0.999,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.68
@@ -12085,12 +12085,12 @@
         }
       },
       "etf": {
-        "symbol": "VWO",
-        "name": "新興市場 ETF",
-        "corr": 0.7784,
+        "symbol": "2833.HK",
+        "name": "恒生指數ETF",
+        "corr": 0.7694,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.83
+        "etfVolRatio": null
       }
     },
     {
@@ -12136,7 +12136,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9439,
+        "corr": 0.9448,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.96
@@ -12234,7 +12234,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9712,
+        "corr": 0.9716,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.76
@@ -12283,7 +12283,7 @@
       "etf": {
         "symbol": "URTH",
         "name": "MSCI世界(已發展) ETF",
-        "corr": 0.9753,
+        "corr": 0.9773,
         "months": 24,
         "matched": true,
         "etfVolRatio": 2.2
@@ -12332,7 +12332,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9805,
+        "corr": 0.9791,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.68
@@ -12381,7 +12381,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9921,
+        "corr": 0.9923,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.68
@@ -12430,7 +12430,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9362,
+        "corr": 0.9365,
         "months": 24,
         "matched": true,
         "etfVolRatio": 0.76
@@ -12528,7 +12528,7 @@
       "etf": {
         "symbol": "LQD",
         "name": "投資級公司債 ETF",
-        "corr": 0.956,
+        "corr": 0.9556,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.97

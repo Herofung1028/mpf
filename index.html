@@ -443,6 +443,11 @@
   .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 560px; width: 100%; max-height: 82vh; overflow: auto; }
   .info-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); font-size: 0.95rem; }
   .info-body { padding: 12px 16px 16px; font-size: 0.86rem; line-height: 1.75; color: #cbd5e1; }
+  .info-body ol { margin: 0 0 6px 20px; padding: 0; }
+  .info-eg { background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.3); border-radius: 8px; padding: 8px 10px; }
+  .info-tb { width: 100%; border-collapse: collapse; margin: 4px 0 10px; font-size: 0.82rem; }
+  .info-tb th, .info-tb td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; line-height: 1.5; }
+  .info-tb th { color: var(--text); background: rgba(255,255,255,0.04); font-weight: 700; } .info-tb td:nth-child(2), .info-tb th:nth-child(2) { text-align: center; white-space: nowrap; }
   .info-body h4 { margin: 10px 0 4px; font-size: 0.86rem; color: var(--text); } .info-body ul { margin: 0 0 6px 18px; padding: 0; } .info-body p { margin: 0 0 8px; }
   .btn-primary { background: var(--accent); color: #0b1220; border: none; border-radius: 10px; padding: 12px 16px; font-size: 0.92rem; font-weight: 800; cursor: pointer; min-height: 46px; width: 100%; }
   .btn-primary:active { transform: scale(0.99); }
@@ -2069,23 +2074,54 @@ function migrateLegacyHoldings() {
 
 /* ---------- 說明視窗：所有不會變的說明文字都收在這裡，按 ⓘ 才顯示 ---------- */
 const INFO = {
-  method: ['每月強弱名單：怎樣計算', `
-    <h4>規則</h4><ul>
-      <li>每個月底，把你那間公司的<b>股票基金</b>按過去 6 個月升幅排名（月底價 ÷ 6 個月前的月底價 − 1）。只在同一間公司之內比較，沒有用 ETF。</li>
-      <li>買入只揀頭 2 名。</li>
-      <li>已持有的基金，要<b>跌出頭 3 名</b>才建議更換；排第 3 名可以繼續持有，但不會新買入。</li>
-      <li>基金的 6 個月升幅是負數時，該部分改為持有保守基金。</li>
-      <li>名單每月更新一次。</li></ul>
-    <h4>回測結果（2026 年 12 月，第五輪）</h4><ul>
+  method: ['每月強弱名單：規則及計算方法', `
+    <h4>一、排名怎樣計</h4><ol>
+      <li><b>範圍：</b>只計你那間公司的<b>股票基金</b>，只與同一間公司的基金比較。混合資產、債券、保證及保守基金不參與；沒有使用 ETF。</li>
+      <li><b>用哪個價：</b>每隻基金「上個月底的價」及「6 個月之前那個月底的價」。</li>
+      <li><b>計升幅：</b>6 個月升幅 ＝ 上月底價 ÷ 6 個月前月底價 − 1。</li>
+      <li><b>排名：</b>升幅由高至低排，最高的是第 1 名。</li></ol>
+    <p class="info-eg"><b>例子：</b>11 月底的名單，用 11 月 30 日的價對比 5 月 31 日的價。某基金由 10.00 升到 11.20，6 個月升幅就是 +12%。11 隻股票基金各自計一次，再由高排到低。</p>
+
+    <h4>二、什麼情況會叫你轉換</h4>
+    <p>系統把你輸入的每一隻股票基金，對照它在排名表的名次：</p>
+    <table class="info-tb">
+      <tr><th>你持有的基金</th><th>訊號</th><th>意思</th></tr>
+      <tr><td>排第 1 或第 2 名，升幅為正</td><td>✅</td><td>不用轉換</td></tr>
+      <tr><td>排第 3 名，升幅為正</td><td>🟡</td><td>已跌出頭 2 名，但仍在頭 3 名內，繼續持有</td></tr>
+      <tr><td>排第 4 名或更後</td><td>🔴</td><td>已跌出頭 3 名，建議轉換</td></tr>
+      <tr><td>6 個月升幅是負數（即使排頭 3 名）</td><td>🔴</td><td>建議轉往保守基金</td></tr>
+      <tr><td>全部股票基金的升幅都是負數</td><td>🔴</td><td>股票部分全部轉往保守基金</td></tr>
+    </table>
+
+    <h4>三、轉去哪一隻</h4><ul>
+      <li>轉入只揀<b>頭 2 名</b>之中你未持有、而且升幅為正的基金。第 3 名只可以「繼續持有」，不會建議新買入。</li>
+      <li>頭 2 名之中升幅是負數的名額，改為持有保守基金。</li>
+      <li>你持有保守基金期間，一旦頭 2 名的升幅轉正，名單會提示規則現時持有的是股票基金。</li>
+      <li>回測假設同時持有 2 隻、各佔一半。</li></ul>
+
+    <h4>四、幾時更新</h4><ul>
+      <li>每個月更新一次，用月底價計算；月內名次不會變。</li>
+      <li>有每日價的公司通常每月首幾日更新；只有每月數據的公司要等積金局公佈，約在月中。</li>
+      <li>卡片上的「x 年 x 月底名單」及「價格截至」日期，顯示名單屬於哪一期。</li></ul>
+
+    <h4>五、系統不出訊號的情況</h4><ul>
+      <li><b>數據滯後：</b>最新一個月的價格未齊備，或價格已超過 45 日，只顯示舊名單，不作轉換訊號。</li>
+      <li><b>價格待核實：</b>某基金的每日價與積金局官方月底價相差超過 0.5%、單日變動超過 20%，或連續多日價格完全相同，該基金暫不排名。</li>
+      <li><b>數據不足：</b>新基金未有齊 6 個月的月底價，暫不排名。</li>
+      <li><b>非股票基金：</b>核心累積、債券等不參與排名，系統不會叫你轉。</li></ul>
+
+    <h4>六、回測結果（2026 年 12 月）</h4><ul>
       <li>10 間公司的真實基金價，約 2021 至 2026 年（中位數）：年回報約 +11%、最大跌幅約 15%、每年換基金約 2.6 次；同期平均持有全部股票基金約 +4.8%、最大跌幅約 33%。</li>
       <li>以 ETF 模擬約 24 年：年回報約 +11.3%、最大跌幅約 26%；平均持有約 +7.9%、最大跌幅約 57%。</li>
       <li>「頭 3 名才換」與「頭 2 名就換」回報相若或略高，但換基金次數較少，所以採用。</li>
       <li>遲至月底後約兩星期才轉換，年回報減少約 1 個百分點。</li></ul>
-    <h4>必須知道的限制</h4><ul>
+
+    <h4>七、必須知道的限制</h4><ul>
       <li><b>不是每段時間都有效。</b>ETF 回測顯示，2010 至 2019 年這十年間，輪動每年<b>跑輸</b>平均持有約 4 至 5 個百分點；優勢主要來自 2005 至 2009 年及 2020 年之後。</li>
       <li>賺錢的月份只有約五成半；2022 年跟足名單仍然虧損約 13%。</li>
       <li>真實基金的數據只有約 6 年，剛好落在輪動表現較好的時期。</li>
-      <li>回測假設月底價即日成交，實際轉換需時一至兩個工作天。</li></ul>
+      <li>回測假設月底價即日成交，實際轉換需時一至兩個工作天。</li>
+      <li>系統看不到你的強積金戶口，亦不會代你轉換；轉換後要自行更新持倉。</li></ul>
     <p class="hint">以上為按固定規則計算的訊號及過往數據，只供參考，並非投資建議。過往表現不代表將來表現。</p>`],
   nonrank: ['不參與排名的基金', '<p>混合資產（例如核心累積基金）、債券及保證基金不參與強弱排名，系統不會就這些基金發出轉換訊號。</p><p>保守基金是「避風港」：當最強的股票基金 6 個月升幅都是負數，規則會改為持有保守基金。</p><p>「價格待核實」＝該基金的每日價與積金局官方月底價不符或出現異常，本月暫不排名。「數據不足」＝未有齊最近 6 個月的月底價。</p>'],
   etf: ['相似 ETF 走勢', '<p>列出這間公司每隻股票基金，以及與它走勢相似度達九成或以上的公開 ETF（按近 3 年每月回報計算）。按一下可以看該 ETF 的走勢圖。</p><p>ETF 每日有價，可以用來參考相關市場的近況；強積金基金價則會遲一至兩個工作天。</p><p>這裡只供參考走勢。回測顯示，用均線、RSI、MACD、KD、成交量等指標決定入市／離場並沒有優勢，所以是否轉換基金，仍以每月強弱名單為準。</p><p>ETF 數據每個交易日更新兩次，並非即時報價；每日數據約保留最近兩年。</p>'],

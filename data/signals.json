@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T11:17:26.832Z",
+ "updated": "2026-12-05T11:39:54.784Z",
  "funds": [
   {
    "key": "aia_age65plusfund",
@@ -346,12 +346,12 @@
    "date": "2026-10-30",
    "price": 1.6284,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.9978,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.993,
     "months": 24,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -730,12 +730,12 @@
    "date": "2026-10-30",
    "price": 15.9095,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.998,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.9931,
     "months": 24,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -805,12 +805,12 @@
    "date": "2026-10-30",
    "price": 15.037,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.9949,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.9943,
     "months": 24,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -1249,12 +1249,12 @@
    "date": "2026-10-30",
    "price": 14.7388,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.9979,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.9932,
     "months": 24,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -1603,12 +1603,12 @@
    "date": "2026-12-05",
    "price": 26.9093,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.9981,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.995,
     "months": 32,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -1618,12 +1618,12 @@
    "date": "2026-10-30",
    "price": 27.7299,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.9979,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.9942,
     "months": 24,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -1656,12 +1656,12 @@
    "date": "2026-10-30",
    "price": 33.5257,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.9865,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.983,
     "months": 24,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -1671,12 +1671,12 @@
    "date": "2026-12-03",
    "price": 164.43,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.9984,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.9944,
     "months": 32,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -2374,12 +2374,12 @@
    "date": "2026-10-30",
    "price": 15.3681,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.9979,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.993,
     "months": 24,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -2668,12 +2668,12 @@
    "date": "2026-10-30",
    "price": 1.2931,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
+    "symbol": "2800.HK",
+    "name": "盈富基金",
     "corr": 0.9875,
     "months": 24,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -2683,12 +2683,12 @@
    "date": "2026-10-30",
    "price": 1.2931,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
+    "symbol": "2800.HK",
+    "name": "盈富基金",
     "corr": 0.9875,
     "months": 24,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -3558,12 +3558,12 @@
    "date": "2026-10-30",
    "price": 1.019,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.7694,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.7675,
     "months": 24,
     "matched": false,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {
@@ -3678,12 +3678,12 @@
    "date": "2026-12-03",
    "price": 13.381,
    "etf": {
-    "symbol": "2833.HK",
-    "name": "恒生指數ETF",
-    "corr": 0.9844,
+    "symbol": "2800.HK",
+    "name": "盈富基金",
+    "corr": 0.9815,
     "months": 32,
     "matched": true,
-    "etfVolRatio": null
+    "etfVolRatio": 0.79
    }
   },
   {

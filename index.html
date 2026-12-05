@@ -320,10 +320,11 @@ function mergeSplitSeries(map) {
 
 // ---- 相似 ETF：近 3 年每月對數回報的相關係數 ≥ 0.9 才算相似 ----
 const SHADOW_TH = 0.90, SHADOW_MIN_MONTHS = 24;
+const ETF_SKIP = new Set(['2833.HK']); // 已從 update.mjs 的 ETF 名單移除（與 2800.HK 追蹤同一指數）；舊數據檔內仍有時不採用
 function buildBenches(rows) {
   const m = new Map();
   rows.forEach(r => {
-    const c = +r.close; if (!(c > 0) || !r.date || !r.symbol) return;
+    const c = +r.close; if (!(c > 0) || !r.date || !r.symbol || ETF_SKIP.has(r.symbol)) return;
     if (!m.has(r.symbol)) m.set(r.symbol, { symbol: r.symbol, name: r.name || r.symbol, pts: [] });
     const b = m.get(r.symbol);
     if (r.name && b.name === b.symbol) b.name = r.name;

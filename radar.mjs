@@ -137,18 +137,21 @@ function buildRotation() {
     while (picks.length < RULE.top) picks.push(null);
     const fundRef = f => f ? { key: f.key, base: f.base, name: f.name, zh: f.zh } : null;
 
-    // 過去成績：由有足夠數據的月份開始，每月按規則持有，計算下一個月回報
-    const rets = [], cafR = [], ewR = [], months = [], hist = [];
-    for (let k = 12; k < kNow; k++) {
-      const r = rankAt(k).filter(x => x.f.month.has(yms[k + 1]) && x.f.month.has(yms[k - 12]));
-      if (r.length < 4) { if (rets.length) break; else continue; }
-      const fwd = f => f.month.get(yms[k + 1]) / f.month.get(yms[k]) - 1;
-      const cashRet = cash && cash.month.has(yms[k]) && cash.month.has(yms[k + 1]) ? fwd(cash) : 0;
+    // 過去成績：每個「有足夠數據的月底」按規則揀基金，持有至下一個有足夠數據的月底。
+    // 中間如有缺數據的月份（例如積金局某月檔案未能下載），不會中斷：該段回報平均攤分到各月，並把缺少的月份記錄下來。
+    const rets = [], cafR = [], ewR = [], months = [], hist = [], gaps = [];
+    const dec = []; for (let k = 12; k <= kNow; k++) if (rankAt(k).length >= 4) dec.push(k);
+    for (let i = 0; i < dec.length - 1; i++) {
+      const k = dec[i], n = dec[i + 1], m = n - k;
+      for (let g = k + 1; g < n; g++) gaps.push(yms[g]);
+      const r = rankAt(k).filter(x => x.f.month.has(yms[n]));
+      if (r.length < 4) continue;
+      const fwd = f => f.month.get(yms[n]) / f.month.get(yms[k]) - 1;
+      const has = f => f && f.month.has(yms[k]) && f.month.has(yms[n]);
       const pk = pickOf(r); while (pk.length < RULE.top) pk.push(null);
-      rets.push(mean(pk.map(f => f ? fwd(f) : cashRet)));
-      ewR.push(mean(r.map(x => fwd(x.f))));
-      cafR.push(caf && caf.month.has(yms[k]) && caf.month.has(yms[k + 1]) ? fwd(caf) : 0);
-      months.push(yms[k + 1]);
+      const split = R => Math.pow(1 + R, 1 / m) - 1; // 跨多個月時攤分為每月回報
+      const rot = split(mean(pk.map(f => f ? fwd(f) : (has(cash) ? fwd(cash) : 0)))), ew = split(mean(r.map(x => fwd(x.f)))), cf = split(has(caf) ? fwd(caf) : 0);
+      for (let j = 1; j <= m; j++) { rets.push(rot); ewR.push(ew); cafR.push(cf); months.push(yms[k + j]); }
       hist.push({ ym: yms[k], picks: pk.map(f => f ? (f.zh || f.name) : '保守基金') });
     }
     hist.push({ ym: yms[kNow], picks: picks.map(f => f ? (f.zh || f.name) : '保守基金') });
@@ -164,7 +167,7 @@ function buildRotation() {
       quality: { daily: eq.some(f => f.hasDaily), checked: eq.filter(f => f.q.checked && !f.q.issue).length, total: eq.length, maxDiff: +Math.max(0, ...eq.filter(f => !f.q.issue).map(f => f.q.maxDiff)).toFixed(5),
         lastCmp: eq.map(f => f.q.lastCmp || '').sort().pop() || null,
         excluded: flagged.map(f => ({ key: f.key, base: f.base, name: f.name, zh: f.zh, issue: f.q.issue, detail: f.q.detail })) },
-      perf: { months: rets.length, from: months[0] || null, to: months[months.length - 1] || null, rotation: perfOf(rets), caf: caf ? perfOf(cafR) : null, ew: perfOf(ewR),
+      perf: { months: rets.length, from: months[0] || null, to: months[months.length - 1] || null, gaps, rotation: perfOf(rets), caf: caf ? perfOf(cafR) : null, ew: perfOf(ewR),
         switchesPerYear: hist.length > 12 ? +(changes / RULE.top / ((hist.length - 1) / 12)).toFixed(1) : null },
       history: hist.slice(-13),
     };
@@ -172,6 +175,7 @@ function buildRotation() {
   writeJson('rotation.json', out);
   const ps = Object.values(out.providers);
   console.log(`  ✔ 每月強弱名單：${ps.length} 間公司`);
+  ps.forEach(x => { if (x.perf.gaps.length) console.log(`    ⚠ ${x.label}：以下月份缺少足夠的月底價，過往成績以前後月份推算：${x.perf.gaps.join('、')}`); });
   ps.forEach(x => x.quality.excluded.forEach(e => console.log(`    ⚠ ${x.label}｜${e.zh || e.name}：價格未通過核對，暫不納入排名（${e.detail}）`)));
   ps.forEach(x => console.log(`    ${x.label}（${x.asOfYm}）：${x.picks.map(f => f ? (f.zh || f.name) : '保守基金').join('、')}｜輪動近1年 ${pctS(x.perf.rotation.y1)}、近3年年率 ${pctS(x.perf.rotation.y3)}`));
   return out;

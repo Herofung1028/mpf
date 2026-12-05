@@ -813,7 +813,8 @@ async function fetchYahoo(symbol, range = '5y') {
 }
 // 近 420 日保留每日 OHLC；更早的壓縮為每週（開＝週內首日開市、高／低＝週內最高／最低、收＝週內最後收市、成交量合計、days＝交易日數），控制檔案大小
 function compressBench(rows) {
-  const cut = new Date(Date.now() - 420 * 86400000).toISOString().slice(0, 10);
+  // 保留最近約兩年的每日數據（之前為 420 日）：ETF 走勢圖的 200 天線需要較長的每日歷史
+  const cut = new Date(Date.now() - 730 * 86400000).toISOString().slice(0, 10);
   const out = [];
   let wk = null;
   for (const r of rows) {

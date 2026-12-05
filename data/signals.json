@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T03:23:13.668Z",
+  "updated": "2026-12-05T10:45:58.390Z",
   "funds": [
     {
       "key": "aia_age65plusfund",
@@ -2128,7 +2128,7 @@
         "corr": 0.9778,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.76
+        "etfVolRatio": 0.79
       }
     },
     {
@@ -2758,7 +2758,7 @@
         "corr": 0.9921,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -3003,7 +3003,7 @@
         "corr": 0.9885,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.76
+        "etfVolRatio": 0.79
       }
     },
     {
@@ -3584,7 +3584,7 @@
         "corr": 0.9778,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -3630,10 +3630,10 @@
       "etf": {
         "symbol": "2801.HK",
         "name": "iShares核心MSCI中國",
-        "corr": 0.9223,
+        "corr": 0.92,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -3682,7 +3682,7 @@
         "corr": 0.9279,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -5310,10 +5310,10 @@
       "etf": {
         "symbol": "2828.HK",
         "name": "恒生中國企業ETF",
-        "corr": 0.9973,
+        "corr": 0.9967,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 0.86
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -5685,7 +5685,7 @@
         "corr": 0.9746,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.76
+        "etfVolRatio": 0.79
       }
     },
     {
@@ -5734,7 +5734,7 @@
         "corr": 0.9784,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.76
+        "etfVolRatio": 0.79
       }
     },
     {
@@ -6872,7 +6872,7 @@
         "corr": 0.9711,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -7733,7 +7733,7 @@
         "corr": 0.9868,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -7782,7 +7782,7 @@
         "corr": 0.9867,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -8174,7 +8174,7 @@
         "corr": 0.9772,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.76
+        "etfVolRatio": 0.79
       }
     },
     {
@@ -8223,7 +8223,7 @@
         "corr": 0.9772,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.76
+        "etfVolRatio": 0.79
       }
     },
     {
@@ -9952,7 +9952,7 @@
         "corr": 0.9824,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -10001,7 +10001,7 @@
         "corr": 0.9825,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -11320,7 +11320,7 @@
         "corr": 0.8808,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -11369,7 +11369,7 @@
         "corr": 0.8807,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -12188,7 +12188,7 @@
         "corr": 0.9828,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.99
+        "etfVolRatio": 0.82
       }
     },
     {

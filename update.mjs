@@ -145,9 +145,11 @@ const DAILY_SOURCES = [
   { id: 'sunlife', urls: ['https://invest.hket.com/fundmpf/daily/MPF_sunlife.html'] },
   { id: 'aia', urls: ['https://invest.hket.com/fundmpf/daily/MPF_aia.html'] },
   { id: 'bocp', urls: ['https://invest.hket.com/fundmpf/daily/MPF_bociptl.html', 'https://invest.hket.com/fundmpf/daily/MPF_bocipam.html'] },
-  { id: 'bct', urls: ['https://invest.hket.com/fundmpf/daily/MPF_bct.html'] },
+  // 經濟日報「BCT」頁列出的其實是「信安」基金，即 BCT 800 系列（前信安800，本系統 id 為 principal），並不是 BCT 積金之選
+  { id: 'principal', urls: ['https://invest.hket.com/fundmpf/daily/MPF_bct.html'], keep: /信安/ },
   { id: 'fidelity', urls: ['https://invest.hket.com/fundmpf/daily/MPF_fidelity.html'] },
-  { id: 'bea', urls: ['https://invest.hket.com/fundmpf/daily/MPF_bea.html'] },
+  // 東亞頁有三個計劃：只取「東亞（強積金）集成信託」的基金（名稱有「（強積金）」）及其追蹤指數基金；略過「（行業計劃）」及其他東亞計劃
+  { id: 'bea', urls: ['https://invest.hket.com/fundmpf/daily/MPF_bea.html'], keep: /（強積金）|\(強積金\)|追蹤指數/ },
   { id: 'principal', urls: ['https://www.principal.com.hk/products/mpf-schemes/daily-constituent-fund-prices'] },
 ];
 
@@ -181,6 +183,7 @@ async function scrapeOtherDaily() {
           const date = parseDate(String(r.date).replace(/^(\d{1,2})([\/-])(\d{1,2})\2(\d{2})$/, (m, d, s, mo, y) => `${d}/${mo}/20${y}`));
           const v = num(r.nums[0]);
           if (!date || !(v > 0)) return;
+          if (src.keep && !src.keep.test(r.name)) return; // 不屬目標計劃的基金
           out.push({ provider: src.id, date, fund: cleanName(r.name), bid: v.toFixed(4), offer: v.toFixed(4), src: url });
           n++;
         });
@@ -205,6 +208,7 @@ const ZH_DICT = [
   [/保證|保本/g, ' guaranteed '], [/增長/g, ' growth '], [/平衡|均衡/g, ' balanced '], [/穩定|穩健|平穩/g, ' stable '],
   [/股票/g, ' equity '], [/追蹤/g, ' tracker '], [/指數/g, ' index '], [/人民幣/g, ' rmb '], [/退休/g, ' retirement '],
   [/入息|收益/g, ' income '], [/康健|醫療|健康/g, ' healthcare '], [/科技/g, ' tech '], [/港元/g, ' hkd '],
+  [/動力/g, ' dynamic '], [/中證/g, ' csi '], [/行業/g, ' sector '],
 ];
 const STOP = new Set(['fund', 'funds', 'mpf', 'the', 'and', 'of', 'class', 'scheme', 'portfolio', 'manulife', 'aia', 'principal', 'bea', 'bct', 'sun', 'life', 'fidelity', 'boc', 'prudential', 'hsbc', 'haitong', 'supertrust', 'mandatory', 'provident', 'constituent']);
 function nameTokens(name) {
@@ -214,6 +218,8 @@ function nameTokens(name) {
   const toks = s.replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(t => t && !STOP.has(t));
   return toks.map(t => ({ american: 'america', european: 'europe', asian: 'asia', chinese: 'china', us: 'united', 'u': 'united' }[t] || t));
 }
+const clsZh = s => (String(s).match(/[（(]\s*([A-Z0-9]{1,2})\s*類/i) || [])[1]?.toUpperCase() || '';
+const clsEn = s => (String(s).match(/\bclass\s*([A-Z0-9]{1,2})\s*$/i) || [])[1]?.toUpperCase() || '';
 function similarity(a, b) {
   const A = new Set(nameTokens(a)), B = new Set(nameTokens(b));
   const inter = [...A].filter(x => B.has(x)).length;
@@ -241,6 +247,9 @@ function matchNames(provider, items, hist, nameMap) {
   for (const it of items) {
     const t = Date.parse(it.date + 'T00:00:00Z');
     for (const c of cands) {
+      // 單位類別必須一致：「(A類單位)」只可配「Class A」（之前永明 A／B 類被對調）
+      const cs = clsZh(it.name), cc = clsEn(c);
+      if (cs && cc && cs !== cc) continue;
       const ref = priceNear(hist.get(provider + '|' + c), t);
       const ratio = it.v / ref.v, gap = Math.abs(t - ref.t) / 86400000;
       const tol = gap <= 10 ? 0.05 : gap <= 40 ? 0.12 : 0.2;
@@ -910,7 +919,17 @@ const newDaily = [];
 try { newDaily.push(...await scrapeHangSeng()); } catch (e) { console.log('✘ 恒生網頁讀取失敗：' + e.message); }
 try { newDaily.push(...await scrapeOtherDaily()); } catch (e) { console.log('✘ 其他受託人每日價格讀取失敗：' + e.message); }
 {
-  const oldRows = readCsv('data/daily.csv').map(r => ({ ...r, provider: r.provider || 'hangseng' }));
+  let oldRows = readCsv('data/daily.csv').map(r => ({ ...r, provider: r.provider || 'hangseng' }));
+  // 一次性清理（2026-12）：上一版把永明 A／B 類對調、把東亞行業計劃的基金配入東亞集成信託。
+  // 這兩間的每日價都是最近幾日才開始有，全部刪除並忘記舊配對，重新抓取及配對
+  const FIX_FLAG = 'data/daily_fix_v3.flag';
+  if (!fs.existsSync(FIX_FLAG)) {
+    const redo = new Set(['sunlife', 'bea', 'principal']), n0 = oldRows.length;
+    oldRows = oldRows.filter(r => !redo.has(r.provider));
+    try { const nm = JSON.parse(fs.readFileSync('data/name_map.json', 'utf8')); redo.forEach(p => delete nm[p]); fs.writeFileSync('data/name_map.json', JSON.stringify(nm, null, 2) + '\n'); } catch (e) {}
+    fs.writeFileSync(FIX_FLAG, 'v3 ' + new Date().toISOString() + '\n');
+    console.log(`  ♻ 一次性清理：刪除永明／東亞／BCT800 的每日價 ${n0 - oldRows.length} 行並重新配對`);
+  }
   const key = r => r.provider + '|' + r.date + '|' + r.fund;
   const before = new Set(oldRows.map(key));
   // 統一名稱（包括修正舊數據中被拆開的恒生基金名稱）

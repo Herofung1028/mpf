@@ -223,7 +223,7 @@
   .banner.risk { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.4); }
   .banner.empty { background: var(--surface-2); border: 1px dashed var(--border); color: var(--muted); }
   .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .pcell { height: 122px; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer;
+  .pcell { height: 136px; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer;
     display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: border-color .15s, background .15s; text-align: left; color: var(--text); font: inherit; }
   .pcell:hover { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.05); }
   .pcell.all { background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(139,92,246,0.12)); border-color: rgba(56,189,248,0.3); }
@@ -231,8 +231,10 @@
   .pcell .pn { font-size: 0.95rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pcell .pc { font-size: 0.74rem; color: var(--muted); }
   .pcell .pc b { color: var(--up); }
-  .pcell .pb { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pcell .pb b { color: var(--text); }
+  /* 「6個月最強」：百分比與標題放同一行（永遠看得到），基金名稱另起一行，太長才以「…」截短 */
+  .pcell .pb { font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+  .pcell .pb .pv { font-weight: 800; font-size: 0.8rem; flex: none; font-variant-numeric: tabular-nums; }
+  .pcell .pbn { font-size: 0.74rem; color: var(--text); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -4px; }
   .pcell .pd { font-size: 0.66rem; color: var(--muted); opacity: .8; }
   .cv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .cv-head h2 { font-size: 1.1rem; flex: 1; min-width: 140px; }
@@ -284,7 +286,7 @@
     padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: none; max-width: 90vw; text-align: center; }
   @media (max-width: 640px) {
     .pgrid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .pcell { height: 116px; padding: 12px; }
+    .pcell { height: 132px; padding: 12px; }
     .pcell .pn { font-size: 0.88rem; }
     .bar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n v" "t t"; gap: 4px 8px; padding: 6px 4px; }
     .bar-name { grid-area: n; } .bar-val { grid-area: v; } .bar-track { grid-area: t; height: 12px; }
@@ -2964,14 +2966,16 @@ function gridCell(id) {
   const fs = id === 'all' ? FUNDS : FUNDS.filter(f => f.provider === id);
   if (!fs.length) return `<div class="pcell off"><div class="pn">${esc(PROVIDERS[id] || id)}</div><div class="pc">暫無數據</div><div></div></div>`;
   const strong = fs.filter(isStrong).length;
-  const best = fs.filter(f => f.sig.code !== 'SAFE' && f.mom6 != null).sort((a, b) => b.sig.score - a.sig.score)[0];
+  // 「6個月最強」＝股票基金之中近 6 個月升幅最高的一隻（舊版按綜合評分揀，與標題不符）
+  const best = fs.filter(f => f.cat === '股票' && f.mom6 != null).sort((a, b) => b.mom6 - a.mom6)[0];
   const last = fs.reduce((m, f) => f.lastD > m ? f.lastD : m, '');
   const daily = fs.some(f => f.isDailyFeed);
   const short = f => (f.zh || f.name).replace(/基金$/, '');
   return `<button class="pcell ${id === 'all' ? 'all' : ''}" data-goto="${id}">
     <div class="pn">${id === 'all' ? '🌐 跨公司全港總覽' : esc(PROVIDERS[id] || id)}</div>
     <div class="pc">共 ${fs.length} 隻基金</div>
-    <div class="pb">${best ? `6個月最強：${id === 'all' ? esc(best.providerName) + ' ' : ''}<b>${esc(short(best))}</b> <span class="${clsPct(best.mom6)}">${fmtPct1(best.mom6)}</span>` : '—'}</div>
+    <div class="pb"><span>6個月最強</span>${best ? `<span class="pv ${clsPct(best.mom6)}">${fmtPct1(best.mom6)}</span>` : '<span>—</span>'}</div>
+    <div class="pbn" title="${best ? esc((id === 'all' ? best.providerName + ' ' : '') + (best.zh || best.name)) : ''}">${best ? `${id === 'all' ? esc(best.providerName) + ' ' : ''}${esc(short(best))}` : ''}</div>
     <div class="pd">${id === 'all' ? `${AVAIL.length} 間受託人 · 內有全港排行榜` : `數據至 ${fmtDate(last)}（${daily ? '每日' : '每月'}）`}</div>
   </button>`;
 }

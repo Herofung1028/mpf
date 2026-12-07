@@ -60,6 +60,8 @@ jobs:
           SUBS_KEY: ${{ secrets.SUBS_KEY }}
           TG_INVITE: ${{ secrets.TG_INVITE }}
           SITE_URL: ${{ vars.SITE_URL }}
+        # 發送出錯都繼續下一步，確保價格數據及「已發送」紀錄照樣提交（否則下次會重發）
+        continue-on-error: true
         run: node radar.mjs send
 
       - name: 若觸發牛熊轉換則自動建立 GitHub Issue 提醒
@@ -85,8 +87,11 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data debug
             git commit -m "chore: 更新強積金最新數據與長線訊號"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do
+              if git pull --rebase && git push; then exit 0; fi
+              echo "推送失敗，$((i*15)) 秒後再試（第 $i 次）"; git rebase --abort 2>/dev/null; sleep $((i*15))
+            done
+            echo "✘ 三次推送都失敗"; exit 1
           else
             echo "數據已是最新，無需提交"
           fi

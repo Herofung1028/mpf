@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T12:43:37.687Z",
+  "updated": "2026-12-07T13:07:15.059Z",
   "funds": [
     {
       "key": "aia_age65plusfund",
@@ -1604,13 +1604,13 @@
       "provider": "bea",
       "name": "BEA (MPF) Age 65 Plus Fund",
       "date": "2026-12-03",
-      "price": 12.5403,
-      "sma10m": 12.6724,
-      "dev": -1.04,
-      "mom3": -1.73,
-      "mom6": -2.54,
-      "dd": -2.54,
-      "score": -2,
+      "price": 12.5192,
+      "sma10m": 12.6703,
+      "dev": -1.19,
+      "mom3": -1.9,
+      "mom6": -2.71,
+      "dd": -2.71,
+      "score": -2.16,
       "state": "WARN",
       "isEquity": false,
       "tech": {
@@ -1619,22 +1619,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.008075792822850092,
+          "gap": -0.00846570952243031,
           "recent": true
         },
         "rsi": {
-          "value": 56.46648056214396,
+          "value": 55.92588745278284,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.032524721796309,
+          "hist": -0.033871274502862425,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5847279636620974,
-          "width": 0.11450100105236126,
+          "pctB": 0.5706976376430526,
+          "width": 0.1144050938408476,
           "squeeze": false,
           "state": "MID"
         }
@@ -1642,7 +1642,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9544,
+        "corr": 0.9553,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.01
@@ -1702,13 +1702,13 @@
       "provider": "bea",
       "name": "BEA (MPF) Balanced Fund",
       "date": "2026-12-03",
-      "price": 24.4439,
-      "sma10m": 25.2798,
-      "dev": -3.31,
-      "mom3": -5.15,
-      "mom6": -6.24,
-      "dd": -6.24,
-      "score": -5.33,
+      "price": 24.2235,
+      "sma10m": 25.2578,
+      "dev": -4.09,
+      "mom3": -6.01,
+      "mom6": -7.08,
+      "dd": -7.08,
+      "score": -6.16,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -1717,22 +1717,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.016196845283444894,
+          "gap": -0.018247051007649784,
           "recent": true
         },
         "rsi": {
-          "value": 55.65686775235485,
+          "value": 54.084954328176195,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.09521522467715293,
+          "hist": -0.10928063778256636,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5560425079531844,
-          "width": 0.27395085670353975,
+          "pctB": 0.5243211761189157,
+          "width": 0.27378182617812824,
           "squeeze": false,
           "state": "MID"
         }
@@ -1740,7 +1740,7 @@
       "etf": {
         "symbol": "AOA",
         "name": "進取配置 80/20 ETF",
-        "corr": 0.9217,
+        "corr": 0.9213,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.25
@@ -1793,13 +1793,13 @@
       "provider": "bea",
       "name": "BEA (MPF) Core Accumulation Fund",
       "date": "2026-12-03",
-      "price": 18.9032,
-      "sma10m": 19.146,
-      "dev": -1.27,
-      "mom3": -3.69,
-      "mom6": -4.1,
-      "dd": -4.19,
-      "score": -3.41,
+      "price": 18.8342,
+      "sma10m": 19.1391,
+      "dev": -1.59,
+      "mom3": -4.04,
+      "mom6": -4.45,
+      "dd": -4.54,
+      "score": -3.76,
       "state": "WARN",
       "isEquity": false,
       "tech": {
@@ -1808,22 +1808,22 @@
         "cross": {
           "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": -0.00006528795907245755,
+          "gap": -0.0009065235735318256,
           "recent": false
         },
         "rsi": {
-          "value": 61.71638114990261,
+          "value": 60.95454081218346,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.05284347513595988,
+          "hist": -0.05724689393937732,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6474613101968838,
-          "width": 0.2808620421362582,
+          "pctB": 0.6348094690404608,
+          "width": 0.2804861344811765,
           "squeeze": false,
           "state": "MID"
         }
@@ -1831,7 +1831,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.981,
+        "corr": 0.9809,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.03
@@ -1940,37 +1940,37 @@
       "provider": "bea",
       "name": "BEA (MPF) Global Equity Fund",
       "date": "2026-12-03",
-      "price": 35.8779,
-      "sma10m": 35.5227,
-      "dev": 1,
-      "mom3": -2.64,
-      "mom6": -2.85,
-      "dd": -2.86,
-      "score": -2.02,
-      "state": "WARN",
+      "price": 34.5212,
+      "sma10m": 35.387,
+      "dev": -2.45,
+      "mom3": -6.32,
+      "mom6": -6.53,
+      "dd": -6.53,
+      "score": -5.65,
+      "state": "BEAR",
       "isEquity": true,
       "tech": {
         "frame": "M",
         "periods": 73,
         "cross": {
-          "state": "GOLDEN_CROSS",
+          "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": 0.012145938940656853,
+          "gap": 0.003246763033396771,
           "recent": false
         },
         "rsi": {
-          "value": 66.18850181410518,
+          "value": 60.97330232695082,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.01897927488585971,
+          "hist": -0.10556069938728596,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.7238507952401693,
-          "width": 0.42442946064388115,
+          "pctB": 0.6330253146770933,
+          "width": 0.41937627320993454,
           "squeeze": false,
           "state": "MID"
         }
@@ -1978,7 +1978,7 @@
       "etf": {
         "symbol": "ACWI",
         "name": "MSCI全球 ETF",
-        "corr": 0.9746,
+        "corr": 0.9832,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.08
@@ -2038,13 +2038,13 @@
       "provider": "bea",
       "name": "BEA (MPF) Growth Fund",
       "date": "2026-12-03",
-      "price": 30.8335,
-      "sma10m": 31.5395,
-      "dev": -2.24,
-      "mom3": -4.71,
-      "mom6": -5.77,
-      "dd": -5.77,
-      "score": -4.74,
+      "price": 29.9391,
+      "sma10m": 31.45,
+      "dev": -4.8,
+      "mom3": -7.48,
+      "mom6": -8.5,
+      "dd": -8.5,
+      "score": -7.45,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -2053,22 +2053,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.011863860786544445,
+          "gap": -0.018533309761556316,
           "recent": true
         },
         "rsi": {
-          "value": 59.984512518824225,
+          "value": 55.58000423290318,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.0889794202898222,
+          "hist": -0.1460579388083394,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6255701586523851,
-          "width": 0.3687525386146511,
+          "pctB": 0.5476514752063306,
+          "width": 0.3672041222165378,
           "squeeze": false,
           "state": "MID"
         }
@@ -2076,7 +2076,7 @@
       "etf": {
         "symbol": "EEM",
         "name": "MSCI新興市場 ETF",
-        "corr": 0.9353,
+        "corr": 0.9311,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.82
@@ -2325,14 +2325,14 @@
       "provider": "bea",
       "name": "BEA (MPF) Stable Fund",
       "date": "2026-12-03",
-      "price": 20.5122,
-      "sma10m": 20.7796,
-      "dev": -1.29,
-      "mom3": -2.38,
-      "mom6": -3.36,
-      "dd": -3.36,
-      "score": -2.65,
-      "state": "WARN",
+      "price": 20.1179,
+      "sma10m": 20.7402,
+      "dev": -3,
+      "mom3": -4.25,
+      "mom6": -5.21,
+      "dd": -5.21,
+      "score": -4.48,
+      "state": "BEAR",
       "isEquity": false,
       "tech": {
         "frame": "M",
@@ -2340,22 +2340,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.010433610335244814,
+          "gap": -0.01488943458142411,
           "recent": true
         },
         "rsi": {
-          "value": 57.371179181348886,
+          "value": 52.899722958065034,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.03646575971101129,
+          "hist": -0.061629064554317714,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6107405077170222,
-          "width": 0.18983150707892782,
+          "pctB": 0.5125836805292219,
+          "width": 0.1890468682097998,
           "squeeze": false,
           "state": "MID"
         }
@@ -2363,7 +2363,7 @@
       "etf": {
         "symbol": "AOM",
         "name": "溫和配置 40/60 ETF",
-        "corr": 0.9172,
+        "corr": 0.9205,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.11
@@ -2667,38 +2667,38 @@
       "key": "bocp_bocprudentialcsihk100trackerfund",
       "provider": "bocp",
       "name": "BOC-Prudential CSI HK 100 Tracker Fund",
-      "date": "2026-10-30",
-      "price": 15.037,
-      "sma10m": 16.0915,
-      "dev": -6.55,
-      "mom3": -10.19,
-      "mom6": -8.57,
-      "dd": -14.81,
-      "score": -8.65,
+      "date": "2026-12-03",
+      "price": 14.5444,
+      "sma10m": 15.8828,
+      "dev": -8.43,
+      "mom3": -11.83,
+      "mom6": -9.87,
+      "dd": -17.6,
+      "score": -10.17,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
         "frame": "M",
-        "periods": 72,
+        "periods": 73,
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.023471174818507246,
+          "gap": -0.04532366249443842,
           "recent": false
         },
         "rsi": {
-          "value": 51.08011726924572,
+          "value": 48.81738158538594,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.18267291068072034,
+          "hist": -0.2747787683149142,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.43189438867383745,
-          "width": 0.4191712271196962,
+          "pctB": 0.3178364423633243,
+          "width": 0.37140199570086113,
           "squeeze": false,
           "state": "MID"
         }
@@ -2706,8 +2706,8 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9949,
-        "months": 24,
+        "corr": 0.9954,
+        "months": 32,
         "matched": true,
         "etfVolRatio": null
       }
@@ -7460,38 +7460,38 @@
       "key": "principal_principalage65plusfundclassn",
       "provider": "principal",
       "name": "Principal Age 65 Plus Fund - Class N",
-      "date": "2026-10-30",
-      "price": 12.8641,
-      "sma10m": 12.9233,
-      "dev": -0.46,
-      "mom3": -0.26,
-      "mom6": 0.19,
-      "dd": -1.55,
-      "score": -0.08,
-      "state": "WARN",
+      "date": "2026-12-01",
+      "price": 12.52,
+      "sma10m": 12.8507,
+      "dev": -2.57,
+      "mom3": -3.88,
+      "mom6": -4.18,
+      "dd": -4.18,
+      "score": -3.77,
+      "state": "BEAR",
       "isEquity": false,
       "tech": {
         "frame": "M",
-        "periods": 72,
+        "periods": 73,
         "cross": {
-          "state": "NEUTRAL",
+          "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": 0.0027681431478097096,
-          "recent": false
+          "gap": -0.008803179499470848,
+          "recent": true
         },
         "rsi": {
-          "value": 61.58778422248385,
+          "value": 53.20019561932999,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.0020717445146546942,
+          "hist": -0.03787773877098993,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6961693078842572,
-          "width": 0.15214623115662962,
+          "pctB": 0.498204792891489,
+          "width": 0.14500589012190448,
           "squeeze": false,
           "state": "MID"
         }
@@ -7499,8 +7499,8 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9826,
-        "months": 24,
+        "corr": 0.952,
+        "months": 31,
         "matched": true,
         "etfVolRatio": 1.01
       }
@@ -7789,49 +7789,49 @@
       "key": "principal_principalcoreaccumulationfundclassn",
       "provider": "principal",
       "name": "Principal Core Accumulation Fund - Class N",
-      "date": "2026-10-30",
-      "price": 18.9291,
-      "sma10m": 18.7632,
-      "dev": 0.88,
-      "mom3": -0.2,
-      "mom6": 2.18,
-      "dd": -2.29,
-      "score": 1.21,
-      "state": "WARN",
+      "date": "2026-12-01",
+      "price": 18.19,
+      "sma10m": 18.7154,
+      "dev": -2.81,
+      "mom3": -6.1,
+      "mom6": -5.26,
+      "dd": -6.1,
+      "score": -5.02,
+      "state": "BEAR",
       "isEquity": false,
       "tech": {
         "frame": "M",
-        "periods": 72,
+        "periods": 73,
         "cross": {
-          "state": "GOLDEN_CROSS",
+          "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": 0.02357915937030719,
+          "gap": 0.0017979893509869616,
           "recent": false
         },
         "rsi": {
-          "value": 67.37214473188105,
+          "value": 58.79596783652212,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": 0.049322444593008274,
+          "hist": -0.04375493030952504,
           "dir": "DOWN",
-          "above": true,
-          "div": "BEAR_DIV"
+          "above": false,
+          "div": "NONE"
         },
         "boll": {
-          "pctB": 0.744436383688308,
-          "width": 0.3265196859391784,
+          "pctB": 0.5975380472635656,
+          "width": 0.3114629137522117,
           "squeeze": false,
           "state": "MID"
         }
       },
       "etf": {
-        "symbol": "AOA",
-        "name": "進取配置 80/20 ETF",
-        "corr": 0.9929,
-        "months": 24,
+        "symbol": "VT",
+        "name": "全世界股票 ETF",
+        "corr": 0.9779,
+        "months": 31,
         "matched": true,
-        "etfVolRatio": 1.25
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -7887,49 +7887,49 @@
       "key": "principal_principalglobalgrowthfundclassi",
       "provider": "principal",
       "name": "Principal Global Growth Fund - Class I",
-      "date": "2026-10-30",
-      "price": 33.8795,
-      "sma10m": 34.4042,
-      "dev": -1.52,
-      "mom3": -2.99,
-      "mom6": -0.37,
-      "dd": -4.87,
-      "score": -1.38,
-      "state": "WARN",
+      "date": "2026-12-01",
+      "price": 28.84,
+      "sma10m": 33.8385,
+      "dev": -14.77,
+      "mom3": -19.02,
+      "mom6": -18.48,
+      "dd": -19.02,
+      "score": -17.9,
+      "state": "BEAR",
       "isEquity": false,
       "tech": {
         "frame": "M",
-        "periods": 72,
+        "periods": 73,
         "cross": {
-          "state": "GOLDEN_CROSS",
+          "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": 0.01702101883820961,
-          "recent": false
+          "gap": -0.03632942752584567,
+          "recent": true
         },
         "rsi": {
-          "value": 62.10550792229066,
+          "value": 42.947399584177276,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": 0.11288569101974,
+          "hist": -0.34244180361995236,
           "dir": "DOWN",
-          "above": true,
-          "div": "BEAR_DIV"
+          "above": false,
+          "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6749434423549276,
-          "width": 0.39695995206606816,
+          "pctB": 0.2594764408211822,
+          "width": 0.38285550067326474,
           "squeeze": false,
           "state": "MID"
         }
       },
       "etf": {
-        "symbol": "VWO",
-        "name": "新興市場 ETF",
-        "corr": 0.9488,
-        "months": 24,
-        "matched": true,
-        "etfVolRatio": 0.9
+        "symbol": "AOA",
+        "name": "進取配置 80/20 ETF",
+        "corr": 0.7788,
+        "months": 31,
+        "matched": false,
+        "etfVolRatio": 1.25
       }
     },
     {
@@ -8083,49 +8083,49 @@
       "key": "principal_principalhongkongbondfundclassn",
       "provider": "principal",
       "name": "Principal Hong Kong Bond Fund - Class N",
-      "date": "2026-10-30",
-      "price": 12.1146,
-      "sma10m": 12.2635,
-      "dev": -1.21,
-      "mom3": -0.47,
-      "mom6": -1.76,
-      "dd": -2.48,
-      "score": -1.26,
-      "state": "WARN",
+      "date": "2026-12-01",
+      "price": 24.63,
+      "sma10m": 13.4645,
+      "dev": 82.93,
+      "mom3": 102.54,
+      "mom6": 100.71,
+      "dd": 0,
+      "score": 97.7,
+      "state": "RISING",
       "isEquity": false,
       "tech": {
         "frame": "M",
-        "periods": 72,
+        "periods": 73,
         "cross": {
-          "state": "DEATH_CROSS",
+          "state": "GOLDEN_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.01247542372604149,
-          "recent": false
+          "gap": 0.2054869264759871,
+          "recent": true
         },
         "rsi": {
-          "value": 58.585803879193655,
-          "state": "NORMAL"
+          "value": 96.33458204631454,
+          "state": "OVERBOUGHT"
         },
         "macd": {
-          "hist": -0.050399314914341464,
-          "dir": "DOWN",
-          "above": false,
+          "hist": 0.7460290229884741,
+          "dir": "UP",
+          "above": true,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5522003182388469,
-          "width": 0.08859767416583457,
-          "squeeze": true,
-          "state": "MID"
+          "pctB": 1.585314902133072,
+          "width": 0.8641695190691334,
+          "squeeze": false,
+          "state": "UPPER"
         }
       },
       "etf": {
-        "symbol": "AGG",
-        "name": "美國綜合債券 ETF",
-        "corr": 0.9194,
-        "months": 24,
-        "matched": true,
-        "etfVolRatio": 1.19
+        "symbol": "BNDX",
+        "name": "國際債券(對沖) ETF",
+        "corr": 0.0611,
+        "months": 31,
+        "matched": false,
+        "etfVolRatio": 0.87
       }
     },
     {
@@ -8608,40 +8608,40 @@
       "key": "principal_principalmpfconservativefundclassn",
       "provider": "principal",
       "name": "Principal MPF Conservative Fund - Class N",
-      "date": "2026-10-30",
-      "price": 12.8199,
-      "sma10m": 12.7181,
-      "dev": 0.8,
-      "mom3": 0.53,
-      "mom6": 0.95,
-      "dd": 0,
-      "score": 0.79,
-      "state": "RISING",
+      "date": "2026-12-01",
+      "price": 12,
+      "sma10m": 12.6637,
+      "dev": -5.24,
+      "mom3": -6.06,
+      "mom6": -5.62,
+      "dd": -6.4,
+      "score": -5.68,
+      "state": "BEAR",
       "isEquity": false,
       "tech": {
         "frame": "M",
-        "periods": 72,
+        "periods": 73,
         "cross": {
-          "state": "GOLDEN_CROSS",
+          "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": 0.005338476707507311,
-          "recent": false
+          "gap": -0.009918399116001453,
+          "recent": true
         },
         "rsi": {
-          "value": 100,
-          "state": "OVERBOUGHT"
+          "value": 28.604389227323324,
+          "state": "OVERSOLD"
         },
         "macd": {
-          "hist": -0.006730528751369647,
+          "hist": -0.06093311019850681,
           "dir": "DOWN",
           "above": false,
           "div": "BEAR_DIV"
         },
         "boll": {
-          "pctB": 0.8576368970933861,
-          "width": 0.04909271714586916,
-          "squeeze": true,
-          "state": "MID"
+          "pctB": -0.2534378172008321,
+          "width": 0.06151119220475516,
+          "squeeze": false,
+          "state": "LOWER"
         }
       },
       "etf": null
@@ -8699,49 +8699,49 @@
       "key": "principal_principalstableyieldfundclassi",
       "provider": "principal",
       "name": "Principal Stable Yield Fund - Class I",
-      "date": "2026-10-30",
-      "price": 20.4923,
-      "sma10m": 20.854,
-      "dev": -1.73,
-      "mom3": -1.89,
-      "mom6": -1.34,
-      "dd": -3.73,
-      "score": -1.59,
-      "state": "WARN",
+      "date": "2026-12-01",
+      "price": 14.67,
+      "sma10m": 20.1839,
+      "dev": -27.32,
+      "mom3": -30.79,
+      "mom6": -31.09,
+      "dd": -31.09,
+      "score": -30.24,
+      "state": "BEAR",
       "isEquity": false,
       "tech": {
         "frame": "M",
-        "periods": 72,
+        "periods": 73,
         "cross": {
-          "state": "NEUTRAL",
+          "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": 0.0026295781070406754,
-          "recent": false
+          "gap": -0.07613475981964457,
+          "recent": true
         },
         "rsi": {
-          "value": 58.33825911252237,
-          "state": "NORMAL"
+          "value": 27.14373226381865,
+          "state": "OVERSOLD"
         },
         "macd": {
-          "hist": 0.02260453849959776,
+          "hist": -0.39625723883062725,
           "dir": "DOWN",
-          "above": true,
+          "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6444183430899013,
-          "width": 0.23803896804993208,
+          "pctB": -0.27645148658005936,
+          "width": 0.3255951559126269,
           "squeeze": false,
-          "state": "MID"
+          "state": "LOWER"
         }
       },
       "etf": {
-        "symbol": "EFA",
-        "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9252,
-        "months": 24,
-        "matched": true,
-        "etfVolRatio": 1.01
+        "symbol": "EMB",
+        "name": "新興市場美元債 ETF",
+        "corr": 0.4963,
+        "months": 31,
+        "matched": false,
+        "etfVolRatio": 1.13
       }
     },
     {
@@ -9190,37 +9190,37 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Asian Equity Fund - Class A",
       "date": "2026-12-03",
-      "price": 2.3857,
-      "sma10m": 2.4642,
-      "dev": -3.19,
-      "mom3": -9.46,
-      "mom6": -12.91,
-      "dd": -12.91,
-      "score": -9.93,
+      "price": 2.3,
+      "sma10m": 2.4557,
+      "dev": -6.34,
+      "mom3": -12.71,
+      "mom6": -16.04,
+      "dd": -16.04,
+      "score": -13.1,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
         "frame": "M",
         "periods": 73,
         "cross": {
-          "state": "NEUTRAL",
+          "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.0001149775117513796,
-          "recent": false
+          "gap": -0.008258405003909286,
+          "recent": true
         },
         "rsi": {
-          "value": 58.14887479159233,
+          "value": 55.65290139850737,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": 0.01915568564846265,
+          "hist": 0.01368651185928857,
           "dir": "DOWN",
           "above": true,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6617137201653057,
-          "width": 0.7673566383216534,
+          "pctB": 0.6123711859898547,
+          "width": 0.7644707747952739,
           "squeeze": false,
           "state": "MID"
         }
@@ -9228,7 +9228,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9682,
+        "corr": 0.9704,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.84
@@ -9239,13 +9239,13 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Asian Equity Fund - Class B",
       "date": "2026-12-03",
-      "price": 2.3,
-      "sma10m": 2.5376,
-      "dev": -9.36,
-      "mom3": -15.82,
-      "mom6": -19.02,
-      "dd": -19.02,
-      "score": -16.13,
+      "price": 2.3857,
+      "sma10m": 2.5462,
+      "dev": -6.3,
+      "mom3": -12.69,
+      "mom6": -16,
+      "dd": -16,
+      "score": -13.07,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -9254,22 +9254,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.01588502567376382,
+          "gap": -0.007977964375391,
           "recent": true
         },
         "rsi": {
-          "value": 53.366255344266975,
+          "value": 55.74813680083178,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": 0.00863809594597259,
+          "hist": 0.01410726973514631,
           "dir": "DOWN",
           "above": true,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5652211624161126,
-          "width": 0.7661533784948121,
+          "pctB": 0.6133184108999816,
+          "width": 0.7674475006655694,
           "squeeze": false,
           "state": "MID"
         }
@@ -9277,7 +9277,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9653,
+        "corr": 0.9706,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.84
@@ -9617,13 +9617,13 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Greater China Equity Fund - Class A",
       "date": "2026-12-03",
-      "price": 1.7575,
-      "sma10m": 1.8853,
-      "dev": -6.78,
-      "mom3": -12.33,
-      "mom6": -14.15,
-      "dd": -14.15,
-      "score": -12.13,
+      "price": 1.6957,
+      "sma10m": 1.8791,
+      "dev": -9.76,
+      "mom3": -15.41,
+      "mom6": -17.17,
+      "dd": -17.17,
+      "score": -15.16,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -9632,22 +9632,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.017405018529520033,
+          "gap": -0.025136146736913112,
           "recent": true
         },
         "rsi": {
-          "value": 54.756170894845596,
+          "value": 52.08549525608557,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": 0.0007676688176315727,
+          "hist": -0.003176262806300123,
           "dir": "DOWN",
-          "above": true,
+          "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5693234132785965,
-          "width": 0.6273662261978343,
+          "pctB": 0.5137874044596258,
+          "width": 0.6272964680504839,
           "squeeze": false,
           "state": "MID"
         }
@@ -9655,7 +9655,7 @@
       "etf": {
         "symbol": "AIA",
         "name": "iShares亞洲50",
-        "corr": 0.9389,
+        "corr": 0.9407,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.42
@@ -9666,13 +9666,13 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Greater China Equity Fund - Class B",
       "date": "2026-12-03",
-      "price": 1.6957,
-      "sma10m": 1.9407,
-      "dev": -12.62,
-      "mom3": -18.37,
-      "mom6": -20.04,
-      "dd": -20.04,
-      "score": -18.05,
+      "price": 1.7575,
+      "sma10m": 1.9469,
+      "dev": -9.73,
+      "mom3": -15.39,
+      "mom6": -17.12,
+      "dd": -17.12,
+      "score": -15.13,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -9681,22 +9681,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.032376633860634385,
+          "gap": -0.02486713784790695,
           "recent": true
         },
         "rsi": {
-          "value": 49.842604955124365,
+          "value": 52.191925775603536,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.007326080490194897,
+          "hist": -0.003382148866263174,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.4617692932088486,
-          "width": 0.6316970469554329,
+          "pctB": 0.5152628304859531,
+          "width": 0.6302493693312264,
           "squeeze": false,
           "state": "MID"
         }
@@ -9704,7 +9704,7 @@
       "etf": {
         "symbol": "AIA",
         "name": "iShares亞洲50",
-        "corr": 0.9363,
+        "corr": 0.9407,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.42
@@ -9715,37 +9715,37 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Growth Fund - Class A",
       "date": "2026-12-03",
-      "price": 3.9731,
-      "sma10m": 3.9198,
-      "dev": 1.36,
-      "mom3": -1.89,
-      "mom6": -1.88,
-      "dd": -1.89,
-      "score": -1.24,
-      "state": "WARN",
+      "price": 3.7834,
+      "sma10m": 3.9008,
+      "dev": -3.01,
+      "mom3": -6.58,
+      "mom6": -6.56,
+      "dd": -6.58,
+      "score": -5.86,
+      "state": "BEAR",
       "isEquity": false,
       "tech": {
         "frame": "M",
         "periods": 73,
         "cross": {
-          "state": "GOLDEN_CROSS",
+          "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": 0.01479593615611785,
+          "gap": 0.0035206453377085722,
           "recent": false
         },
         "rsi": {
-          "value": 63.48052986445689,
+          "value": 57.092077404721785,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": 0.020907446816171738,
+          "hist": 0.00880123598996052,
           "dir": "DOWN",
           "above": true,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.7434370761566499,
-          "width": 0.4061023654425518,
+          "pctB": 0.6230396324439561,
+          "width": 0.39943490760131306,
           "squeeze": false,
           "state": "MID"
         }
@@ -9753,7 +9753,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9472,
+        "corr": 0.9447,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.84
@@ -9764,37 +9764,37 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Growth Fund - Class B",
       "date": "2026-12-03",
-      "price": 3.7834,
-      "sma10m": 4.0758,
-      "dev": -7.17,
-      "mom3": -11.01,
-      "mom6": -10.98,
-      "dd": -11.01,
-      "score": -10.23,
+      "price": 3.9731,
+      "sma10m": 4.0948,
+      "dev": -2.97,
+      "mom3": -6.55,
+      "mom6": -6.52,
+      "dd": -6.55,
+      "score": -5.82,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
         "frame": "M",
         "periods": 73,
         "cross": {
-          "state": "DEATH_CROSS",
+          "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": -0.007030078201032852,
-          "recent": true
+          "gap": 0.00381216130741735,
+          "recent": false
         },
         "rsi": {
-          "value": 51.71518146282523,
+          "value": 57.281441417349335,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.003040978872221878,
+          "hist": 0.009065231953989367,
           "dir": "DOWN",
-          "above": false,
+          "above": true,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.506511500261421,
-          "width": 0.40107540702574573,
+          "pctB": 0.6247615134313169,
+          "width": 0.40271068709360386,
           "squeeze": false,
           "state": "MID"
         }
@@ -9802,7 +9802,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9049,
+        "corr": 0.9448,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.84
@@ -9911,13 +9911,13 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Hong Kong Equity Fund - Class A",
       "date": "2026-12-03",
-      "price": 6.0034,
-      "sma10m": 6.4142,
-      "dev": -6.4,
-      "mom3": -9.43,
-      "mom6": -8.6,
-      "dd": -15.34,
-      "score": -8.41,
+      "price": 5.7167,
+      "sma10m": 6.3855,
+      "dev": -10.47,
+      "mom3": -13.75,
+      "mom6": -12.96,
+      "dd": -19.38,
+      "score": -12.7,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -9926,22 +9926,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.047830633057693195,
+          "gap": -0.058521742262535814,
           "recent": false
         },
         "rsi": {
-          "value": 48.26406007517975,
+          "value": 44.89940201161764,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.08290289010038748,
+          "hist": -0.10119941431691204,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.33110982892455526,
-          "width": 0.31698914200357137,
+          "pctB": 0.20354572278812405,
+          "width": 0.3261699409534179,
           "squeeze": true,
           "state": "MID"
         }
@@ -9949,7 +9949,7 @@
       "etf": {
         "symbol": "2800.HK",
         "name": "盈富基金",
-        "corr": 0.9727,
+        "corr": 0.9806,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.87
@@ -9960,13 +9960,13 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Hong Kong Equity Fund - Class B",
       "date": "2026-12-03",
-      "price": 5.7167,
-      "sma10m": 6.6743,
-      "dev": -14.35,
-      "mom3": -17.85,
-      "mom6": -17.07,
-      "dd": -23.17,
-      "score": -16.76,
+      "price": 6.0034,
+      "sma10m": 6.703,
+      "dev": -10.44,
+      "mom3": -13.73,
+      "mom6": -12.92,
+      "dd": -19.32,
+      "score": -12.66,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -9975,22 +9975,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.06850575263734338,
+          "gap": -0.058232632154756714,
           "recent": false
         },
         "rsi": {
-          "value": 42.27095764572389,
+          "value": 45.02118492335028,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.12498722770673529,
+          "hist": -0.10669070349021076,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.09774248483316361,
-          "width": 0.34064655957402235,
+          "pctB": 0.20811394843633493,
+          "width": 0.32788583112030156,
           "squeeze": true,
           "state": "MID"
         }
@@ -9998,7 +9998,7 @@
       "etf": {
         "symbol": "2801.HK",
         "name": "iShares核心MSCI中國",
-        "corr": 0.9814,
+        "corr": 0.9807,
         "months": 32,
         "matched": true,
         "etfVolRatio": 0.73
@@ -10009,14 +10009,14 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Multi-Sector Equity Fund - Class A",
       "date": "2026-12-03",
-      "price": 2.8009,
-      "sma10m": 2.7311,
-      "dev": 2.56,
-      "mom3": -2.08,
-      "mom6": 0.49,
-      "dd": -3.03,
-      "score": 0.13,
-      "state": "FADING",
+      "price": 2.7002,
+      "sma10m": 2.721,
+      "dev": -0.76,
+      "mom3": -5.6,
+      "mom6": -3.12,
+      "dd": -6.52,
+      "score": -3.39,
+      "state": "WARN",
       "isEquity": true,
       "tech": {
         "frame": "M",
@@ -10024,22 +10024,22 @@
         "cross": {
           "state": "GOLDEN_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": 0.03872977281104517,
+          "gap": 0.03023776885128826,
           "recent": false
         },
         "rsi": {
-          "value": 67.27713640575995,
+          "value": 61.70620133205011,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": 0.01651169886621548,
+          "hist": 0.010085260119776757,
           "dir": "DOWN",
           "above": true,
           "div": "BEAR_DIV"
         },
         "boll": {
-          "pctB": 0.7615424737776715,
-          "width": 0.4591051659351636,
+          "pctB": 0.6810295485040062,
+          "width": 0.45287795849929874,
           "squeeze": false,
           "state": "MID"
         }
@@ -10047,7 +10047,7 @@
       "etf": {
         "symbol": "ACWI",
         "name": "MSCI全球 ETF",
-        "corr": 0.9613,
+        "corr": 0.959,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.08
@@ -10058,14 +10058,14 @@
       "provider": "sunlife",
       "name": "Sun Life MPF Multi-Sector Equity Fund - Class B",
       "date": "2026-12-03",
-      "price": 2.7002,
-      "sma10m": 2.8114,
-      "dev": -3.95,
-      "mom3": -8.97,
-      "mom6": -6.56,
-      "dd": -9.86,
-      "score": -6.76,
-      "state": "BEAR",
+      "price": 2.8009,
+      "sma10m": 2.8214,
+      "dev": -0.73,
+      "mom3": -5.58,
+      "mom6": -3.07,
+      "dd": -6.5,
+      "score": -3.36,
+      "state": "WARN",
       "isEquity": true,
       "tech": {
         "frame": "M",
@@ -10073,22 +10073,22 @@
         "cross": {
           "state": "GOLDEN_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": 0.02228466750849245,
+          "gap": 0.030533088539340447,
           "recent": false
         },
         "rsi": {
-          "value": 57.29243084887943,
+          "value": 61.8676222431268,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": 0.004001378953809781,
+          "hist": 0.010427817700248504,
           "dir": "DOWN",
           "above": true,
           "div": "BEAR_DIV"
         },
         "boll": {
-          "pctB": 0.6020394949549861,
-          "width": 0.45258576662211664,
+          "pctB": 0.682148194828008,
+          "width": 0.4561371678822753,
           "squeeze": false,
           "state": "MID"
         }
@@ -10096,7 +10096,7 @@
       "etf": {
         "symbol": "ACWI",
         "name": "MSCI全球 ETF",
-        "corr": 0.9394,
+        "corr": 0.9594,
         "months": 32,
         "matched": true,
         "etfVolRatio": 1.08
@@ -10837,47 +10837,47 @@
       "key": "principal_principalasianbondfundclassn",
       "provider": "principal",
       "name": "Principal Asian Bond Fund - Class N",
-      "date": "2026-10-30",
-      "price": 10.2617,
-      "sma10m": 10.4144,
-      "dev": -1.47,
-      "mom3": -0.63,
-      "mom6": -1.47,
-      "dd": -2.58,
-      "score": -1.22,
+      "date": "2026-12-01",
+      "price": 10.24,
+      "sma10m": 10.3486,
+      "dev": -1.05,
+      "mom3": -1.09,
+      "mom6": -1.98,
+      "dd": -2.79,
+      "score": -1.53,
       "state": "WARN",
       "isEquity": false,
       "tech": {
         "frame": "M",
-        "periods": 69,
+        "periods": 70,
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.011716193113740947,
-          "recent": true
+          "gap": -0.013964919400946574,
+          "recent": false
         },
         "rsi": {
-          "value": 56.76277558082318,
+          "value": 55.89790113650372,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.038232332104188305,
+          "hist": -0.043469070598921106,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5621083448669412,
-          "width": 0.10507658422624722,
-          "squeeze": false,
+          "pctB": 0.5221460327582786,
+          "width": 0.09828407335504186,
+          "squeeze": true,
           "state": "MID"
         }
       },
       "etf": {
         "symbol": "LQD",
         "name": "投資級公司債 ETF",
-        "corr": 0.9688,
-        "months": 24,
+        "corr": 0.9494,
+        "months": 31,
         "matched": true,
         "etfVolRatio": 1.14
       }

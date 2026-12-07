@@ -421,6 +421,13 @@ manulife,2026-12-01,Manulife MPF RMB Bond Fund,13.0120,13.0120
 manulife,2026-12-01,Manulife MPF Retirement Income Fund,9.0480,9.0480
 manulife,2026-12-01,Manulife MPF Stable Fund,17.1810,17.1810
 manulife,2026-12-01,Manulife MPF Sustainable Pacific Asia Bond Fund,11.8970,11.8970
+principal,2026-12-01,Principal Age 65 Plus Fund - Class N,12.5200,12.5200
+principal,2026-12-01,Principal Asian Bond Fund - Class N,10.2400,10.2400
+principal,2026-12-01,Principal Core Accumulation Fund - Class N,18.1900,18.1900
+principal,2026-12-01,Principal Global Growth Fund - Class I,28.8400,28.8400
+principal,2026-12-01,Principal Hong Kong Bond Fund - Class N,24.6300,24.6300
+principal,2026-12-01,Principal MPF Conservative Fund - Class N,12.0000,12.0000
+principal,2026-12-01,Principal Stable Yield Fund - Class I,14.6700,14.6700
 fidelity,2026-12-02,Age 65 Plus Fund,12.0805,12.0805
 fidelity,2026-12-02,Americas Equity Fund,15.6220,15.6220
 fidelity,2026-12-02,Asia Pacific Equity Fund,41.8301,41.8301
@@ -508,27 +515,28 @@ aia,2026-12-03,MPF Conservative Fund,127.4600,127.4600
 aia,2026-12-03,North American Equity Fund,561.7900,561.7900
 aia,2026-12-03,Retirement Income Fund,99.8800,99.8800
 aia,2026-12-03,World Fund,292.3400,292.3400
-bea,2026-12-03,BEA (MPF) Age 65 Plus Fund,12.5403,12.5403
+bea,2026-12-03,BEA (MPF) Age 65 Plus Fund,12.5192,12.5192
 bea,2026-12-03,BEA (MPF) Asian Equity Fund,41.6501,41.6501
-bea,2026-12-03,BEA (MPF) Balanced Fund,24.4439,24.4439
+bea,2026-12-03,BEA (MPF) Balanced Fund,24.2235,24.2235
 bea,2026-12-03,BEA (MPF) Conservative Fund,16.0509,16.0509
-bea,2026-12-03,BEA (MPF) Core Accumulation Fund,18.9032,18.9032
+bea,2026-12-03,BEA (MPF) Core Accumulation Fund,18.8342,18.8342
 bea,2026-12-03,BEA (MPF) European Equity Fund,20.9688,20.9688
 bea,2026-12-03,BEA (MPF) Global Bond Fund,10.7190,10.7190
-bea,2026-12-03,BEA (MPF) Global Equity Fund,35.8779,35.8779
+bea,2026-12-03,BEA (MPF) Global Equity Fund,34.5212,34.5212
 bea,2026-12-03,BEA (MPF) Greater China Equity Fund,27.5367,27.5367
-bea,2026-12-03,BEA (MPF) Growth Fund,30.8335,30.8335
+bea,2026-12-03,BEA (MPF) Growth Fund,29.9391,29.9391
 bea,2026-12-03,BEA (MPF) Hong Kong Equity Fund,19.1948,19.1948
 bea,2026-12-03,BEA (MPF) Japan Equity Fund,15.8825,15.8825
 bea,2026-12-03,BEA (MPF) North American Equity Fund,46.2884,46.2884
 bea,2026-12-03,BEA (MPF) RMB & HKD Money Market Fund,11.8398,11.8398
-bea,2026-12-03,BEA (MPF) Stable Fund,20.5122,20.5122
+bea,2026-12-03,BEA (MPF) Stable Fund,20.1179,20.1179
 bea,2026-12-03,BEA China Tracker Fund,8.8802,8.8802
 bea,2026-12-03,BEA Hong Kong Tracker Fund,14.0183,14.0183
 bocp,2026-12-03,BOC-Prudential Age 65 Plus Fund,12.3559,12.3559
 bocp,2026-12-03,BOC-Prudential Asia Equity Fund,24.8109,24.8109
 bocp,2026-12-03,BOC-Prudential Balanced Fund,26.2792,26.2792
 bocp,2026-12-03,BOC-Prudential Bond Fund,11.9397,11.9397
+bocp,2026-12-03,BOC-Prudential CSI HK 100 Tracker Fund,14.5444,14.5444
 bocp,2026-12-03,BOC-Prudential China Equity Fund,7.5046,7.5046
 bocp,2026-12-03,BOC-Prudential Core Accumulation Fund,18.9427,18.9427
 bocp,2026-12-03,BOC-Prudential European Index Tracking Fund,28.6024,28.6024
@@ -612,8 +620,8 @@ manulife,2026-12-03,Manulife MPF Sustainable Pacific Asia Bond Fund,11.8750,11.8
 sunlife,2026-12-03,Sun Life FTSE MPF Hong Kong Index Fund - Class A,1.2490,1.2490
 sunlife,2026-12-03,Sun Life FTSE MPF Hong Kong Index Fund - Class B,1.2490,1.2490
 sunlife,2026-12-03,Sun Life MPF Age 65 Plus Fund,1.2158,1.2158
-sunlife,2026-12-03,Sun Life MPF Asian Equity Fund - Class A,2.3857,2.3857
-sunlife,2026-12-03,Sun Life MPF Asian Equity Fund - Class B,2.3000,2.3000
+sunlife,2026-12-03,Sun Life MPF Asian Equity Fund - Class A,2.3000,2.3000
+sunlife,2026-12-03,Sun Life MPF Asian Equity Fund - Class B,2.3857,2.3857
 sunlife,2026-12-03,Sun Life MPF Balanced Fund - Class A,2.9825,2.9825
 sunlife,2026-12-03,Sun Life MPF Balanced Fund - Class B,3.1320,3.1320
 sunlife,2026-12-03,Sun Life MPF Conservative Fund - Class A,1.2635,1.2635
@@ -623,15 +631,15 @@ sunlife,2026-12-03,Sun Life MPF European Equity Fund,1.4168,1.4168
 sunlife,2026-12-03,Sun Life MPF Global Bond Fund - Class A,0.9029,0.9029
 sunlife,2026-12-03,Sun Life MPF Global Bond Fund - Class B,0.9332,0.9332
 sunlife,2026-12-03,Sun Life MPF Global Low Carbon Index Fund,1.6158,1.6158
-sunlife,2026-12-03,Sun Life MPF Greater China Equity Fund - Class A,1.7575,1.7575
-sunlife,2026-12-03,Sun Life MPF Greater China Equity Fund - Class B,1.6957,1.6957
-sunlife,2026-12-03,Sun Life MPF Growth Fund - Class A,3.9731,3.9731
-sunlife,2026-12-03,Sun Life MPF Growth Fund - Class B,3.7834,3.7834
-sunlife,2026-12-03,Sun Life MPF Hong Kong Equity Fund - Class A,6.0034,6.0034
-sunlife,2026-12-03,Sun Life MPF Hong Kong Equity Fund - Class B,5.7167,5.7167
+sunlife,2026-12-03,Sun Life MPF Greater China Equity Fund - Class A,1.6957,1.6957
+sunlife,2026-12-03,Sun Life MPF Greater China Equity Fund - Class B,1.7575,1.7575
+sunlife,2026-12-03,Sun Life MPF Growth Fund - Class A,3.7834,3.7834
+sunlife,2026-12-03,Sun Life MPF Growth Fund - Class B,3.9731,3.9731
+sunlife,2026-12-03,Sun Life MPF Hong Kong Equity Fund - Class A,5.7167,5.7167
+sunlife,2026-12-03,Sun Life MPF Hong Kong Equity Fund - Class B,6.0034,6.0034
 sunlife,2026-12-03,Sun Life MPF Income Fund,1.0049,1.0049
-sunlife,2026-12-03,Sun Life MPF Multi-Sector Equity Fund - Class A,2.8009,2.8009
-sunlife,2026-12-03,Sun Life MPF Multi-Sector Equity Fund - Class B,2.7002,2.7002
+sunlife,2026-12-03,Sun Life MPF Multi-Sector Equity Fund - Class A,2.7002,2.7002
+sunlife,2026-12-03,Sun Life MPF Multi-Sector Equity Fund - Class B,2.8009,2.8009
 sunlife,2026-12-03,Sun Life MPF RMB and HKD Fund - Class A,1.1494,1.1494
 sunlife,2026-12-03,Sun Life MPF RMB and HKD Fund - Class B,1.1567,1.1567
 sunlife,2026-12-03,Sun Life MPF Stable Fund - Class A,2.2898,2.2898

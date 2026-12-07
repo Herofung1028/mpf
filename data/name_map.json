@@ -89,7 +89,6 @@
     "中銀保誠環球股票基金": "BOC-Prudential Global Equity Fund",
     "中銀保誠中證香港100指數基金": "BOC-Prudential CSI HK 100 Tracker Fund"
   },
-  "bct": {},
   "fidelity": {
     "歐洲股票基金": "European Equity Fund",
     "強積金保守基金": "MPF Conservative Fund",
@@ -144,15 +143,6 @@
     "永明強積金大中華股票基金 (B類單位)": "Sun Life MPF Greater China Equity Fund - Class B",
     "永明強積金大中華股票基金 (A類單位)": "Sun Life MPF Greater China Equity Fund - Class A",
     "永明強積金環球低碳指數基金": "Sun Life MPF Global Low Carbon Index Fund"
-  },
-  "principal": {
-    "信安65歲後基金": "Principal Age 65 Plus Fund - Class N",
-    "信安核心累積基金": "Principal Core Accumulation Fund - Class N",
-    "信安動力亞洲債券基金": "Principal Asian Bond Fund - Class N",
-    "信安—強積金保守基金": "Principal MPF Conservative Fund - Class N",
-    "信安平穩基金": "Principal Stable Yield Fund - Class I",
-    "信安增長基金": "Principal Global Growth Fund - Class I",
-    "信安動力香港股票基金": "Principal Hong Kong Bond Fund - Class N"
   },
   "bea": {
     "東亞（強積金）保守基金": "BEA (MPF) Conservative Fund",

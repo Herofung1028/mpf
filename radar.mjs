@@ -19,7 +19,11 @@ const SITE_URL = process.env.SITE_URL || '';
 
 // 規則（經回測後定下，改動前請重新回測）：每月底按 6 個月升幅排名，持有最強 2 隻股票基金；升幅為負的名額轉往保守基金
 // buf＝緩衝：已持有的基金跌出頭 buf 名才換（第五輪回測：頭 3 名才換的回報相若或略高，換基金次數由每年約 3.5 次減至約 2.6 次）
-const RULE = { look: 6, top: 2, buf: 3, abs: true };
+// 只供測試（lookback.mjs）：可用環境變數 RADAR_LOOK／RADAR_TOP／RADAR_BUF 暫時改變規則；正式運行不會設定，維持 6／2／3
+const W = String(process.env.RADAR_W || '').split(',').filter(Boolean).map(Number).filter(x => x >= 0);
+const DELAY = +process.env.RADAR_DELAY_DAYS || 0;
+const addDays = (d, n) => new Date(Date.parse(d) + n * 86400000).toISOString().slice(0, 10);
+const RULE = { look: +process.env.RADAR_LOOK || 6, top: +process.env.RADAR_TOP || 2, buf: +process.env.RADAR_BUF || 3, abs: true };
 const DISCLAIMER = '以上為按固定規則計算的訊號及過往數據，只供參考，並非投資建議。過往表現不代表將來。';
 
 const PROVIDERS = { hangseng: '恒生智選', manulife: '宏利環球精選', hsbc: '滙豐智選', sunlife: '永明彩虹', aia: '友邦精選', haitong: '海通退休金', bocp: '中銀保誠簡易', bct: 'BCT積金之選', fidelity: '富達退休集成', principal: 'BCT 800系列（前信安800）', bea: '東亞集成信託' };
@@ -235,6 +239,10 @@ function buildRotation() {
     // 價格未通過核對的基金不納入現時排名（過往成績的模擬不受影響）
     const flagged = eq.filter(f => f.q.issue);
     const rankAt = (k, strict) => eq.filter(f => !strict || !f.q.issue).map(f => ({ f, s: momAt(f, k) })).filter(x => x.s != null).sort((a, b) => b.s - a.s);
+    // 回測用的排名：包括之後已終止的基金（避免「倖存者偏差」：當年有得揀、後來終止的基金都要計入）
+    const seenH = new Set();
+    const eqHist = allP.filter(f => isEquity(f.name, f.zh)).sort((a, b) => (a.stale - b.stale) || (a.name < b.name ? -1 : 1)).filter(f => !seenH.has(f.base) && seenH.add(f.base));
+    const rankHist = k => eqHist.map(f => ({ f, s: momAt(f, k) })).filter(x => x.s != null).sort((a, b) => b.s - a.s);
     // 最新可用月份：至少六成股票基金已有該月價格（積金局每月數據會遲兩三星期）
     let kNow = -1;
     // 月份要「完結」先可以出名單：同公司已有該月之後的價格（每日數據），或已有積金局該月官方價。
@@ -261,18 +269,28 @@ function buildRotation() {
       while (next.length < RULE.top) next.push(null);
       return next;
     };
-    let simHeld = [];
-    const dec = []; for (let k = 12; k <= kNow; k++) if (rankAt(k).length >= 4) dec.push(k);
+    let simHeld = [], delayN = 0, delayCov = 0;
+    const dec = []; for (let k = 12; k <= kNow; k++) if (rankHist(k).length >= 4) dec.push(k);
+    // 某段期間內終止的基金：用它最後一個價計到終止為止，之後當作現金（0%）。不可以預先知道它會終止而剔走它
+    const sortedD = new Map();
+    const priceUpTo = (f, d) => { let ds = sortedD.get(f); if (!ds) { ds = [...f.pts.keys()].sort(); sortedD.set(f, ds); } let v = null; for (const x of ds) { if (x <= d) v = f.pts.get(x); else break; } return v; };
     for (let i = 0; i < dec.length - 1; i++) {
       const k = dec[i], n = dec[i + 1], m = n - k;
       for (let g = k + 1; g < n; g++) gaps.push(yms[g]);
-      const r = rankAt(k).filter(x => x.f.month.has(yms[n]));
+      const r = rankHist(k); // 只用第 k 個月底或之前已知的資料（不會因為基金之後終止而剔走）
       if (r.length < 4) continue;
-      const fwd = f => f.month.get(yms[n]) / f.month.get(yms[k]) - 1;
+      // 測試用：RADAR_DELAY_DAYS＝月底後幾日才完成轉換（用該日或之前最後一個每日價）；正式運行為 0
+      const pAt = (f, kk) => DELAY ? priceUpTo(f, addDays(lastDayYm(yms[kk]), DELAY)) : (f.month.get(yms[kk]) ?? priceUpTo(f, lastDayYm(yms[kk])));
+      const fwd = f => pAt(f, n) / pAt(f, k) - 1;
       const has = f => f && f.month.has(yms[k]) && f.month.has(yms[n]);
+      if (DELAY) { delayN++; if (r.some(x => [...x.f.pts.keys()].some(d => d > lastDayYm(yms[k]) && d <= addDays(lastDayYm(yms[k]), DELAY)))) delayCov++; }
       const pk = nextHold(simHeld, r); simHeld = pk;
       const split = R => Math.pow(1 + R, 1 / m) - 1; // 跨多個月時攤分為每月回報
-      const rot = split(mean(pk.map(f => f ? fwd(f) : (has(cash) ? fwd(cash) : 0)))), ew = split(mean(r.map(x => fwd(x.f)))), cf = split(has(caf) ? fwd(caf) : 0);
+      const legs = pk.map(f => f ? fwd(f) : (has(cash) ? fwd(cash) : 0));
+      // 測試用：RADAR_W＝按名次分配的比例（例如 0.7,0.3：名次較前的一隻佔 70%）；正式運行為平均分配
+      let rotP = mean(legs);
+      if (W.length === RULE.top) { const ri = new Map(r.map((x, j) => [x.f, j])); const ord = pk.map((f, i) => i).sort((a, b) => (pk[a] ? ri.get(pk[a]) : 999) - (pk[b] ? ri.get(pk[b]) : 999)); rotP = ord.reduce((s, i, j) => s + W[j] * legs[i], 0) / W.reduce((a, b) => a + b, 0); }
+      const rot = split(rotP), ew = split(mean(r.map(x => fwd(x.f)))), cf = split(has(caf) ? fwd(caf) : 0);
       for (let j = 1; j <= m; j++) { rets.push(rot); ewR.push(ew); cafR.push(cf); months.push(yms[k + j]); }
       hist.push({ ym: yms[k], picks: pk.map(f => f ? (f.zh || f.name) : '保守基金'), ret: +(Math.pow(1 + rot, m) - 1).toFixed(5), ew: +(Math.pow(1 + ew, m) - 1).toFixed(5), months: m }); // ret＝持有至下一期的回報；ew＝同期平均持有全部股票基金的回報
     }
@@ -297,11 +315,12 @@ function buildRotation() {
         lastCmp: eq.map(f => f.q.lastCmp || '').sort().pop() || null,
         excluded: flagged.map(f => ({ key: f.key, base: f.base, name: f.name, zh: f.zh, issue: f.q.issue, detail: f.q.detail })) },
       perf: { months: rets.length, from: months[0] || null, to: months[months.length - 1] || null, gaps, rotation: perfOf(rets), caf: caf ? perfOf(cafR) : null, ew: perfOf(ewR),
+        ...(DELAY ? { delayCoverage: delayN ? +(delayCov / delayN).toFixed(2) : 0 } : {}),
         switchesPerYear: hist.length > 12 ? +(changes / RULE.top / ((hist.length - 1) / 12)).toFixed(1) : null },
       history: hist, // 由有數據開始的全部紀錄（網頁按年份顯示）
     };
   }
-  writeJson('rotation.json', out);
+  writeJson(process.env.RADAR_ROT_FILE || 'rotation.json', out); // 測試時寫入另一個檔，不影響正式名單
   const ps = Object.values(out.providers);
   console.log(`  ✔ 每月強弱名單：${ps.length} 間公司`);
   ps.forEach(x => { if (x.perf.gaps.length) console.log(`    ⚠ ${x.label}：以下月份缺少足夠的月底價，過往成績以前後月份推算：${x.perf.gaps.join('、')}`); });
@@ -654,7 +673,7 @@ fs.mkdirSync(DATA, { recursive: true });
 if (CMD === 'build') {
   console.log('▶ 計算每月強弱名單及資訊提示');
   buildRotation();
-  buildEtfAlerts();
+  if (!process.env.RADAR_ROT_FILE) buildEtfAlerts();
 } else if (CMD === 'poll' || CMD === 'send') {
   if ((!TOKEN && !MOCK) || !SUBS_KEY) { console.log('ℹ 未設定 TG_BOT_TOKEN 或 SUBS_KEY，略過 Telegram 個人化提醒（設定方法見說明）'); process.exit(0); }
   const rot = readJson('rotation.json');

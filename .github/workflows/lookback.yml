@@ -1,0 +1,42 @@
+name: 規則穩健度測試（回看期、持有比例、轉換延誤）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mpf-data
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 用真實價格比較回看期、持有比例及轉換延誤
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: node lookback.mjs
+
+      - name: 儲存報告（debug/lookback_report.md）
+        run: |
+          if [ -n "$(git status --porcelain debug)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add debug/lookback_report.md
+            git commit -m "chore: 規則穩健度測試報告"
+            for i in 1 2 3; do
+              if git pull --rebase && git push; then exit 0; fi
+              git rebase --abort 2>/dev/null; sleep $((i*15))
+            done
+            exit 1
+          fi

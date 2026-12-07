@@ -67,6 +67,8 @@ function parseDate(t) {
   return '';
 }
 
+// 其他受託人的品牌名稱：出現在恒生網頁的這類基金不屬恒生計劃
+const OTHER_BRAND = /manulife|\baia\b|\bbea\b|\bbct\b|fidelity|sun\s*life|principal|boc|haitong|\bhsbc\b/i;
 // ---------- 1. 恒生網頁：最新每日價格 ----------
 async function scrapeHangSeng() {
   const { chromium } = await import('playwright');
@@ -118,10 +120,11 @@ async function scrapeHangSeng() {
   await browser.close();
 
   if (!result) throw new Error(lastErr || '讀取恒生網頁失敗');
-  let date = parseDate(result.dateText);
+  let date = parseDate(result.dateText), guessed = false;
   if (!date) {
-    const hk = new Date(Date.now() + 8 * 3600e3);
-    date = hk.toISOString().slice(0, 10);
+    // 網頁找不到價格日期：暫用香港今日日期（週末改為上一個星期五），主程式會再核對是否只是舊價重複
+    const hk = new Date(Date.now() + 8 * 3600e3), back = { 0: 2, 6: 1 }[hk.getUTCDay()] || 0;
+    date = new Date(hk.getTime() - back * 86400000).toISOString().slice(0, 10); guessed = true;
   }
 
   const out = [];
@@ -130,8 +133,9 @@ async function scrapeHangSeng() {
     const fund = cleanName(r.name);
     const bid = num(r.nums[0]), offer = num(r.nums[1] ?? r.nums[0]);
     if (!fund || !(bid > 0) || seen.has(fund)) return;
+    if (OTHER_BRAND.test(fund)) return; // 恒生網頁內其他公司的基金（例如 Manulife MPF Retirement Income Fund）不屬恒生
     seen.add(fund);
-    out.push({ provider: 'hangseng', date, fund, bid: bid.toFixed(4), offer: (offer > 0 ? offer : bid).toFixed(4) });
+    out.push({ provider: 'hangseng', guessed, date, fund, bid: bid.toFixed(4), offer: (offer > 0 ? offer : bid).toFixed(4) });
   });
   console.log(`  ✔ 恒生網頁：成功取得 ${out.length} 隻基金，價格日期 ${date}`);
   return out;
@@ -145,12 +149,11 @@ const DAILY_SOURCES = [
   { id: 'sunlife', urls: ['https://invest.hket.com/fundmpf/daily/MPF_sunlife.html'] },
   { id: 'aia', urls: ['https://invest.hket.com/fundmpf/daily/MPF_aia.html'] },
   { id: 'bocp', urls: ['https://invest.hket.com/fundmpf/daily/MPF_bociptl.html', 'https://invest.hket.com/fundmpf/daily/MPF_bocipam.html'] },
-  // 經濟日報「BCT」頁列出的其實是「信安」基金，即 BCT 800 系列（前信安800，本系統 id 為 principal），並不是 BCT 積金之選
-  { id: 'principal', urls: ['https://invest.hket.com/fundmpf/daily/MPF_bct.html'], keep: /信安/ },
+  // 註：經濟日報「BCT」頁（MPF_bct.html）列出的是「BCT強積金—明智之選」及「BCT強積金－易富之選」（前信安的另外兩個計劃），
+  //     既不是 BCT 積金之選，亦不是 BCT 800 系列，所以不使用。BCT 積金之選及 BCT 800 系列暫時只有積金局每月數據。
   { id: 'fidelity', urls: ['https://invest.hket.com/fundmpf/daily/MPF_fidelity.html'] },
   // 東亞頁有三個計劃：只取「東亞（強積金）集成信託」的基金（名稱有「（強積金）」）及其追蹤指數基金；略過「（行業計劃）」及其他東亞計劃
   { id: 'bea', urls: ['https://invest.hket.com/fundmpf/daily/MPF_bea.html'], keep: /（強積金）|\(強積金\)|追蹤指數/ },
-  { id: 'principal', urls: ['https://www.principal.com.hk/products/mpf-schemes/daily-constituent-fund-prices'] },
 ];
 
 async function scrapeOtherDaily() {
@@ -920,6 +923,20 @@ try { newDaily.push(...await scrapeHangSeng()); } catch (e) { console.log('✘ �
 try { newDaily.push(...await scrapeOtherDaily()); } catch (e) { console.log('✘ 其他受託人每日價格讀取失敗：' + e.message); }
 {
   let oldRows = readCsv('data/daily.csv').map(r => ({ ...r, provider: r.provider || 'hangseng' }));
+  // 清走之前誤收入恒生的其他公司基金
+  { const n0 = oldRows.length; oldRows = oldRows.filter(r => !(r.provider === 'hangseng' && OTHER_BRAND.test(r.fund))); if (n0 > oldRows.length) console.log(`  ♻ 清走恒生數據內其他公司的基金 ${n0 - oldRows.length} 行`); }
+  // 日期核對：(1) 不收未來日期（日月倒轉等解析錯誤）；(2) 恒生網頁找不到日期而價格與上一日完全相同 → 只是舊價，不另記一日
+  { const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    for (let i = newDaily.length - 1; i >= 0; i--) if (newDaily[i].date > today) { console.log(`  ⚠ 略過未來日期 ${newDaily[i].provider}｜${newDaily[i].fund}｜${newDaily[i].date}`); newDaily.splice(i, 1); }
+    const hs = newDaily.filter(r => r.guessed);
+    if (hs.length) {
+      const lastD = oldRows.filter(r => r.provider === 'hangseng' && r.date < hs[0].date).reduce((m, r) => r.date > m ? r.date : m, '');
+      const prev = new Map(oldRows.filter(r => r.provider === 'hangseng' && r.date === lastD).map(r => [r.fund, +r.bid]));
+      const same = hs.filter(r => prev.has(r.fund) && Math.abs(+r.bid - prev.get(r.fund)) < 1e-9).length;
+      if (prev.size && same >= hs.length * 0.9) { newDaily.splice(0, newDaily.length, ...newDaily.filter(r => !r.guessed)); console.log(`  ℹ 恒生網頁未見價格日期，而價格與 ${lastD} 相同，視為未有新價`); }
+      else console.log(`  ⚠ 恒生網頁未見價格日期，暫以 ${hs[0].date} 記錄`);
+    }
+    newDaily.forEach(r => delete r.guessed); }
   // 一次性清理（2026-12）：上一版把永明 A／B 類對調、把東亞行業計劃的基金配入東亞集成信託。
   // 這兩間的每日價都是最近幾日才開始有，全部刪除並忘記舊配對，重新抓取及配對
   const FIX_FLAG = 'data/daily_fix_v3.flag';
@@ -929,6 +946,15 @@ try { newDaily.push(...await scrapeOtherDaily()); } catch (e) { console.log('✘
     try { const nm = JSON.parse(fs.readFileSync('data/name_map.json', 'utf8')); redo.forEach(p => delete nm[p]); fs.writeFileSync('data/name_map.json', JSON.stringify(nm, null, 2) + '\n'); } catch (e) {}
     fs.writeFileSync(FIX_FLAG, 'v3 ' + new Date().toISOString() + '\n');
     console.log(`  ♻ 一次性清理：刪除永明／東亞／BCT800 的每日價 ${n0 - oldRows.length} 行並重新配對`);
+  }
+  // 一次性清理 v4：上一版把經濟日報「明智之選／易富之選」的價格當作 BCT 800 系列，刪除 BCT 800 及 BCT 積金之選的全部每日價
+  const FIX4 = 'data/daily_fix_v4.flag';
+  if (!fs.existsSync(FIX4)) {
+    const redo = new Set(['principal', 'bct']), n0 = oldRows.length;
+    oldRows = oldRows.filter(r => !redo.has(r.provider));
+    try { const nm = JSON.parse(fs.readFileSync('data/name_map.json', 'utf8')); redo.forEach(p => delete nm[p]); fs.writeFileSync('data/name_map.json', JSON.stringify(nm, null, 2) + '\n'); } catch (e) {}
+    fs.writeFileSync(FIX4, 'v4 ' + new Date().toISOString() + '\n');
+    if (n0 > oldRows.length) console.log(`  ♻ 一次性清理：刪除 BCT 800／BCT 積金之選的錯誤每日價 ${n0 - oldRows.length} 行`);
   }
   const key = r => r.provider + '|' + r.date + '|' + r.fund;
   const before = new Set(oldRows.map(key));

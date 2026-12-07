@@ -37,14 +37,19 @@ jobs:
           node radar.mjs poll
 
       - name: 儲存用戶設定（已加密）
+        # 讀訊息途中出錯都要提交已處理的紀錄，否則同一批訊息會被重複回覆
+        if: always()
         run: |
           if [ -n "$(git status --porcelain data)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data
             git commit -m "chore: 更新 Telegram 提醒設定"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do
+              if git pull --rebase && git push; then exit 0; fi
+              echo "推送失敗，$((i*15)) 秒後再試（第 $i 次）"; git rebase --abort 2>/dev/null; sleep $((i*15))
+            done
+            echo "✘ 三次推送都失敗"; exit 1
           else
             echo "沒有新訊息"
           fi

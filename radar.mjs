@@ -94,7 +94,8 @@ function loadFunds() {
     }
     // (3) 價格停滯：股票基金最近連續 8 個每日價完全相同
     if (!q.issue && isEquity(f.name) && dd.length >= QC.frozen && new Set(dd.slice(-QC.frozen).map(d => f.dailyPts.get(d))).size === 1) { q.issue = 'frozen'; q.detail = `最近 ${QC.frozen} 個每日價完全相同（${dd[dd.length - 1]}）`; }
-    return { key: f.key, base: baseKeyOf(f.provider, f.name), provider: f.provider, name: f.name, zh: zhMap.get(f.key) || '', month, lastD: dates[dates.length - 1], lastV: f.pts.get(dates[dates.length - 1]), q, hasDaily: f.dailyPts.size > 0 };
+    return { key: f.key, base: baseKeyOf(f.provider, f.name), provider: f.provider, name: f.name, zh: zhMap.get(f.key) || '', month, lastD: dates[dates.length - 1], lastV: f.pts.get(dates[dates.length - 1]), q, hasDaily: f.dailyPts.size > 0,
+      lastDaily: f.dailyPts.size ? [...f.dailyPts.keys()].sort().pop() : null, offYm: new Set([...f.official.keys()].map(d => d.slice(0, 7))) };
   });
   // 剔走已停止更新的舊基金（比同公司最新日期落後超過 75 日）
   const newest = {};
@@ -130,7 +131,12 @@ function buildRotation() {
     const rankAt = (k, strict) => eq.filter(f => !strict || !f.q.issue).map(f => ({ f, s: momAt(f, k) })).filter(x => x.s != null).sort((a, b) => b.s - a.s);
     // 最新可用月份：至少六成股票基金已有該月價格（積金局每月數據會遲兩三星期）
     let kNow = -1;
-    for (let k = yms.length - 1; k >= L; k--) { if (rankAt(k).length >= Math.max(3, Math.ceil(eq.length * 0.6))) { kNow = k; break; } }
+    // 月份要「完結」先可以出名單：同公司已有該月之後的價格（每日數據），或已有積金局該月官方價。
+    // 否則月初第一次運行時，最新價可能只係 11 月 27 日，會被當成 11 月底價提早發出，之後 30 日價格到咗名次可能已經唔同
+    const lastDayYm = ym => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).toISOString().slice(0, 10);
+    const newestAny = fs_.reduce((m, f) => f.lastD > m ? f.lastD : m, '');
+    const monthFinal = ym => newestAny > lastDayYm(ym) || eq.filter(f => f.offYm.has(ym)).length >= Math.ceil(eq.length * 0.6);
+    for (let k = yms.length - 1; k >= L; k--) { if (monthFinal(yms[k]) && rankAt(k).length >= Math.max(3, Math.ceil(eq.length * 0.6))) { kNow = k; break; } }
     if (kNow < 0) continue;
     const ranked = rankAt(kNow, true);
     const pickOf = list => list.slice(0, RULE.top).map(x => RULE.abs && x.s <= 0 ? null : x.f);
@@ -170,6 +176,7 @@ function buildRotation() {
     let changes = 0; for (let i = 1; i < hist.length; i++) changes += hist[i].picks.filter(x => !hist[i - 1].picks.includes(x)).length;
     out.providers[prov] = {
       label: provLabel(prov), asOfYm: yms[kNow], nEquity: eq.length,
+      lastDaily: fs_.map(f => f.lastDaily || '').sort().pop() || null, // 最新每日價日期（用來偵測每日數據來源停咗）
       // asOfDate＝名單所用價格的月底日期；lag＝比「上一個完整月份」落後幾多個月（0＝最新；只有每月數據的公司在月初會是 1）
       asOfDate: new Date(Date.UTC(+yms[kNow].slice(0, 4), +yms[kNow].slice(5, 7), 0)).toISOString().slice(0, 10), lag: yms.length - 1 - kNow,
       ranking: ranked.map((x, i) => ({ rank: i + 1, key: x.f.key, base: x.f.base, name: x.f.name, zh: x.f.zh, mom: +x.s.toFixed(5) })),
@@ -325,6 +332,15 @@ async function tg(method, body) {
 }
 // 回傳 'ok'｜'gone'（用戶已封鎖 bot 或帳戶不存在）｜'fail'（暫時性錯誤，下次運行再試）
 async function sendRaw(chatId, text) {
+  // Telegram 每則訊息上限 4096 字；太長（例如用戶多時的「用戶」名單）按行分開幾則發
+  if (text.length > 3900) {
+    const parts = []; let cur = '';
+    for (const line of text.split('\n')) { if (cur && cur.length + line.length + 1 > 3900) { parts.push(cur); cur = ''; } cur += (cur ? '\n' : '') + line.slice(0, 3900); }
+    if (cur) parts.push(cur);
+    let worst = 'ok';
+    for (const t of parts) { const s = await sendRaw(chatId, t); if (s === 'gone') return 'gone'; if (s === 'fail') worst = 'fail'; }
+    return worst;
+  }
   const r = await tg('sendMessage', { chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true });
   if (r.ok) return 'ok';
   console.log(`  ⚠ 發送失敗（${String(chatId).slice(0, 3)}…）：${r.description || ''}`);
@@ -361,15 +377,19 @@ function parseSettings(text, rot) {
     const m = part.match(/^eca=(\d{4})$/); if (m) { eca = +m[1]; continue; }
     const i = part.indexOf(':'); if (i < 1) continue;
     const prov = part.slice(0, i);
-    if (!/^[a-z]+$/.test(prov) || !rot.providers[prov]) return { error: `未能辨認強積金公司「${prov.slice(0, 20)}」，或該公司暫時未有足夠數據。` };
+    if (!/^[a-z]+$/.test(prov) || !rot.providers[prov]) return { error: `未能辨認強積金公司「${esc(prov.slice(0, 20))}」，或該公司暫時未有足夠數據。` };
     const funds = [];
     for (const kv of part.slice(i + 1).split(',')) {
       const mm = kv.trim().match(/^([a-z0-9_]{3,120})=(\d{1,3}(?:\.\d+)?)$/); if (!mm) continue;
       const key = mm[1], f = known.get(key);
       if (!key.startsWith(prov + '_')) continue;
       const name = f ? f.name : key.slice(prov.length + 1);
+      const dup = funds.find(x => x.key === key); // 同一隻基金重複出現：百分比相加，只留一行
+      if (dup) { dup.pct = Math.min(100, +(dup.pct + +mm[2]).toFixed(1)); continue; }
       funds.push({ key, base: f ? baseKeyOf(prov, f.name) : key, label: zh.get(key) || name, pct: Math.min(100, +mm[2]), eq: isEquity(name) });
     }
+    const tot = funds.reduce((s, x) => s + x.pct, 0);
+    if (tot > 100.5) return { error: `${provLabel(prov)} 的百分比合共 ${+tot.toFixed(1)}%，超過 100%。請到網頁修改持倉後再複製設定。` };
     if (funds.length) accounts.push({ provider: prov, funds: funds.slice(0, 20) });
   }
   if (!accounts.length) return { error: '設定碼內沒有可辨認的基金。請到網頁重新揀選基金後再複製。' };
@@ -494,8 +514,20 @@ async function sendAll(state, rot) {
           `你 ${year} 年未記錄用過僱員自選安排（每個曆年可把自己供款的部分一筆過轉往另一計劃一次）。`,
           '公司之間的差距有多少是運氣，數年數據分不清；過去領先不代表之後繼續領先，轉移期間資金亦會有一段時間不在市場內。是否轉移由你自行決定。', '',
           '已經轉了？回覆「已搬」，今年不再提示。', '', DISCLAIMER].join('\n');
-        if (await send(id, msg)) { u.lastWatch = new Date().toISOString(); sent++; }
+        // 暫時發送失敗唔記錄（之前會當成已發，結果 180 日內唔會再試）
+        const st = await sendRaw(id, msg);
+        if (st === 'gone') { delete state.users[id]; continue; }
+        if (st === 'ok') { u.lastWatch = new Date().toISOString(); sent++; }
       }
+    }
+  }
+  // (d) 數據來源健康檢查：有每日數據的公司超過 8 日冇新價（例如網頁格式改咗、抓取失敗），每日最多通知管理員一次
+  //     （今次永明就係日期格式改咗，抓取靜靜失敗咗都冇人知）
+  if (ADMIN && state.healthSent !== hkDate()) {
+    const bad = Object.values(rot.providers).filter(v => v.lastDaily && (Date.parse(hkDate()) - Date.parse(v.lastDaily)) / 86400000 > 8);
+    if (bad.length) {
+      const st = await sendRaw(ADMIN, `⚙️ <b>數據來源提示（只發給管理員）</b>\n以下公司的每日價格已超過 8 日沒有更新，可能是來源網頁改版或抓取失敗，請查看 Actions 記錄：\n${bad.map(v => `• ${esc(v.label)}：最新每日價 ${v.lastDaily}`).join('\n')}`);
+      if (st === 'ok') state.healthSent = hkDate();
     }
   }
   console.log(`  ✔ 已發出 ${sent} 則提醒`);
@@ -517,9 +549,14 @@ if (CMD === 'build') {
   try { state = loadSubs(); } catch (e) { console.log('✘ 無法解密 data/subscribers.enc（SUBS_KEY 與之前不同？）。為免覆蓋原有資料，今次不作任何改動。'); process.exit(1); }
   const before = JSON.stringify(state);
   console.log(CMD === 'poll' ? '▶ 讀取 Telegram 訊息' : '▶ 發出個人化提醒');
-  await poll(state, rot); // send 之前亦先處理未讀訊息（例如「停止」）
-  if (CMD === 'send') await sendAll(state, rot);
+  // 中途出錯都要先儲存已發送的紀錄，否則下次運行會把同一批訊息／名單再發一次
+  let crashed = null;
+  try {
+    await poll(state, rot); // send 之前亦先處理未讀訊息（例如「停止」）
+    if (CMD === 'send') await sendAll(state, rot);
+  } catch (e) { crashed = e; console.log('✘ 發送途中出錯（已發送的紀錄仍會儲存）：' + (e.stack || e.message)); }
   if (JSON.stringify(state) !== before) saveSubs(state);
+  if (crashed) process.exit(1);
   // 把 bot 的用戶名寫入公開檔，讓網頁顯示「打開 Telegram」連結（只在未有時查詢一次）
   if (!readJson('bot.json')?.username) { const me = await tg('getMe', {}); if (me.ok && me.result?.username) writeJson('bot.json', { username: me.result.username }); }
 } else { console.log('用法：node radar.mjs build | poll | send'); process.exit(1); }

@@ -2055,7 +2055,9 @@ let ROT = null, BOT = null, ETF_ALERTS = null; // data/rotation.json、data/bot.
 const ROT_TOP = () => ROT?.rule?.top || 2;
 const ROT_BUF = () => ROT?.rule?.buf || ROT_TOP(); // 緩衝：已持有的基金跌出頭 buf 名才換
 const stripClass = name => String(name).replace(/\s*[-–—]\s*class\s*[a-z0-9]{1,2}\s*$/i, '').trim();
-const fundByKey = k => FUNDS.find(f => f.key === k || (f.aliasKeys || []).includes(k));
+// 基金改名（radar.mjs 已接駁）：舊 key → 新 key，舊名稱停止更新後持倉仍然找得到
+const rotAlias = k => { for (const v of Object.values(ROT?.providers || {})) if (v.aliases?.[k]) return v.aliases[k]; return null; };
+const fundByKey = k => FUNDS.find(f => f.key === k || (f.aliasKeys || []).includes(k)) || (a => a ? FUNDS.find(f => f.key === a) : undefined)(rotAlias(k));
 const baseOfKey = k => { const f = fundByKey(k); return f ? keyOf(f.provider, stripClass(f.name)) : k; };
 const fundLabel = k => { const f = fundByKey(k); return f ? (f.zh || f.name) : k; };
 const ymLabel = ym => ym ? `${ym.slice(0, 4)} 年 ${+ym.slice(5, 7)} 月` : '';
@@ -2161,9 +2163,10 @@ function accountSignals(acc, prov) {
   const excl = prov.quality?.excluded || [];
   const held = acc.funds.map(h => {
     const base = baseOfKey(h.key), f = fundByKey(h.key);
-    const r = rk.find(x => x.key === h.key) || rk.find(x => x.base === base) || (f ? rk.find(x => (f.aliasKeys || []).includes(x.key)) : null);
+    const r = rk.find(x => x.key === h.key) || rk.find(x => x.base === base) || (f ? rk.find(x => (f.aliasKeys || []).includes(x.key)) : null) || rk.find(x => (x.aliases || []).includes(h.key));
     const isCash = prov.cash && (prov.cash.key === h.key || prov.cash.base === base);
-    return { ...h, base, r, isCash, f };
+    const ended = !r && (prov.ended || []).find(x => x.key === h.key || x.base === base);
+    return { ...h, base, r, isCash, f, ended };
   });
   const heldBases = new Set(held.map(h => h.r ? h.r.base : h.base));
   // 空出的名額（與 radar.mjs 相同）：仍可保留的持倉佔去名額，其餘由頭 top 名之中未持有的基金補上
@@ -2183,7 +2186,8 @@ function accountSignals(acc, prov) {
       else if (h.r.rank <= top) set('ranked', 'ok', `在頭 ${top} 名內，不用轉換`, `${at}：在頭 ${top} 名之內，不用轉換。`);
       else if (h.r.rank <= buf) set('ranked', 'yellow', `仍在頭 ${buf} 名內，暫時不用轉換`, `${at}：已跌出頭 ${top} 名，但仍在頭 ${buf} 名之內，暫時不用轉換。`);
       else set('ranked', 'red', `已跌出頭 ${buf} 名 → ${dest}`, `${at}：已跌出頭 ${buf} 名，${dest}。`);
-    } else if (excl.some(x => x.key === h.key || x.base === h.base)) set('excluded', 'yellow', '價格待核實', '：價格數據未通過核對，本月暫不納入排名，待數據核實後再看。');
+    } else if (h.ended) set('ended', 'yellow', '已停止更新', `：自 ${fmtDate(h.ended.lastD)} 起已沒有新價格，亦已不在積金局最新名單，可能已終止、合併或改名。請向受託人查詢，並按「修改持倉」更新。`);
+    else if (excl.some(x => x.key === h.key || x.base === h.base)) set('excluded', 'yellow', '價格待核實', '：價格數據未通過核對，本月暫不納入排名，待數據核實後再看。');
     else if (h.isCash) set('cash', 'info', '', allCash ? '：按規則現時正是持有保守基金。' : `：按規則現時持有的是股票基金（${picks.filter(Boolean).map(rotName).join('、')}）。`);
     else if (h.f && h.f.cat === '股票') set('nodata', 'info', '', '：價格數據不足（需要最近 6 個月的月底價齊備），本月暫未納入排名。');
     else set('other', 'info', '', '：不屬股票基金，不參與強弱排名。');
@@ -2235,7 +2239,7 @@ function provCard(provider, acc) {
   }).join('');
   // 不在排名表內的持倉：一行過
   const grp = k => (sig ? sig.held : []).filter(h => h.kind === k).map(h => `${esc(fundLabel(h.key))}${h.pct ? ' ' + h.pct + '%' : ''}`);
-  const others = [['other', '不參與排名'], ['cash', '保守基金'], ['excluded', '價格待核實'], ['nodata', '數據不足，暫不排名']].map(([k, l]) => { const g = grp(k); return g.length ? `<div class="rk-other"><span>${l}</span>${g.join('、')}</div>` : ''; }).join('');
+  const others = [['ended', '⚠️ 已停止更新'], ['other', '不參與排名'], ['cash', '保守基金'], ['excluded', '價格待核實'], ['nodata', '數據不足，暫不排名']].map(([k, l]) => { const g = grp(k); return g.length ? `<div class="rk-other"><span>${l}</span>${g.join('、')}</div>` : ''; }).join('');
   // 過往紀錄：按「持有的月份」分年顯示；每年列出輪動及平均持有的全年回報、有幾多個月要轉換
   const H = prov.history || [], ymNext = ym => { let y = +ym.slice(0, 4), m = +ym.slice(5, 7) + 1; if (m > 12) { m = 1; y++; } return y + '-' + String(m).padStart(2, '0'); };
   const byYear = new Map();
@@ -2473,6 +2477,9 @@ function renderMyLists() {
   const mine = cleanAccounts(), bar = document.getElementById('myBar'), banner = document.getElementById('pfBanner'), lists = document.getElementById('myLists'), acts = document.getElementById('pfActions');
   const provs = Object.keys(ROT?.providers || {});
   banner.innerHTML = ''; acts.style.display = mine.length ? '' : 'none';
+  // 持倉中有基金已完全從數據消失（停止更新超過 100 日）：之前會靜靜地不再顯示，現在提示用戶
+  const gone = accounts.flatMap(a => (a.funds || []).filter(h => h.key && !fundByKey(h.key)).map(h => { const s = STALE_FUNDS.find(f => f.key === h.key || (f.aliasKeys || []).includes(h.key)); return s ? `${esc(s.zh || s.name)}（最後價格 ${fmtDate(s.lastD)}）` : null; })).filter(Boolean);
+  if (gone.length) banner.innerHTML = `<div class="my-verdict yellow">⚠️ 你持倉中的 ${gone.join('、')} 已停止更新（可能已終止、合併或改名），不再計入訊號。請向受託人查詢，並按「修改持倉」更新。</div>`;
   if (!provs.length) { bar.innerHTML = ''; lists.innerHTML = '<div class="banner empty">尚未有每月強弱名單數據。請到 GitHub Actions 運行一次「更新強積金價格與長線趨勢提醒」。</div>'; return; }
   if (mine.length) {
     bar.innerHTML = `<div class="my-bar"><span class="hint">持倉只存於這部裝置的瀏覽器</span><button class="btn-action" id="btnEdit">✏️ 修改持倉</button></div>`;

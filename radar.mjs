@@ -43,8 +43,58 @@ const keyOf = (provider, name) => `${provider}_${String(name).toLowerCase().repl
 // 同一基金的不同收費類別（Class A／B／D／I／N／T）視為同一隻
 const stripClass = name => String(name).replace(/\s*[-–—]\s*class\s*[a-z0-9]{1,2}\s*$/i, '').trim();
 const baseKeyOf = (provider, name) => keyOf(provider, stripClass(name));
-const isEquity = name => /equity|index|north america|europe|asia|chinese|china|hang seng|healthcare|tech|japan|pacific|us |u\.s\.|global|korea|taiwan/i.test(name)
-  && !/bond|conservative|guaranteed|balanced|stable|growth|age 65|core|retirement|money market|interest|capital preservation/i.test(name);
+// 基金類別：與網頁 index.html 完全相同的規則（FUND_INFO → 英文關鍵字 → 積金局官方中文名），確保網頁與 bot 的「股票基金」一致
+// （舊版 bot 用另一套規則，友邦美洲基金、全球基金、富達及東亞的香港追蹤指數基金等股票基金被漏出排名）
+const FUND_INFO = [
+  [/age\s*65/i, '65歲後基金', '混合資產'],
+  [/core\s*accumulation/i, '核心累積基金', '混合資產'],
+  [/retirement\s*income/i, '環球退休入息基金', '混合資產'],
+  [/healthcare|health\s*care/i, '康健護理基金', '股票'],
+  [/north\s*america/i, '北美股票基金', '股票'],
+  [/united\s*states|u\.s\.|\bus\s+equity/i, '美國股票基金', '股票'],
+  [/korea/i, '韓國股票基金', '股票'],
+  [/taiwan/i, '台灣股票基金', '股票'],
+  [/technology|\btech\b/i, '科技股票基金', '股票'],
+  [/asian\s*bond|asia\s*bond/i, '亞洲債券基金', '債券'],
+  [/world\s*equity/i, '環球股票基金', '股票'],
+  [/europe/i, '歐洲股票基金', '股票'],
+  [/asia\s*pacific|asian\s*equity/i, '亞太/亞洲股票基金', '股票'],
+  [/japan/i, '日本股票基金', '股票'],
+  [/china\s*enterprises|h-?share/i, '恒生中國企業指數基金', '股票'],
+  [/hang\s*seng\s*index/i, '恒生指數基金', '股票'],
+  [/hong\s*kong\s*(and|&)\s*chin(ese|a)/i, '香港及中國股票基金', '股票'],
+  [/hong\s*kong\s*equity/i, '香港股票基金', '股票'],
+  [/chinese\s*equity|china\s*equity/i, '中國股票基金', '股票'],
+  [/global\s*equity|international\s*equity/i, '環球/國際股票基金', '股票'],
+  [/global\s*bond|international\s*bond/i, '環球債券基金', '債券'],
+  [/rmb\s*bond/i, '人民幣債券基金', '債券'],
+  [/conservative/i, '強積金保守基金', '保守'],
+  [/guaranteed/i, '保證基金', '保證'],
+  [/growth/i, '增長基金', '混合資產'],
+  [/balanced/i, '平衡基金', '混合資產'],
+  [/stable/i, '穩定基金', '混合資產'],
+  // 以下為補充規則（中文名留空 → 顯示積金局官方中文名稱）
+  [/money\s*market|savings\s*fund|rmb\s*(and|&)\s*hkd/i, '', '保守'],
+  [/mixed\s*asset|saveeasy|retireeasy|smart\s*retirement|\b20[2-6]\d\s*retirement|\b20[2-6]\d\s*fund/i, '', '混合資產'],
+  [/aggressive|long\s*term\s*accumulation|manager'?s\s*choice|asset\s*allocation|global\s*diversification|portfolio/i, '', '混合資產'],
+  [/\b(american|eurasia|world|green)\s*fund|\bsar\s*fund|tracker|china\s*value/i, '', '股票'],
+];
+function catFromZh(zh) {
+  if (/貨幣市場|儲蓄基金|保守/.test(zh)) return '保守';
+  if (/保證|保本/.test(zh)) return '保證';
+  if (/債券/.test(zh)) return '債券';
+  if (/混合|均衡|平衡|增長|平穩|穩定|組合|退休|儲蓄易|資產配置|分散/.test(zh)) return '混合資產';
+  if (/股票|指數|追蹤/.test(zh)) return '股票';
+  return null;
+}
+const catOf = (name, zh = '') => {
+  const f = FUND_INFO.find(([re]) => re.test(name));
+  if (f) return f[2];
+  if (/equity|index|tech|korea|taiwan/i.test(name) && !/bond|balanced|stable|growth/i.test(name)) return '股票';
+  if (/bond|income/i.test(name)) return '債券';
+  return (zh && catFromZh(zh)) || '其他';
+};
+const isEquity = (name, zh = '') => catOf(name, zh) === '股票';
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 const hkNow = () => new Date(Date.now() + 8 * 3600e3);
 const hkDate = () => hkNow().toISOString().slice(0, 10);
@@ -58,6 +108,59 @@ const ymLabel = ym => `${ym.slice(0, 4)} 年 ${+ym.slice(5, 7)} 月`;
 // =====================================================================
 // 數據核對的門檻
 const QC = { tol: 0.005, jump: 0.20, frozen: 8, monthEndDays: 6 };
+const lastDayOf = ym => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).toISOString().slice(0, 10);
+const DAYS = (a, b) => (Date.parse(b) - Date.parse(a)) / 86400000;
+// 月底價：必須是該月最後 6 日之內的價格（每日數據中途斷了的月份，不會拿月中價當月底價）
+function monthOf(pts) {
+  const month = new Map();
+  [...pts.keys()].sort().forEach(d => { const ym = d.slice(0, 7); if (DAYS(d, lastDayOf(ym)) <= QC.monthEndDays) month.set(ym, pts.get(d)); });
+  return month;
+}
+// ---- 基金改名接駁 ----
+// 積金局改名後，舊名稱停止、新名稱開始：如不接駁，新名稱要等 6 個月才再有排名，用戶以舊名登記的持倉亦會失效。
+// (a) 交接：舊名最後一個價之後新名才開始，價格銜接（7 日內相差 ≤0.5%；或 45 日內相差 ≤10% 而且英文名相似）
+// (b) 重疊：舊名仍有每日價（每日來源名稱未變），新名的積金局官方價與舊名同日價格相同（≤0.3%），而舊名已不在積金局名單
+const enToks = n => new Set(stripClass(n).toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z0-9]+/).filter(t => t && !/^(fund|funds|mpf|the|and|of|scheme|portfolio)$/.test(t)));
+const enSim = (a, b) => { const A = enToks(a), B = enToks(b), i = [...A].filter(x => B.has(x)).length; return i / (new Set([...A, ...B]).size || 1); };
+const clsOf = n => (String(n).match(/\bclass\s*([a-z0-9]{1,2})\s*$/i) || [])[1]?.toUpperCase() || '';
+function linkRenames(funds) {
+  const links = [];
+  for (const prov of new Set(funds.map(f => f.provider))) {
+    const pf = funds.filter(f => f.provider === prov);
+    const pFirst = pf.reduce((m, f) => !m || f.firstD < m ? f.firstD : m, '');
+    for (const n of pf.filter(f => DAYS(pFirst, f.firstD) > 180).sort((a, b) => a.firstD < b.firstD ? -1 : 1)) {
+      if (n.mergedInto) continue;
+      let best = null;
+      for (const o of pf) {
+        if (o === n || o.mergedInto || o.firstD >= n.firstD || catOf(o.name, o.zh) !== catOf(n.name, n.zh)) continue;
+        const co = clsOf(o.name), cn = clsOf(n.name); if (co && cn && co !== cn) continue;
+        let score = null;
+        if (o.lastD < n.firstD) {
+          const gap = DAYS(o.lastD, n.firstD), r = Math.abs(Math.log(n.firstV / o.lastV)), sm = enSim(o.name, n.name);
+          if (gap <= 7 && r <= 0.005) score = 10 - r * 100;
+          else if (gap <= 45 && r <= 0.10 && sm >= 0.5) score = 5 + sm - r * 10;
+        } else {
+          const ov = [...n.official.keys()].filter(d => o.pts.has(d));
+          if (ov.length && ov.every(d => !o.official.has(d) && Math.abs(n.official.get(d) / o.pts.get(d) - 1) <= 0.003)) score = 8 + ov.length;
+        }
+        if (score != null && (!best || score > best.score)) best = { o, score };
+      }
+      if (!best) continue;
+      const o = best.o;
+      o.pts.forEach((v, d) => { if (!n.pts.has(d)) n.pts.set(d, v); });
+      o.official.forEach((v, d) => { if (!n.official.has(d)) n.official.set(d, v); });
+      const ds = [...n.pts.keys()].sort();
+      Object.assign(n, { month: monthOf(n.pts), firstD: ds[0], firstV: n.pts.get(ds[0]), lastD: ds[ds.length - 1], lastV: n.pts.get(ds[ds.length - 1]),
+        offYm: new Set([...n.official.keys()].map(d => d.slice(0, 7))), hasDaily: n.hasDaily || o.hasDaily,
+        lastDaily: [n.lastDaily, o.lastDaily].filter(Boolean).sort().pop() || null,
+        aliases: [...(n.aliases || []), o.key, ...(o.aliases || [])], renamedFrom: o.zh || o.name,
+        q: n.q.issue ? n.q : o.q.issue ? o.q : (n.q.checked ? n.q : o.q) });
+      o.mergedInto = n.key;
+      links.push(`${provLabel(prov)}：${o.zh || o.name} → ${n.zh || n.name}`);
+    }
+  }
+  return links;
+}
 function loadFunds() {
   const zhMap = new Map();
   Object.entries(readJson('fund_names.json', {}) || {}).forEach(([prov, m]) => Object.entries(m || {}).forEach(([en, zh]) => zhMap.set(keyOf(prov, en), zh)));
@@ -73,12 +176,10 @@ function loadFunds() {
   };
   readCsv('monthly.csv').forEach(r => add(r.provider, r.fund, r.date, +r.price, false));
   readCsv('daily.csv').forEach(r => add(r.provider, r.fund, r.date, +r.bid, true));
-  const lastDayOf = ym => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).toISOString().slice(0, 10);
   const funds = [...map.values()].map(f => {
     const dates = [...f.pts.keys()].sort();
     // 月底價：必須是該月最後 6 日之內的價格。每日數據中途斷了的月份，不會拿月中價當月底價
-    const month = new Map();
-    dates.forEach(d => { const ym = d.slice(0, 7); if ((Date.parse(lastDayOf(ym)) - Date.parse(d)) / 86400000 <= QC.monthEndDays) month.set(ym, f.pts.get(d)); });
+    const month = monthOf(f.pts);
     // ---- 數據核對 ----
     const q = { checked: 0, maxDiff: 0, issue: null, detail: '' };
     // (1) 每日價 對 積金局官方月底價（同一日）：最近 6 個有得比較的月份
@@ -93,14 +194,19 @@ function loadFunds() {
       if (Math.abs(r) > QC.jump && (Date.parse(dd[i]) - Date.parse(dd[i - 1])) / 86400000 <= 4) { q.issue = 'jump'; q.detail = `${dd[i]} 單日變動 ${(r * 100).toFixed(1)}%`; }
     }
     // (3) 價格停滯：股票基金最近連續 8 個每日價完全相同
-    if (!q.issue && isEquity(f.name) && dd.length >= QC.frozen && new Set(dd.slice(-QC.frozen).map(d => f.dailyPts.get(d))).size === 1) { q.issue = 'frozen'; q.detail = `最近 ${QC.frozen} 個每日價完全相同（${dd[dd.length - 1]}）`; }
-    return { key: f.key, base: baseKeyOf(f.provider, f.name), provider: f.provider, name: f.name, zh: zhMap.get(f.key) || '', month, lastD: dates[dates.length - 1], lastV: f.pts.get(dates[dates.length - 1]), q, hasDaily: f.dailyPts.size > 0,
+    if (!q.issue && isEquity(f.name, zhMap.get(f.key)) && dd.length >= QC.frozen && new Set(dd.slice(-QC.frozen).map(d => f.dailyPts.get(d))).size === 1) { q.issue = 'frozen'; q.detail = `最近 ${QC.frozen} 個每日價完全相同（${dd[dd.length - 1]}）`; }
+    return { key: f.key, base: baseKeyOf(f.provider, f.name), provider: f.provider, name: f.name, zh: zhMap.get(f.key) || '', month,
+      pts: f.pts, official: f.official, firstD: dates[0], firstV: f.pts.get(dates[0]), lastD: dates[dates.length - 1], lastV: f.pts.get(dates[dates.length - 1]), q, hasDaily: f.dailyPts.size > 0,
       lastDaily: f.dailyPts.size ? [...f.dailyPts.keys()].sort().pop() : null, offYm: new Set([...f.official.keys()].map(d => d.slice(0, 7))) };
   });
-  // 剔走已停止更新的舊基金（比同公司最新日期落後超過 75 日）
+  const links = linkRenames(funds);
+  links.forEach(l => console.log(`    ↪ 基金改名接駁｜${l}`));
+  const all = funds.filter(f => !f.mergedInto);
+  // 已停止更新的舊基金（比同公司最新日期落後超過 75 日）標記為 stale：不參與排名，但保留作「已停止」提示
   const newest = {};
-  funds.forEach(f => { if (!newest[f.provider] || f.lastD > newest[f.provider]) newest[f.provider] = f.lastD; });
-  return funds.filter(f => (Date.parse(newest[f.provider]) - Date.parse(f.lastD)) / 86400000 <= 75);
+  all.forEach(f => { if (!newest[f.provider] || f.lastD > newest[f.provider]) newest[f.provider] = f.lastD; });
+  all.forEach(f => { f.stale = DAYS(f.lastD, newest[f.provider]) > 75; });
+  return all;
 }
 function statM(rets) {
   let eq = 1, peak = 1, mdd = 0;
@@ -115,10 +221,10 @@ function buildRotation() {
   const curYm = hkDate().slice(0, 7);
   const out = { updated: new Date().toISOString(), rule: RULE, providers: {} };
   for (const prov of [...new Set(funds.map(f => f.provider))]) {
-    const fs_ = funds.filter(f => f.provider === prov);
+    const allP = funds.filter(f => f.provider === prov), fs_ = allP.filter(f => !f.stale);
     // 同一基金多個類別只取一個參與排名（優先 A／D／N 類）
     const seen = new Set();
-    const eq = fs_.filter(f => isEquity(f.name)).sort((a, b) => a.name < b.name ? -1 : 1).filter(f => !seen.has(f.base) && seen.add(f.base));
+    const eq = fs_.filter(f => isEquity(f.name, f.zh)).sort((a, b) => a.name < b.name ? -1 : 1).filter(f => !seen.has(f.base) && seen.add(f.base));
     const cash = fs_.find(f => /conservative/i.test(f.name)) || null;
     const caf = fs_.find(f => /core accumulation/i.test(f.name)) || null;
     const allYm = [...new Set(fs_.flatMap(f => [...f.month.keys()]))].sort();
@@ -179,7 +285,12 @@ function buildRotation() {
       lastDaily: fs_.map(f => f.lastDaily || '').sort().pop() || null, // 最新每日價日期（用來偵測每日數據來源停咗）
       // asOfDate＝名單所用價格的月底日期；lag＝比「上一個完整月份」落後幾多個月（0＝最新；只有每月數據的公司在月初會是 1）
       asOfDate: new Date(Date.UTC(+yms[kNow].slice(0, 4), +yms[kNow].slice(5, 7), 0)).toISOString().slice(0, 10), lag: yms.length - 1 - kNow,
-      ranking: ranked.map((x, i) => ({ rank: i + 1, key: x.f.key, base: x.f.base, name: x.f.name, zh: x.f.zh, mom: +x.s.toFixed(5) })),
+      ranking: ranked.map((x, i) => ({ rank: i + 1, key: x.f.key, base: x.f.base, name: x.f.name, zh: x.f.zh, mom: +x.s.toFixed(5), ...(x.f.aliases ? { aliases: x.f.aliases } : {}) })),
+      // 改名接駁：舊 key → 新 key（用戶以舊名登記的持倉自動跟隨）
+      aliases: Object.fromEntries(fs_.flatMap(f => (f.aliases || []).map(a => [a, f.key]))),
+      // 已停止的基金：已不在積金局最新一期名單，而且超過 20 日沒有新價格（多數已終止或合併）；保留 2 年
+      ended: (() => { const lo = allP.flatMap(f => [...f.offYm]).sort().pop(), nw = allP.reduce((m, f) => f.lastD > m ? f.lastD : m, '');
+        return allP.filter(f => lo && !f.offYm.has(lo) && DAYS(f.lastD, nw) > 20 && DAYS(f.lastD, nw) <= 730).map(f => ({ key: f.key, base: f.base, name: f.name, zh: f.zh, lastD: f.lastD })); })(),
       picks: picks.map(fundRef), model: model.map(fundRef), cash: fundRef(cash), caf: fundRef(caf),
       // 數據核對結果：checked＝有幾多隻股票基金的每日價已與積金局官方月底價核對；maxDiff＝最大相差；excluded＝未通過而暫不納入排名的基金
       quality: { daily: eq.some(f => f.hasDaily), checked: eq.filter(f => f.q.checked && !f.q.issue).length, total: eq.length, maxDiff: +Math.max(0, ...eq.filter(f => !f.q.issue).map(f => f.q.maxDiff)).toFixed(5),
@@ -252,9 +363,10 @@ function accountSignals(acc, prov) {
   const cashName = prov.cash ? nm(prov.cash) : '保守基金';
   const allCash = picks.every(x => !x);
   const held = (acc.funds || []).map(h => {
-    const r = rk.find(x => x.key === h.key) || rk.find(x => x.base === h.base);
+    const r = rk.find(x => x.key === h.key) || rk.find(x => x.base === h.base) || rk.find(x => (x.aliases || []).includes(h.key));
     const isCash = prov.cash && (prov.cash.key === h.key || prov.cash.base === h.base);
-    return { ...h, r, isCash };
+    const ended = !r && (prov.ended || []).find(x => x.key === h.key || x.base === h.base);
+    return { ...h, r, isCash, ended };
   });
   const heldBases = new Set(held.map(h => h.r ? h.r.base : h.base));
   // 空出的名額：最多持有 top 隻；仍可保留的持倉（頭 buf 名內而且升幅為正）佔去名額，其餘名額由頭 top 名之中未持有的基金補上
@@ -273,6 +385,8 @@ function accountSignals(acc, prov) {
       else if (h.r.rank <= top) lines.push(`✅ ${label}${at}：在頭 ${top} 名之內，不用轉換。`);
       else if (h.r.rank <= buf) { lines.push(`🟡 ${label}${at}：已跌出頭 ${top} 名，但仍在頭 ${buf} 名之內，暫時不用轉換。`); up('yellow'); }
       else { lines.push(`🔴 ${label}${at}：已跌出頭 ${buf} 名，${dest}。`); up('red'); }
+    } else if (h.ended) {
+      lines.push(`⚠️ ${label}：自 ${h.ended.lastD} 起已沒有新價格，亦已不在積金局最新名單，可能已終止、合併或改名。請向受託人查詢，並到網頁更新持倉後再把設定貼給我。`); up('yellow');
     } else if ((prov.quality?.excluded || []).some(x => x.key === h.key || x.base === h.base)) {
       lines.push(`⚠️ ${label}：價格數據未通過核對，本月暫不納入排名，待數據核實後再看。`); up('yellow');
     } else if (h.isCash) {
@@ -386,7 +500,7 @@ function parseSettings(text, rot) {
       const name = f ? f.name : key.slice(prov.length + 1);
       const dup = funds.find(x => x.key === key); // 同一隻基金重複出現：百分比相加，只留一行
       if (dup) { dup.pct = Math.min(100, +(dup.pct + +mm[2]).toFixed(1)); continue; }
-      funds.push({ key, base: f ? baseKeyOf(prov, f.name) : key, label: zh.get(key) || name, pct: Math.min(100, +mm[2]), eq: isEquity(name) });
+      funds.push({ key, base: f ? baseKeyOf(prov, f.name) : key, label: zh.get(key) || name, pct: Math.min(100, +mm[2]), eq: isEquity(name, zh.get(key)) });
     }
     const tot = funds.reduce((s, x) => s + x.pct, 0);
     if (tot > 100.5) return { error: `${provLabel(prov)} 的百分比合共 ${+tot.toFixed(1)}%，超過 100%。請到網頁修改持倉後再複製設定。` };

@@ -2064,7 +2064,22 @@ const baseOfKey = k => { const f = fundByKey(k); return f ? keyOf(f.provider, st
 const fundLabel = k => { const f = fundByKey(k); return f ? (f.zh || f.name) : k; };
 const ymLabel = ym => ym ? `${ym.slice(0, 4)} 年 ${+ym.slice(5, 7)} 月` : '';
 // 排名內的基金名稱：同一基金的不同收費類別只計一次，所以不顯示「（A類）」等字眼
-const rotName = x => { if (!x) return ''; const f = fundByKey(x.key); return (f ? (f.zh || stripClass(f.name)) : (x.zh || stripClass(x.name))).replace(/（[A-Za-z0-9]{1,2}類）$/, ''); };
+const rotName = x => { if (!x) return ''; const f = fundByKey(x.key); return stripZhClass(f ? (f.zh || stripClass(f.name)) : (x.zh || stripClass(x.name))); };
+// 中文名尾的類別字眼：「（A類）」「 - A類」「－T類單位」等寫法都要認得（海通的 A 類／T 類）
+function stripZhClass(s) { return String(s).replace(/\s*(?:[-–—－]\s*|[（(]\s*)[A-Za-z0-9]{1,2}\s*類(?:單位|別)?\s*[）)]?\s*$/, '').trim(); }
+function classOfFund(f) {
+  if (!f) return '';
+  const m = String(f.name || '').match(/\bclass\s*([a-z0-9]{1,2})\s*(?:units?)?\s*$/i) || String(f.zh || '').match(/([A-Za-z0-9]{1,2})\s*類(?:單位|別)?\s*[）)]?\s*$/);
+  return m ? m[1].toUpperCase() : '';
+}
+// 同一隻基金的多個類別（例如 A 類 50% ＋ T 類 50%）在排名表只佔一行：百分比相加，並逐個類別列出，不可以互相覆蓋
+function heldText(hs) {
+  if (!hs || !hs.length) return '';
+  const part = q => `${classOfFund(q.f) ? classOfFund(q.f) + '類' : fundLabel(q.key)}${q.pct ? ' ' + q.pct + '%' : ''}`;
+  if (hs.length === 1) { const c = classOfFund(hs[0].f); return `持有${c ? ' ' + c + '類' : ''}${hs[0].pct ? ' ' + hs[0].pct + '%' : ''}`; }
+  const tot = +hs.reduce((s, q) => s + (+q.pct || 0), 0).toFixed(1);
+  return `持有${tot ? ' ' + tot + '%' : ''}（${hs.map(part).join('＋')}）`;
+}
 // 同一戶口內同一隻基金只留一行（重複的百分比相加）；已不存在的基金（已停止更新／改名）略過
 const mergeFunds = funds => {
   const m = new Map();
@@ -2228,14 +2243,15 @@ function provCard(provider, acc) {
   else verdict = ['ok', '✅ <b>本月不用轉換。</b>'];
   const badge = { red: '<span class="my-badge red">有轉換訊號</span>', yellow: '<span class="my-badge yellow">留意</span>', ok: '<span class="my-badge ok">不用轉換</span>', stale: '<span class="my-badge yellow">數據滯後</span>', none: '' }[level];
   // 完整排名表
-  const heldBy = new Map(); (sig ? sig.held : []).filter(h => h.r).forEach(h => heldBy.set(h.r.rank, h));
+  // 同一名次可以有多於一個持倉（同一基金的 A 類＋T 類）：全部保留，之前後一個會蓋過前一個
+  const heldBy = new Map(); (sig ? sig.held : []).filter(h => h.r).forEach(h => { if (!heldBy.has(h.r.rank)) heldBy.set(h.r.rank, []); heldBy.get(h.r.rank).push(h); });
   const rows = prov.ranking.map(x => {
-    const h = heldBy.get(x.rank), pick = x.rank <= top;
+    const hs = heldBy.get(x.rank) || [], h = hs[0], pick = x.rank <= top;
     const chip = pick ? (x.mom > 0 ? '<span class="rk-chip in">入選</span>' : '<span class="rk-chip neg">升幅為負</span>') : (x.rank <= ROT_BUF() && x.mom > 0 ? '<span class="rk-chip buf">已持有可留</span>' : '');
     const lv = h ? (stale ? 'info' : h.lv) : '';
     return `<div class="rk-row ${pick ? 'in' : ''} ${h ? 'held ' + lv : ''}">
       <span class="rk-n">${x.rank}</span>
-      <span class="rk-nm">${esc(rotName(x))}${chip}${h ? `<span class="rk-me">持有${h.pct ? ' ' + h.pct + '%' : ''}${stale || !h.short ? '' : ` · ${SIG_ICON[h.lv]} ${esc(h.short)}`}</span>` : ''}</span>
+      <span class="rk-nm">${esc(rotName(x))}${chip}${h ? `<span class="rk-me">${esc(heldText(hs))}${stale || !h.short ? '' : ` · ${SIG_ICON[h.lv]} ${esc(h.short)}`}</span>` : ''}</span>
       <span class="rk-etf">${(sh => sh ? `${esc(sh.symbol)}<small>${(sh.corr * 100).toFixed(0)}%</small>` : '')((fundByKey(x.key) || {}).shadow)}</span>
       <b class="rk-v ${clsPct(x.mom)}">${fmtPct1(x.mom)}</b></div>`;
   }).join('');
@@ -2291,14 +2307,15 @@ function etfState(sym) {
 }
 function etfBlock(provider, sig) {
   const prov = ROT.providers[provider];
-  const heldKeys = new Map((sig ? sig.held : []).map(h => [h.f ? h.f.key : h.key, h]));
+  // 按「不分類別」的基金歸類：同一基金的 A 類＋T 類合成一行，逐個類別列出
+  const heldKeys = new Map(); (sig ? sig.held : []).forEach(h => { if (!heldKeys.has(h.base)) heldKeys.set(h.base, []); heldKeys.get(h.base).push(h); });
   // 排名內的股票基金（按名次）＋ 你持有但不在排名內的基金
   const list = prov.ranking.map(x => fundByKey(x.key)).filter(Boolean);
-  (sig ? sig.held : []).forEach(h => { if (h.f && !list.includes(h.f)) list.push(h.f); });
+  (sig ? sig.held : []).forEach(h => { if (h.f && !list.some(f => baseOfKey(f.key) === h.base)) list.push(h.f); });
   const withEtf = list.filter(f => f.shadow && etfDaily(f.shadow.symbol)).length;
   const rows = list.map(f => {
-    const h = heldKeys.get(f.key), st = f.shadow ? etfState(f.shadow.symbol) : null, open = etfOpen[provider] === f.key;
-    const name = `${esc((f.zh || f.name).replace(/（[A-Za-z0-9]{1,2}類）$/, ''))}${h ? `<span class="my-held">持有${h.pct ? ' ' + h.pct + '%' : ''}</span>` : ''}`;
+    const hs = heldKeys.get(baseOfKey(f.key)), st = f.shadow ? etfState(f.shadow.symbol) : null, open = etfOpen[provider] === f.key;
+    const name = `${esc(stripZhClass(f.zh || stripClass(f.name)))}${hs ? `<span class="my-held">${esc(heldText(hs))}</span>` : ''}`;
     if (!st) return `<div class="ef-row none"><span class="ef-nm">${name}</span><span class="ef-none">沒有相似 ETF 可參考</span></div>`;
     const pos = st.above == null ? '' : `<span class="ef-chip ${st.above ? 'up' : 'dn'}">200天線${st.above ? '之上' : '之下'}</span>`;
     return `<button class="ef-row ${open ? 'open' : ''}" data-ef="${esc(provider)}|${f.key}">

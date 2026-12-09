@@ -8,1099 +8,1051 @@
   },
   {
     "provider": "manulife",
-    "source": "MPF香港股票基金",
-    "matched": "Manulife MPF Hong Kong Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF恒指 ESG 基金",
-    "matched": "Manulife MPF Hang Seng Index ESG Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF日本股票基金",
-    "matched": "Manulife MPF Japan Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF北美股票基金",
-    "matched": "Manulife MPF North American Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF亞太股票基金",
-    "matched": "Manulife MPF Pacific Asia Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF歐洲股票基金",
-    "matched": "Manulife MPF European Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF康健護理基金",
-    "matched": "Manulife MPF Healthcare Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF退休收益基金",
-    "matched": "Manulife MPF Retirement Income Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2025 退休基金",
-    "matched": "Manulife MPF 2025 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2030 退休基金",
-    "matched": "Manulife MPF 2030 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2035 退休基金",
-    "matched": "Manulife MPF 2035 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2040 退休基金",
-    "matched": "Manulife MPF 2040 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF 2045 退休基金",
-    "matched": "Manulife MPF 2045 Retirement Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF富達增長基金",
-    "matched": "Manulife MPF Fidelity Growth Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF富達平穩增長基金",
-    "matched": "Manulife MPF Fidelity Stable Growth Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF增長基金",
-    "matched": "Manulife MPF Growth Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
     "source": "MPF穩健基金",
     "matched": "Manulife MPF Stable Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF人民幣債券基金",
-    "matched": "Manulife MPF RMB Bond Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF香港債券基金",
-    "matched": "Manulife MPF Hong Kong Bond Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0001,
+    "gapDays": 3
   },
   {
     "provider": "manulife",
     "source": "MPF保守基金",
     "matched": "Manulife MPF Conservative Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0002,
+    "gapDays": 3
   },
   {
     "provider": "manulife",
-    "source": "MPF核心累積基金",
-    "matched": "Manulife MPF Core Accumulation Fund",
+    "source": "MPF人民幣債券基金",
+    "matched": "Manulife MPF RMB Bond Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9996,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF歐洲股票基金",
+    "matched": "Manulife MPF European Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9995,
+    "gapDays": 3
   },
   {
     "provider": "manulife",
     "source": "MPF 65歲後基金",
     "matched": "Manulife MPF Age 65 Plus Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9989,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF香港債券基金",
+    "matched": "Manulife MPF Hong Kong Bond Fund",
+    "sim": 1,
+    "priceRatio": 1.0015,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF富達平穩增長基金",
+    "matched": "Manulife MPF Fidelity Stable Growth Fund",
+    "sim": 1,
+    "priceRatio": 0.9983,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF退休收益基金",
+    "matched": "Manulife MPF Retirement Income Fund",
+    "sim": 1,
+    "priceRatio": 0.998,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF日本股票基金",
+    "matched": "Manulife MPF Japan Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9977,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2025 退休基金",
+    "matched": "Manulife MPF 2025 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 0.9977,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF香港股票基金",
+    "matched": "Manulife MPF Hong Kong Equity Fund",
+    "sim": 1,
+    "priceRatio": 1.0028,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF增長基金",
+    "matched": "Manulife MPF Growth Fund",
+    "sim": 1,
+    "priceRatio": 0.9966,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2030 退休基金",
+    "matched": "Manulife MPF 2030 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 0.9965,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF富達增長基金",
+    "matched": "Manulife MPF Fidelity Growth Fund",
+    "sim": 1,
+    "priceRatio": 0.9964,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2035 退休基金",
+    "matched": "Manulife MPF 2035 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 0.996,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2040 退休基金",
+    "matched": "Manulife MPF 2040 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 0.9956,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF 2045 退休基金",
+    "matched": "Manulife MPF 2045 Retirement Fund",
+    "sim": 1,
+    "priceRatio": 0.9956,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF康健護理基金",
+    "matched": "Manulife MPF Healthcare Fund",
+    "sim": 1,
+    "priceRatio": 0.9952,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF核心累積基金",
+    "matched": "Manulife MPF Core Accumulation Fund",
+    "sim": 1,
+    "priceRatio": 0.9952,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF恒指 ESG 基金",
+    "matched": "Manulife MPF Hang Seng Index ESG Fund",
+    "sim": 1,
+    "priceRatio": 1.0066,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF亞太股票基金",
+    "matched": "Manulife MPF Pacific Asia Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9916,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF北美股票基金",
+    "matched": "Manulife MPF North American Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9872,
+    "gapDays": 3
   },
   {
     "provider": "manulife",
     "source": "MPF可持續亞太債券基金",
     "matched": "Manulife MPF Sustainable Pacific Asia Bond Fund",
     "sim": 0.75,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF中華威力基金",
-    "matched": "Manulife MPF China Value Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF國際股票基金",
-    "matched": "Manulife MPF International Equity Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "manulife",
-    "source": "MPF智優裕退休基金",
-    "matched": "Manulife MPF 2020 Retirement Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0003,
+    "gapDays": 3
   },
   {
     "provider": "manulife",
     "source": "MPF國際債券基金",
     "matched": "Manulife MPF International Bond Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0015,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF智優裕退休基金",
+    "matched": "Manulife MPF 2020 Retirement Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9976,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF國際股票基金",
+    "matched": "Manulife MPF International Equity Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9908,
+    "gapDays": 3
+  },
+  {
+    "provider": "manulife",
+    "source": "MPF中華威力基金",
+    "matched": "Manulife MPF China Value Fund",
+    "sim": 0.5,
+    "priceRatio": 0.982,
+    "gapDays": 3
   },
   {
     "provider": "manulife",
     "source": "MPF進取基金",
     "matched": null,
-    "price": 28.661,
-    "date": "2026-12-04"
+    "price": 28.539,
+    "date": "2026-12-07"
   },
   {
     "provider": "hsbc",
     "source": "強積金保守基金",
     "matched": "MPF Conservative Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "保證基金",
-    "matched": "Guaranteed Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "核心累積基金",
-    "matched": "Core Accumulation Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "均衡基金",
-    "matched": "Balanced Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "增長基金",
-    "matched": "Growth Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "北美股票基金",
-    "matched": "North American Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "歐洲股票基金",
-    "matched": "European Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "亞太股票基金",
-    "matched": "Asia Pacific Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "65歲後基金",
-    "matched": "Age 65 Plus Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "平穩基金",
-    "matched": "Stable Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0001,
+    "gapDays": 3
   },
   {
     "provider": "hsbc",
     "source": "中國股票基金",
     "matched": "Chinese Equity Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0003,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "歐洲股票基金",
+    "matched": "European Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9995,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "平穩基金",
+    "matched": "Stable Fund",
+    "sim": 1,
+    "priceRatio": 0.9993,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "65歲後基金",
+    "matched": "Age 65 Plus Fund",
+    "sim": 1,
+    "priceRatio": 0.9987,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "保證基金",
+    "matched": "Guaranteed Fund",
+    "sim": 1,
+    "priceRatio": 0.9981,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "均衡基金",
+    "matched": "Balanced Fund",
+    "sim": 1,
+    "priceRatio": 0.9972,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "增長基金",
+    "matched": "Growth Fund",
+    "sim": 1,
+    "priceRatio": 0.9961,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "核心累積基金",
+    "matched": "Core Accumulation Fund",
+    "sim": 1,
+    "priceRatio": 0.9942,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "亞太股票基金",
+    "matched": "Asia Pacific Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9915,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "北美股票基金",
+    "matched": "North American Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9892,
+    "gapDays": 3
   },
   {
     "provider": "hsbc",
     "source": "恒指基金",
     "matched": "Hang Seng Index Tracking Fund",
     "sim": 0.75,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "智優逸北美股票追蹤指數基金",
-    "matched": "ValueChoice North America Equity Tracker Fund",
-    "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0035,
+    "gapDays": 3
   },
   {
     "provider": "hsbc",
     "source": "智優逸亞太股票追蹤指數基金",
     "matched": "ValueChoice Asia Pacific Equity Tracker Fund",
     "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9905,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "智優逸北美股票追蹤指數基金",
+    "matched": "ValueChoice North America Equity Tracker Fund",
+    "sim": 0.67,
+    "priceRatio": 0.9898,
+    "gapDays": 3
   },
   {
     "provider": "hsbc",
     "source": "智優逸歐洲股票追蹤指數基金",
     "matched": "ValueChoice Europe Equity Tracker Fund",
     "sim": 0.6,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "hsbc",
-    "source": "中港股票基金",
-    "matched": "Hong Kong and Chinese Equity Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9989,
+    "gapDays": 3
   },
   {
     "provider": "hsbc",
     "source": "環球債券基金",
     "matched": "Global Bond Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0014,
+    "gapDays": 3
   },
   {
     "provider": "hsbc",
     "source": "智優逸均衡基金",
     "matched": "ValueChoice Balanced Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9983,
+    "gapDays": 3
+  },
+  {
+    "provider": "hsbc",
+    "source": "中港股票基金",
+    "matched": "Hong Kong and Chinese Equity Fund",
+    "sim": 0.5,
+    "priceRatio": 1.002,
+    "gapDays": 3
   },
   {
     "provider": "hsbc",
     "source": "環球股票基金",
     "matched": "Global Equity Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9954,
+    "gapDays": 3
   },
   {
     "provider": "hsbc",
     "source": "恒生中國企業指數基金",
     "matched": "Hang Seng China Enterprises Index Tracking Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0048,
+    "gapDays": 3
   },
   {
     "provider": "hsbc",
     "source": "環球退休收益基金",
     "matched": null,
-    "price": 10.0145,
-    "date": "2026-12-04"
-  },
-  {
-    "provider": "sunlife",
-    "source": "永明強積金收益基金",
-    "matched": "Sun Life MPF Income Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "price": 10.0051,
+    "date": "2026-12-07"
   },
   {
     "provider": "sunlife",
     "source": "永明強積金歐洲股票基金",
     "matched": "Sun Life MPF European Equity Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "sunlife",
-    "source": "永明強積金核心累積基金",
-    "matched": "Sun Life MPF Core Accumulation Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9985,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金65歲後基金",
     "matched": "Sun Life MPF Age 65 Plus Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9984,
+    "gapDays": 3
+  },
+  {
+    "provider": "sunlife",
+    "source": "永明強積金收益基金",
+    "matched": "Sun Life MPF Income Fund",
+    "sim": 1,
+    "priceRatio": 0.9951,
+    "gapDays": 3
+  },
+  {
+    "provider": "sunlife",
+    "source": "永明強積金核心累積基金",
+    "matched": "Sun Life MPF Core Accumulation Fund",
+    "sim": 1,
+    "priceRatio": 0.9943,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金美國及香港股票基金",
     "matched": "Sun Life MPF US & Hong Kong Equity Fund",
     "sim": 0.8,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.99,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金香港股票基金 (A類單位)",
     "matched": "Sun Life MPF Hong Kong Equity Fund - Class A",
     "sim": 0.75,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0026,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金香港股票基金 (B類單位)",
     "matched": "Sun Life MPF Hong Kong Equity Fund - Class B",
     "sim": 0.75,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "sunlife",
-    "source": "永明強積金人民幣及港元基金 (A類單位)",
-    "matched": "Sun Life MPF RMB and HKD Fund - Class A",
-    "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0026,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金人民幣及港元基金 (B類單位)",
     "matched": "Sun Life MPF RMB and HKD Fund - Class B",
     "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9998,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
-    "source": "永明強積金亞洲股票基金 (A類單位)",
-    "matched": "Sun Life MPF Asian Equity Fund - Class A",
+    "source": "永明強積金人民幣及港元基金 (A類單位)",
+    "matched": "Sun Life MPF RMB and HKD Fund - Class A",
     "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "sunlife",
-    "source": "永明強積金亞洲股票基金 (B類單位)",
-    "matched": "Sun Life MPF Asian Equity Fund - Class B",
-    "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9998,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金美國股票基金",
     "matched": "Sun Life MPF US Equity Fund",
     "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9902,
+    "gapDays": 3
+  },
+  {
+    "provider": "sunlife",
+    "source": "永明強積金亞洲股票基金 (B類單位)",
+    "matched": "Sun Life MPF Asian Equity Fund - Class B",
+    "sim": 0.67,
+    "priceRatio": 0.9855,
+    "gapDays": 3
+  },
+  {
+    "provider": "sunlife",
+    "source": "永明強積金亞洲股票基金 (A類單位)",
+    "matched": "Sun Life MPF Asian Equity Fund - Class A",
+    "sim": 0.67,
+    "priceRatio": 0.9854,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明富時強積金香港指數基金 (A類單位)",
     "matched": "Sun Life FTSE MPF Hong Kong Index Fund - Class A",
     "sim": 0.6,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.005,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明富時強積金香港指數基金 (B類單位)",
     "matched": "Sun Life FTSE MPF Hong Kong Index Fund - Class B",
     "sim": 0.6,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "sunlife",
-    "source": "永明強積金保守基金 (A類單位)",
-    "matched": "Sun Life MPF Conservative Fund - Class A",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.005,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金保守基金 (B類單位)",
     "matched": "Sun Life MPF Conservative Fund - Class B",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0002,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
-    "source": "永明強積金平穩基金 (A類單位)",
-    "matched": "Sun Life MPF Stable Fund - Class A",
+    "source": "永明強積金保守基金 (A類單位)",
+    "matched": "Sun Life MPF Conservative Fund - Class A",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0002,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金平穩基金 (B類單位)",
     "matched": "Sun Life MPF Stable Fund - Class B",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9972,
+    "gapDays": 3
+  },
+  {
+    "provider": "sunlife",
+    "source": "永明強積金平穩基金 (A類單位)",
+    "matched": "Sun Life MPF Stable Fund - Class A",
+    "sim": 0.5,
+    "priceRatio": 0.9972,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金均衡基金 (A類單位)",
     "matched": "Sun Life MPF Balanced Fund - Class A",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9955,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金均衡基金 (B類單位)",
     "matched": "Sun Life MPF Balanced Fund - Class B",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "sunlife",
-    "source": "永明強積金增長基金 (A類單位)",
-    "matched": "Sun Life MPF Growth Fund - Class A",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9955,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金增長基金 (B類單位)",
     "matched": "Sun Life MPF Growth Fund - Class B",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9943,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
-    "source": "永明強積金行業股票基金 (A類單位)",
-    "matched": "Sun Life MPF Multi-Sector Equity Fund - Class A",
+    "source": "永明強積金增長基金 (A類單位)",
+    "matched": "Sun Life MPF Growth Fund - Class A",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9943,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金行業股票基金 (B類單位)",
     "matched": "Sun Life MPF Multi-Sector Equity Fund - Class B",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9882,
+    "gapDays": 3
+  },
+  {
+    "provider": "sunlife",
+    "source": "永明強積金行業股票基金 (A類單位)",
+    "matched": "Sun Life MPF Multi-Sector Equity Fund - Class A",
+    "sim": 0.5,
+    "priceRatio": 0.9882,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金大中華股票基金 (A類單位)",
     "matched": "Sun Life MPF Greater China Equity Fund - Class A",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.982,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金大中華股票基金 (B類單位)",
     "matched": "Sun Life MPF Greater China Equity Fund - Class B",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "sunlife",
-    "source": "永明強積金環球債券基金 (A類單位)",
-    "matched": "Sun Life MPF Global Bond Fund - Class A",
-    "sim": 0.4,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.982,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金環球債券基金 (B類單位)",
     "matched": "Sun Life MPF Global Bond Fund - Class B",
     "sim": 0.4,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0005,
+    "gapDays": 3
+  },
+  {
+    "provider": "sunlife",
+    "source": "永明強積金環球債券基金 (A類單位)",
+    "matched": "Sun Life MPF Global Bond Fund - Class A",
+    "sim": 0.4,
+    "priceRatio": 1.0006,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金環球低碳指數基金",
     "matched": "Sun Life MPF Global Low Carbon Index Fund",
     "sim": 0.33,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9944,
+    "gapDays": 3
   },
   {
     "provider": "sunlife",
     "source": "永明強積金港元債券基金 (A類單位)",
     "matched": null,
-    "price": 1.4622,
-    "date": "2026-12-04"
+    "price": 1.4643,
+    "date": "2026-12-07"
   },
   {
     "provider": "sunlife",
     "source": "永明強積金港元債券基金 (B類單位)",
     "matched": null,
-    "price": 1.53,
-    "date": "2026-12-04"
-  },
-  {
-    "provider": "aia",
-    "source": "亞歐基金",
-    "matched": "Eurasia Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "aia",
-    "source": "亞洲債券基金",
-    "matched": "Asian Bond Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "price": 1.5323,
+    "date": "2026-12-07"
   },
   {
     "provider": "aia",
     "source": "強積金保守基金",
     "matched": "MPF Conservative Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "aia",
-    "source": "亞洲股票基金",
-    "matched": "Asian Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0002,
+    "gapDays": 3
   },
   {
     "provider": "aia",
     "source": "歐洲股票基金",
     "matched": "European Equity Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9995,
+    "gapDays": 3
   },
   {
     "provider": "aia",
-    "source": "北美股票基金",
-    "matched": "North American Equity Fund",
+    "source": "亞洲債券基金",
+    "matched": "Asian Bond Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "aia",
-    "source": "增長組合",
-    "matched": "Growth Portfolio",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "aia",
-    "source": "均衡組合",
-    "matched": "Balanced Portfolio",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0009,
+    "gapDays": 3
   },
   {
     "provider": "aia",
     "source": "退休收益基金",
     "matched": "Retirement Income Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "aia",
-    "source": "核心累積基金",
-    "matched": "Core Accumulation Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9989,
+    "gapDays": 3
   },
   {
     "provider": "aia",
     "source": "65歲後基金",
     "matched": "Age 65 Plus Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9989,
+    "gapDays": 3
+  },
+  {
+    "provider": "aia",
+    "source": "亞歐基金",
+    "matched": "Eurasia Fund",
+    "sim": 1,
+    "priceRatio": 0.9978,
+    "gapDays": 3
+  },
+  {
+    "provider": "aia",
+    "source": "均衡組合",
+    "matched": "Balanced Portfolio",
+    "sim": 1,
+    "priceRatio": 0.9976,
+    "gapDays": 3
+  },
+  {
+    "provider": "aia",
+    "source": "增長組合",
+    "matched": "Growth Portfolio",
+    "sim": 1,
+    "priceRatio": 0.9954,
+    "gapDays": 3
+  },
+  {
+    "provider": "aia",
+    "source": "核心累積基金",
+    "matched": "Core Accumulation Fund",
+    "sim": 1,
+    "priceRatio": 0.9948,
+    "gapDays": 3
+  },
+  {
+    "provider": "aia",
+    "source": "北美股票基金",
+    "matched": "North American Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9919,
+    "gapDays": 3
+  },
+  {
+    "provider": "aia",
+    "source": "亞洲股票基金",
+    "matched": "Asian Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9909,
+    "gapDays": 3
   },
   {
     "provider": "aia",
     "source": "大中華股票基金",
     "matched": "Greater China Equity Fund",
     "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "aia",
-    "source": "美洲基金",
-    "matched": "American Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9801,
+    "gapDays": 3
   },
   {
     "provider": "aia",
     "source": "環球債券基金",
     "matched": "Global Bond Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0009,
+    "gapDays": 3
   },
   {
     "provider": "aia",
     "source": "穩定資本組合",
     "matched": "Capital Stable Portfolio",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9985,
+    "gapDays": 3
+  },
+  {
+    "provider": "aia",
+    "source": "美洲基金",
+    "matched": "American Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9903,
+    "gapDays": 3
   },
   {
     "provider": "aia",
     "source": "中港基金",
     "matched": "Hong Kong and China Fund",
     "sim": 0.33,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0039,
+    "gapDays": 3
   },
   {
     "provider": "aia",
     "source": "全球基金",
     "matched": "World Fund",
     "sim": 0.33,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9924,
+    "gapDays": 3
   },
   {
     "provider": "aia",
     "source": "中港動態資產配置基金",
     "matched": null,
-    "price": 111.89,
-    "date": "2026-12-04"
+    "price": 111.99,
+    "date": "2026-12-07"
   },
   {
     "provider": "aia",
     "source": "基金經理精選退休基金",
     "matched": null,
-    "price": 242.04,
-    "date": "2026-12-04"
+    "price": 241.52,
+    "date": "2026-12-07"
   },
   {
     "provider": "aia",
     "source": "綠色退休基金",
     "matched": null,
-    "price": 397.64,
-    "date": "2026-12-04"
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠中國股票基金",
-    "matched": "BOC-Prudential China Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠香港股票基金",
-    "matched": "BOC-Prudential Hong Kong Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠日本股票基金",
-    "matched": "BOC-Prudential Japan Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠亞洲股票基金",
-    "matched": "BOC-Prudential Asia Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠增長基金",
-    "matched": "BOC-Prudential Growth Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠均衡基金",
-    "matched": "BOC-Prudential Balanced Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠平穩基金",
-    "matched": "BOC-Prudential Stable Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠債券基金",
-    "matched": "BOC-Prudential Bond Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠強積金保守基金",
-    "matched": "BOC-Prudential MPF Conservative Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠核心累積基金",
-    "matched": "BOC-Prudential Core Accumulation Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠65歲後基金",
-    "matched": "BOC-Prudential Age 65 Plus Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "price": 394.22,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "中銀保誠香港平穩退休基金",
     "matched": "BOC-Prudential Hong Kong Stable Retirement Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9999,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠強積金保守基金",
+    "matched": "BOC-Prudential MPF Conservative Fund",
+    "sim": 1,
+    "priceRatio": 1.0002,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠平穩基金",
+    "matched": "BOC-Prudential Stable Fund",
+    "sim": 1,
+    "priceRatio": 0.9989,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠65歲後基金",
+    "matched": "BOC-Prudential Age 65 Plus Fund",
+    "sim": 1,
+    "priceRatio": 0.9988,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠債券基金",
+    "matched": "BOC-Prudential Bond Fund",
+    "sim": 1,
+    "priceRatio": 1.0014,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠均衡基金",
+    "matched": "BOC-Prudential Balanced Fund",
+    "sim": 1,
+    "priceRatio": 0.9979,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠香港股票基金",
+    "matched": "BOC-Prudential Hong Kong Equity Fund",
+    "sim": 1,
+    "priceRatio": 1.0042,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠增長基金",
+    "matched": "BOC-Prudential Growth Fund",
+    "sim": 1,
+    "priceRatio": 0.9956,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠中國股票基金",
+    "matched": "BOC-Prudential China Equity Fund",
+    "sim": 1,
+    "priceRatio": 1.0048,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠核心累積基金",
+    "matched": "BOC-Prudential Core Accumulation Fund",
+    "sim": 1,
+    "priceRatio": 0.995,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠日本股票基金",
+    "matched": "BOC-Prudential Japan Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9943,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠亞洲股票基金",
+    "matched": "BOC-Prudential Asia Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9907,
+    "gapDays": 3
   },
   {
     "provider": "bocp",
     "source": "中銀保誠北美指數追蹤基金",
     "matched": "BOC-Prudential North America Index Tracking Fund",
     "sim": 0.6,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠環球股票基金",
-    "matched": "BOC-Prudential Global Equity Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bocp",
-    "source": "中銀保誠歐洲指數追蹤基金",
-    "matched": "BOC-Prudential European Index Tracking Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9897,
+    "gapDays": 3
   },
   {
     "provider": "bocp",
     "source": "中銀保誠強積金人民幣及港元貨幣市場基金",
     "matched": "BOC-Prudential MPF RMB & HKD Money Market Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9999,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠歐洲指數追蹤基金",
+    "matched": "BOC-Prudential European Index Tracking Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9988,
+    "gapDays": 3
+  },
+  {
+    "provider": "bocp",
+    "source": "中銀保誠環球股票基金",
+    "matched": "BOC-Prudential Global Equity Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9916,
+    "gapDays": 3
   },
   {
     "provider": "bocp",
     "source": "中銀保誠中證香港100指數基金",
     "matched": "BOC-Prudential CSI HK 100 Tracker Fund",
     "sim": 0.29,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0036,
+    "gapDays": 3
   },
   {
     "provider": "bocp",
     "source": "我的增長基金",
     "matched": null,
-    "price": 24.6701,
-    "date": "2026-12-04"
+    "price": 24.5878,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的均衡基金",
     "matched": null,
-    "price": 23.1226,
-    "date": "2026-12-04"
+    "price": 23.0354,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的平穩基金",
     "matched": null,
-    "price": 18.1197,
-    "date": "2026-12-04"
+    "price": 18.0702,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的環球股票基金",
     "matched": null,
-    "price": 35.773,
-    "date": "2026-12-04"
+    "price": 35.4222,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的亞洲股票基金",
     "matched": null,
-    "price": 28.9559,
-    "date": "2026-12-04"
+    "price": 28.6356,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的中國股票基金",
     "matched": null,
-    "price": 27.1516,
-    "date": "2026-12-04"
+    "price": 26.6,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的香港股票基金",
     "matched": null,
-    "price": 15.1813,
-    "date": "2026-12-04"
+    "price": 15.3415,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的香港追蹤指數基金",
     "matched": null,
-    "price": 15.0829,
-    "date": "2026-12-04"
+    "price": 15.135,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的環球債券基金",
     "matched": null,
-    "price": 9.0621,
-    "date": "2026-12-04"
+    "price": 9.076,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的港元債券基金",
     "matched": null,
-    "price": 12.8134,
-    "date": "2026-12-04"
+    "price": 12.8291,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的人民幣及港元貨幣市場基金",
     "matched": null,
-    "price": 11.6549,
-    "date": "2026-12-04"
+    "price": 11.6484,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的強積金保守基金",
     "matched": null,
-    "price": 11.2881,
-    "date": "2026-12-04"
+    "price": 11.2895,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的核心累積基金",
     "matched": null,
-    "price": 17.9655,
-    "date": "2026-12-04"
+    "price": 17.8627,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的65歲後基金",
     "matched": null,
-    "price": 12.2,
-    "date": "2026-12-04"
+    "price": 12.1809,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的中國國債及政策性銀行債券追蹤指數基金",
     "matched": null,
-    "price": 10.5742,
-    "date": "2026-12-04"
+    "price": 10.6097,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的歐洲優勢股票指數基金",
     "matched": null,
-    "price": 10.7026,
-    "date": "2026-12-04"
+    "price": 10.6755,
+    "date": "2026-12-07"
   },
   {
     "provider": "bocp",
     "source": "我的美洲股票基金",
     "matched": null,
-    "price": 9.8849,
-    "date": "2026-12-04"
-  },
-  {
-    "provider": "fidelity",
-    "source": "亞太股票基金",
-    "matched": "Asia Pacific Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "歐洲股票基金",
-    "matched": "European Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "香港股票基金",
-    "matched": "Hong Kong Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "均衡基金",
-    "matched": "Balanced Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "增長基金",
-    "matched": "Growth Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "平穩增長基金",
-    "matched": "Stable Growth Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "price": 9.8055,
+    "date": "2026-12-07"
   },
   {
     "provider": "fidelity",
@@ -1108,268 +1060,316 @@
     "matched": "Hong Kong Bond Fund",
     "sim": 1,
     "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "人民幣債券基金",
-    "matched": "RMB Bond Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "gapDays": 1
   },
   {
     "provider": "fidelity",
     "source": "強積金保守基金",
     "matched": "MPF Conservative Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0001,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "人民幣債券基金",
+    "matched": "RMB Bond Fund",
+    "sim": 1,
+    "priceRatio": 0.9997,
+    "gapDays": 1
   },
   {
     "provider": "fidelity",
     "source": "65歲後基金",
     "matched": "Age 65 Plus Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9992,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "歐洲股票基金",
+    "matched": "European Equity Fund",
+    "sim": 1,
+    "priceRatio": 1.0021,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "平穩增長基金",
+    "matched": "Stable Growth Fund",
+    "sim": 1,
+    "priceRatio": 0.9942,
+    "gapDays": 1
   },
   {
     "provider": "fidelity",
     "source": "核心累積基金",
     "matched": "Core Accumulation Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9938,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "均衡基金",
+    "matched": "Balanced Fund",
+    "sim": 1,
+    "priceRatio": 0.9911,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "增長基金",
+    "matched": "Growth Fund",
+    "sim": 1,
+    "priceRatio": 0.9885,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "香港股票基金",
+    "matched": "Hong Kong Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9882,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "亞太股票基金",
+    "matched": "Asia Pacific Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9809,
+    "gapDays": 1
   },
   {
     "provider": "fidelity",
     "source": "富達香港盈富基金",
     "matched": "Fidelity Hong Kong Tracker Fund",
     "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "環球股票基金",
-    "matched": "Global Equity Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9876,
+    "gapDays": 1
   },
   {
     "provider": "fidelity",
     "source": "資本穩定基金",
     "matched": "Capital Stable Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "國際債券基金",
-    "matched": "World Bond Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "富達「儲蓄易」2050 基金",
-    "matched": "Fidelity SaveEasy 2050 Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "富達「儲蓄易」2045 基金",
-    "matched": "Fidelity SaveEasy 2045 Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "富達「儲蓄易」2040 基金",
-    "matched": "Fidelity SaveEasy 2040 Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "富達「儲蓄易」2035 基金",
-    "matched": "Fidelity SaveEasy 2035 Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "fidelity",
-    "source": "富達「儲蓄易」2030 基金",
-    "matched": "Fidelity SaveEasy 2030 Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9975,
+    "gapDays": 1
   },
   {
     "provider": "fidelity",
     "source": "富達「儲蓄易」2025 基金",
     "matched": "Fidelity SaveEasy 2025 Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9968,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "國際債券基金",
+    "matched": "World Bond Fund",
+    "sim": 0.5,
+    "priceRatio": 1.0032,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "富達「儲蓄易」2030 基金",
+    "matched": "Fidelity SaveEasy 2030 Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9905,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "環球股票基金",
+    "matched": "Global Equity Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9896,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "富達「儲蓄易」2035 基金",
+    "matched": "Fidelity SaveEasy 2035 Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9888,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "富達「儲蓄易」2040 基金",
+    "matched": "Fidelity SaveEasy 2040 Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9883,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "富達「儲蓄易」2050 基金",
+    "matched": "Fidelity SaveEasy 2050 Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9878,
+    "gapDays": 1
+  },
+  {
+    "provider": "fidelity",
+    "source": "富達「儲蓄易」2045 基金",
+    "matched": "Fidelity SaveEasy 2045 Fund",
+    "sim": 0.5,
+    "priceRatio": 0.9878,
+    "gapDays": 1
   },
   {
     "provider": "fidelity",
     "source": "美洲股票基金",
     "matched": "Americas Equity Fund",
     "sim": 0.25,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9858,
+    "gapDays": 1
   },
   {
     "provider": "fidelity",
     "source": "退休易基金",
     "matched": null,
-    "price": 10.0995,
-    "date": "2026-12-03"
-  },
-  {
-    "provider": "bea",
-    "source": "東亞（強積金）增長基金",
-    "matched": "BEA (MPF) Growth Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bea",
-    "source": "東亞（強積金）均衡基金",
-    "matched": "BEA (MPF) Balanced Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bea",
-    "source": "東亞（強積金）平穩基金",
-    "matched": "BEA (MPF) Stable Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bea",
-    "source": "東亞（強積金）歐洲股票基金",
-    "matched": "BEA (MPF) European Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bea",
-    "source": "東亞（強積金）北美股票基金",
-    "matched": "BEA (MPF) North American Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bea",
-    "source": "東亞（強積金）亞洲股票基金",
-    "matched": "BEA (MPF) Asian Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bea",
-    "source": "東亞（強積金）日本股票基金",
-    "matched": "BEA (MPF) Japan Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
-  },
-  {
-    "provider": "bea",
-    "source": "東亞（強積金）香港股票基金",
-    "matched": "BEA (MPF) Hong Kong Equity Fund",
-    "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "price": 10.071,
+    "date": "2026-12-04"
   },
   {
     "provider": "bea",
     "source": "東亞（強積金）保守基金",
     "matched": "BEA (MPF) Conservative Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0002,
+    "gapDays": 3
   },
   {
     "provider": "bea",
-    "source": "東亞（強積金）核心累積基金",
-    "matched": "BEA (MPF) Core Accumulation Fund",
+    "source": "東亞（強積金）平穩基金",
+    "matched": "BEA (MPF) Stable Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9994,
+    "gapDays": 3
   },
   {
     "provider": "bea",
     "source": "東亞（強積金）65歲後基金",
     "matched": "BEA (MPF) Age 65 Plus Fund",
     "sim": 1,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9993,
+    "gapDays": 3
+  },
+  {
+    "provider": "bea",
+    "source": "東亞（強積金）歐洲股票基金",
+    "matched": "BEA (MPF) European Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9992,
+    "gapDays": 3
+  },
+  {
+    "provider": "bea",
+    "source": "東亞（強積金）均衡基金",
+    "matched": "BEA (MPF) Balanced Fund",
+    "sim": 1,
+    "priceRatio": 0.998,
+    "gapDays": 3
+  },
+  {
+    "provider": "bea",
+    "source": "東亞（強積金）香港股票基金",
+    "matched": "BEA (MPF) Hong Kong Equity Fund",
+    "sim": 1,
+    "priceRatio": 1.0021,
+    "gapDays": 3
+  },
+  {
+    "provider": "bea",
+    "source": "東亞（強積金）增長基金",
+    "matched": "BEA (MPF) Growth Fund",
+    "sim": 1,
+    "priceRatio": 0.9966,
+    "gapDays": 3
+  },
+  {
+    "provider": "bea",
+    "source": "東亞（強積金）核心累積基金",
+    "matched": "BEA (MPF) Core Accumulation Fund",
+    "sim": 1,
+    "priceRatio": 0.9951,
+    "gapDays": 3
+  },
+  {
+    "provider": "bea",
+    "source": "東亞（強積金）日本股票基金",
+    "matched": "BEA (MPF) Japan Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9947,
+    "gapDays": 3
+  },
+  {
+    "provider": "bea",
+    "source": "東亞（強積金）北美股票基金",
+    "matched": "BEA (MPF) North American Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9896,
+    "gapDays": 3
+  },
+  {
+    "provider": "bea",
+    "source": "東亞（強積金）亞洲股票基金",
+    "matched": "BEA (MPF) Asian Equity Fund",
+    "sim": 1,
+    "priceRatio": 0.9879,
+    "gapDays": 3
   },
   {
     "provider": "bea",
     "source": "東亞（強積金）大中華股票基金",
     "matched": "BEA (MPF) Greater China Equity Fund",
     "sim": 0.67,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.982,
+    "gapDays": 3
   },
   {
     "provider": "bea",
     "source": "東亞中國追蹤指數基金",
     "matched": "BEA China Tracker Fund",
     "sim": 0.67,
-    "priceRatio": 0.9663,
-    "gapDays": 0
-  },
-  {
-    "provider": "bea",
-    "source": "東亞（強積金）環球股票基金",
-    "matched": "BEA (MPF) Global Equity Fund",
-    "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 0.9731,
+    "gapDays": 3
   },
   {
     "provider": "bea",
     "source": "東亞（強積金）環球債券基金",
     "matched": "BEA (MPF) Global Bond Fund",
     "sim": 0.5,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0017,
+    "gapDays": 3
+  },
+  {
+    "provider": "bea",
+    "source": "東亞（強積金）環球股票基金",
+    "matched": "BEA (MPF) Global Equity Fund",
+    "sim": 0.5,
+    "priceRatio": 0.991,
+    "gapDays": 3
   },
   {
     "provider": "bea",
     "source": "東亞（強積金）人民幣及港幣貨幣市場基金",
     "matched": "BEA (MPF) RMB & HKD Money Market Fund",
     "sim": 0.25,
-    "priceRatio": 1,
-    "gapDays": 0
+    "priceRatio": 1.0004,
+    "gapDays": 3
   },
   {
     "provider": "bea",
     "source": "東亞香港追蹤指數基金",
     "matched": null,
-    "price": 15.2343,
-    "date": "2026-12-04"
+    "price": 15.288,
+    "date": "2026-12-07"
   }
 ]

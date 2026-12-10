@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:24:16.523Z",
+ "updated": "2026-12-10T15:57:45.379Z",
  "rule": {
   "look": 6,
   "top": 2,
@@ -1435,7 +1435,7 @@
    "label": "恒生智選",
    "asOfYm": "2026-11",
    "nEquity": 11,
-   "lastDaily": "2026-12-09",
+   "lastDaily": "2026-12-10",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [

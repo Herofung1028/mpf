@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T02:16:46.356Z",
+  "updated": "2026-12-14T16:00:55.230Z",
   "funds": [
     {
       "key": "aia_age65plusfund",
@@ -47,7 +47,7 @@
         "corr": 0.9455,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -96,21 +96,21 @@
         "corr": 0.945,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
       "key": "hangseng_age65plusfund",
       "provider": "hangseng",
       "name": "Age 65 Plus Fund",
-      "date": "2026-12-11",
-      "price": 14.1052,
-      "sma10m": 14.2598,
-      "dev": -1.08,
-      "mom3": -1.87,
-      "mom6": -2.46,
-      "dd": -2.51,
-      "score": -2.01,
+      "date": "2026-12-15",
+      "price": 14.1034,
+      "sma10m": 14.2596,
+      "dev": -1.1,
+      "mom3": -1.88,
+      "mom6": -2.47,
+      "dd": -2.52,
+      "score": -2.02,
       "state": "WARN",
       "isEquity": false,
       "tech": {
@@ -119,22 +119,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.005599977515774235,
+          "gap": -0.0056295592614401535,
           "recent": true
         },
         "rsi": {
-          "value": 56.26018455968116,
+          "value": 56.21600505490453,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.04656391818408623,
+          "hist": -0.04667878997895858,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5590996538090338,
-          "width": 0.10303936820981682,
+          "pctB": 0.5579193081956404,
+          "width": 0.10303402002496968,
           "squeeze": true,
           "state": "MID"
         }
@@ -142,10 +142,10 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.9482,
+        "corr": 0.9493,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -194,7 +194,7 @@
         "corr": 0.9482,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -243,7 +243,7 @@
         "corr": 0.9996,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -292,21 +292,21 @@
         "corr": 0.9198,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.82
+        "etfVolRatio": 0.72
       }
     },
     {
       "key": "hangseng_asiapacificequityfund",
       "provider": "hangseng",
       "name": "Asia Pacific Equity Fund",
-      "date": "2026-12-11",
-      "price": 38.3577,
-      "sma10m": 42.3692,
-      "dev": -9.47,
-      "mom3": -13.11,
-      "mom6": -16.82,
-      "dd": -16.82,
-      "score": -14.24,
+      "date": "2026-12-15",
+      "price": 37.2899,
+      "sma10m": 42.2625,
+      "dev": -11.77,
+      "mom3": -15.53,
+      "mom6": -19.14,
+      "dd": -19.14,
+      "score": -16.58,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -315,22 +315,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.07049066347166588,
+          "gap": -0.07663988384501308,
           "recent": true
         },
         "rsi": {
-          "value": 51.08625684114016,
+          "value": 49.0616532640623,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.49391791834991405,
+          "hist": -0.5620624197744157,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.47713611055514,
-          "width": 0.49694763617358784,
+          "pctB": 0.42468766543467434,
+          "width": 0.4987153263204902,
           "squeeze": false,
           "state": "MID"
         }
@@ -338,10 +338,10 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9589,
+        "corr": 0.9601,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -390,7 +390,7 @@
         "corr": 0.9589,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -439,7 +439,7 @@
         "corr": 0.9393,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.87
+        "etfVolRatio": 0.68
       }
     },
     {
@@ -488,7 +488,7 @@
         "corr": 0.9647,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.77
       }
     },
     {
@@ -537,7 +537,7 @@
         "corr": 0.9664,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -586,7 +586,7 @@
         "corr": 0.9729,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.77
       }
     },
     {
@@ -672,7 +672,7 @@
         "corr": 0.9929,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.22
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -721,7 +721,7 @@
         "corr": 0.9368,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.9
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -770,7 +770,7 @@
         "corr": 0.9205,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.9
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -819,7 +819,7 @@
         "corr": 0.9214,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -868,7 +868,7 @@
         "corr": 0.9248,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -917,7 +917,7 @@
         "corr": 0.9442,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -966,7 +966,7 @@
         "corr": 0.9237,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.24
+        "etfVolRatio": 1.17
       }
     },
     {
@@ -1015,7 +1015,7 @@
         "corr": 0.9519,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 2.13
+        "etfVolRatio": 1.94
       }
     },
     {
@@ -1064,7 +1064,7 @@
         "corr": 0.992,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.06
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -1113,7 +1113,7 @@
         "corr": 0.8939,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -1211,7 +1211,7 @@
         "corr": 0.9366,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -1302,7 +1302,7 @@
         "corr": 0.7751,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.92
+        "etfVolRatio": 0.95
       }
     },
     {
@@ -1351,7 +1351,7 @@
         "corr": 0.9545,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -1400,7 +1400,7 @@
         "corr": 0.9347,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -1449,7 +1449,7 @@
         "corr": 0.9132,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -1498,7 +1498,7 @@
         "corr": 0.918,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -1547,7 +1547,7 @@
         "corr": 0.9205,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -1596,7 +1596,7 @@
         "corr": 0.9964,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -1645,7 +1645,7 @@
         "corr": 0.9536,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -1694,7 +1694,7 @@
         "corr": 0.9314,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -1743,7 +1743,7 @@
         "corr": 0.9261,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.22
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -1834,7 +1834,7 @@
         "corr": 0.9816,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.06
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -1883,7 +1883,7 @@
         "corr": 0.9599,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -1932,7 +1932,7 @@
         "corr": 0.9285,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.27
+        "etfVolRatio": 0.93
       }
     },
     {
@@ -1981,7 +1981,7 @@
         "corr": 0.9847,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -2030,7 +2030,7 @@
         "corr": 0.9472,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.49
+        "etfVolRatio": 0.31
       }
     },
     {
@@ -2079,7 +2079,7 @@
         "corr": 0.9397,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.77
       }
     },
     {
@@ -2128,7 +2128,7 @@
         "corr": 0.9817,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -2177,7 +2177,7 @@
         "corr": 0.8954,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 0.78
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -2268,7 +2268,7 @@
         "corr": 0.9934,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -2317,7 +2317,7 @@
         "corr": 0.6527,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 0.9
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -2366,7 +2366,7 @@
         "corr": 0.9245,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -2415,7 +2415,7 @@
         "corr": 0.994,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 0.86
+        "etfVolRatio": 0.87
       }
     },
     {
@@ -2513,7 +2513,7 @@
         "corr": 0.9475,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -2562,7 +2562,7 @@
         "corr": 0.97,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.77
       }
     },
     {
@@ -2611,7 +2611,7 @@
         "corr": 0.9133,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -2660,7 +2660,7 @@
         "corr": 0.9354,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -2758,7 +2758,7 @@
         "corr": 0.9911,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -2807,7 +2807,7 @@
         "corr": 0.9893,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.06
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -2856,7 +2856,7 @@
         "corr": 0.9661,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -2905,7 +2905,7 @@
         "corr": 0.9941,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -2954,7 +2954,7 @@
         "corr": 0.9484,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -3003,7 +3003,7 @@
         "corr": 0.9901,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.02
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -3052,7 +3052,7 @@
         "corr": 0.9067,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.78
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -3143,7 +3143,7 @@
         "corr": 0.6499,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 0.9
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -3192,7 +3192,7 @@
         "corr": 0.9989,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -3241,7 +3241,7 @@
         "corr": 0.9144,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.9
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -3290,21 +3290,21 @@
         "corr": 0.93,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
       "key": "hangseng_balancedfund",
       "provider": "hangseng",
       "name": "Balanced Fund",
-      "date": "2026-12-11",
-      "price": 27.3351,
-      "sma10m": 28.8609,
-      "dev": -5.29,
-      "mom3": -8.49,
-      "mom6": -8.36,
-      "dd": -8.49,
-      "score": -7.78,
+      "date": "2026-12-15",
+      "price": 27.0806,
+      "sma10m": 28.8354,
+      "dev": -6.09,
+      "mom3": -9.34,
+      "mom6": -9.21,
+      "dd": -9.34,
+      "score": -8.63,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -3313,22 +3313,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.033218098845969934,
+          "gap": -0.035319941930260446,
           "recent": true
         },
         "rsi": {
-          "value": 54.33001700018885,
+          "value": 52.96056577783143,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.26853873453886523,
+          "hist": -0.28478032998046166,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.4936209349905034,
-          "width": 0.31292718903848815,
+          "pctB": 0.4654292756859013,
+          "width": 0.31322493422657444,
           "squeeze": false,
           "state": "MID"
         }
@@ -3336,10 +3336,10 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9389,
+        "corr": 0.9382,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -3388,7 +3388,7 @@
         "corr": 0.9389,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -3437,7 +3437,7 @@
         "corr": 0.928,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -3486,7 +3486,7 @@
         "corr": 0.9261,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -3535,7 +3535,7 @@
         "corr": 0.9269,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -3584,21 +3584,21 @@
         "corr": 0.9778,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
       "key": "hangseng_chineseequityfund",
       "provider": "hangseng",
       "name": "Chinese Equity Fund",
-      "date": "2026-12-11",
-      "price": 13.1997,
-      "sma10m": 15.5473,
-      "dev": -15.1,
-      "mom3": -17.58,
-      "mom6": -22.4,
-      "dd": -23.46,
-      "score": -19.5,
+      "date": "2026-12-15",
+      "price": 13.1761,
+      "sma10m": 15.5449,
+      "dev": -15.24,
+      "mom3": -17.73,
+      "mom6": -22.54,
+      "dd": -23.59,
+      "score": -19.64,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -3607,22 +3607,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.11938440617513957,
+          "gap": -0.11976509589674156,
           "recent": false
         },
         "rsi": {
-          "value": 42.925307082891756,
+          "value": 42.83071508758363,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.41296956565381615,
+          "hist": -0.41447566251991086,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.1474990143464019,
-          "width": 0.3937463323658983,
+          "pctB": 0.1441782364602968,
+          "width": 0.39421294301270965,
           "squeeze": false,
           "state": "MID"
         }
@@ -3633,7 +3633,7 @@
         "corr": 0.9227,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -3682,7 +3682,7 @@
         "corr": 0.9227,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -3731,7 +3731,7 @@
         "corr": 0.9893,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.06
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -3780,21 +3780,21 @@
         "corr": 0.9888,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.22
+        "etfVolRatio": 1.07
       }
     },
     {
       "key": "hangseng_coreaccumulationfund",
       "provider": "hangseng",
       "name": "Core Accumulation Fund",
-      "date": "2026-12-11",
-      "price": 30.2954,
-      "sma10m": 31.1849,
-      "dev": -2.85,
-      "mom3": -5.86,
-      "mom6": -5.43,
-      "dd": -5.86,
-      "score": -5.04,
+      "date": "2026-12-15",
+      "price": 30.2103,
+      "sma10m": 31.1764,
+      "dev": -3.1,
+      "mom3": -6.12,
+      "mom6": -5.7,
+      "dd": -6.12,
+      "score": -5.3,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -3803,22 +3803,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.01220401067420629,
+          "gap": -0.012844346707001963,
           "recent": true
         },
         "rsi": {
-          "value": 58.23026023743082,
+          "value": 57.671186483646814,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.1768925466413791,
+          "hist": -0.1823234298322618,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5695433300795241,
-          "width": 0.2723535067829821,
+          "pctB": 0.5595919625600296,
+          "width": 0.27224461978705367,
           "squeeze": false,
           "state": "MID"
         }
@@ -3829,7 +3829,7 @@
         "corr": 0.9865,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.22
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -3878,7 +3878,7 @@
         "corr": 0.9865,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.22
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -3927,7 +3927,7 @@
         "corr": 0.9258,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.9
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -3976,21 +3976,21 @@
         "corr": 0.9637,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
       "key": "hangseng_europeanequityfund",
       "provider": "hangseng",
       "name": "European Equity Fund",
-      "date": "2026-12-11",
-      "price": 22.4787,
-      "sma10m": 22.6429,
-      "dev": -0.73,
-      "mom3": -5.27,
-      "mom6": -0.75,
-      "dd": -5.27,
-      "score": -2.1,
+      "date": "2026-12-15",
+      "price": 22.3006,
+      "sma10m": 22.6251,
+      "dev": -1.43,
+      "mom3": -6.02,
+      "mom6": -1.54,
+      "dd": -6.02,
+      "score": -2.86,
       "state": "WARN",
       "isEquity": true,
       "tech": {
@@ -3999,22 +3999,22 @@
         "cross": {
           "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": 0.0015923860220783403,
+          "gap": -0.00024513014021076973,
           "recent": false
         },
         "rsi": {
-          "value": 62.23648163380141,
+          "value": 60.91965795692604,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.06593374417733866,
+          "hist": -0.0772996701032651,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6560246038568995,
-          "width": 0.3783183591739333,
+          "pctB": 0.6353042694264784,
+          "width": 0.3774988589575402,
           "squeeze": false,
           "state": "MID"
         }
@@ -4022,10 +4022,10 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9568,
+        "corr": 0.9589,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -4074,7 +4074,7 @@
         "corr": 0.9568,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -4256,7 +4256,7 @@
         "corr": 0.9542,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -4305,7 +4305,7 @@
         "corr": 0.9253,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -4354,7 +4354,7 @@
         "corr": 0.9317,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -4403,7 +4403,7 @@
         "corr": 0.9338,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -4452,7 +4452,7 @@
         "corr": 0.9353,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -4501,7 +4501,7 @@
         "corr": 0.9349,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -4550,7 +4550,7 @@
         "corr": 0.9343,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -4641,21 +4641,21 @@
         "corr": 0.9446,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
       "key": "hangseng_globalbondfund",
       "provider": "hangseng",
       "name": "Global Bond Fund",
-      "date": "2026-12-11",
-      "price": 11.5435,
-      "sma10m": 11.677,
-      "dev": -1.14,
-      "mom3": -1.02,
-      "mom6": -2.05,
-      "dd": -3.68,
-      "score": -1.56,
+      "date": "2026-12-15",
+      "price": 11.5589,
+      "sma10m": 11.6786,
+      "dev": -1.02,
+      "mom3": -0.88,
+      "mom6": -1.92,
+      "dd": -3.55,
+      "score": -1.43,
       "state": "WARN",
       "isEquity": false,
       "tech": {
@@ -4664,22 +4664,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.006816312039056527,
+          "gap": -0.006506543074151883,
           "recent": false
         },
         "rsi": {
-          "value": 49.48103589401618,
+          "value": 49.941043376792756,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.026062588265234665,
+          "hist": -0.02507979624244265,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.41066393993796374,
-          "width": 0.06769952298793148,
+          "pctB": 0.429182514381877,
+          "width": 0.06761008778213737,
           "squeeze": true,
           "state": "MID"
         }
@@ -4687,10 +4687,10 @@
       "etf": {
         "symbol": "AGG",
         "name": "美國綜合債券 ETF",
-        "corr": 0.9385,
+        "corr": 0.9383,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -4739,7 +4739,7 @@
         "corr": 0.9385,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -4788,21 +4788,21 @@
         "corr": 0.983,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {
       "key": "hangseng_globalequityfund",
       "provider": "hangseng",
       "name": "Global Equity Fund",
-      "date": "2026-12-11",
-      "price": 31.5815,
-      "sma10m": 33.1357,
-      "dev": -4.69,
-      "mom3": -8.69,
-      "mom6": -8.21,
-      "dd": -8.69,
-      "score": -7.65,
+      "date": "2026-12-15",
+      "price": 31.3728,
+      "sma10m": 33.1149,
+      "dev": -5.26,
+      "mom3": -9.3,
+      "mom6": -8.82,
+      "dd": -9.3,
+      "score": -8.25,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -4811,22 +4811,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.019125215338749224,
+          "gap": -0.020605814960720448,
           "recent": true
         },
         "rsi": {
-          "value": 58.35455716863572,
+          "value": 57.390394691457935,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.24638065236573636,
+          "hist": -0.25969939880448134,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5634221880131125,
-          "width": 0.42296608354842136,
+          "pctB": 0.5482160504779149,
+          "width": 0.4228065062909922,
           "squeeze": false,
           "state": "MID"
         }
@@ -4834,10 +4834,10 @@
       "etf": {
         "symbol": "ACWI",
         "name": "MSCI全球 ETF",
-        "corr": 0.9871,
+        "corr": 0.9868,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -4886,7 +4886,7 @@
         "corr": 0.9871,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -4935,7 +4935,7 @@
         "corr": 0.9313,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -4984,7 +4984,7 @@
         "corr": 0.9811,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.06
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -5033,21 +5033,21 @@
         "corr": 0.9393,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
       "key": "hangseng_growthfund",
       "provider": "hangseng",
       "name": "Growth Fund",
-      "date": "2026-12-11",
-      "price": 30.3476,
-      "sma10m": 32.4352,
-      "dev": -6.44,
-      "mom3": -10.51,
-      "mom6": -10.09,
-      "dd": -10.51,
-      "score": -9.49,
+      "date": "2026-12-15",
+      "price": 29.9715,
+      "sma10m": 32.3976,
+      "dev": -7.49,
+      "mom3": -11.62,
+      "mom6": -11.21,
+      "dd": -11.62,
+      "score": -10.59,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -5056,22 +5056,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.04072354922103649,
+          "gap": -0.04349884735928722,
           "recent": true
         },
         "rsi": {
-          "value": 54.366967889828324,
+          "value": 52.86824560843363,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.34612327765113626,
+          "hist": -0.3701251010129596,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.4981297336964993,
-          "width": 0.38794488777333797,
+          "pctB": 0.4678175760288403,
+          "width": 0.3883540753220943,
           "squeeze": false,
           "state": "MID"
         }
@@ -5079,10 +5079,10 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9474,
+        "corr": 0.946,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -5131,7 +5131,7 @@
         "corr": 0.9474,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -5180,21 +5180,21 @@
         "corr": 0.9548,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
       "key": "hangseng_guaranteedfund",
       "provider": "hangseng",
       "name": "Guaranteed Fund",
-      "date": "2026-12-11",
-      "price": 10.4465,
-      "sma10m": 10.5981,
-      "dev": -1.43,
-      "mom3": -1.49,
-      "mom6": -2.03,
-      "dd": -2.96,
-      "score": -1.75,
+      "date": "2026-12-15",
+      "price": 10.4265,
+      "sma10m": 10.5961,
+      "dev": -1.6,
+      "mom3": -1.68,
+      "mom6": -2.22,
+      "dd": -3.15,
+      "score": -1.93,
       "state": "WARN",
       "isEquity": false,
       "tech": {
@@ -5203,22 +5203,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.008320032193960936,
+          "gap": -0.008763222036848761,
           "recent": false
         },
         "rsi": {
-          "value": 49.50630299828099,
+          "value": 48.21157986921654,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.0400007062832701,
+          "hist": -0.04127705955962441,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.28232272985101514,
-          "width": 0.049242921239206955,
+          "pctB": 0.24760932790175114,
+          "width": 0.049603836020245685,
           "squeeze": false,
           "state": "MID"
         }
@@ -5271,14 +5271,14 @@
       "key": "hangseng_hangsengchinaenterprisesindextrackingfund",
       "provider": "hangseng",
       "name": "Hang Seng China Enterprises Index Tracking Fund",
-      "date": "2026-12-11",
-      "price": 8.0325,
-      "sma10m": 8.6981,
-      "dev": -7.65,
-      "mom3": -10.77,
-      "mom6": -8.79,
-      "dd": -17.38,
-      "score": -9.16,
+      "date": "2026-12-15",
+      "price": 8.0239,
+      "sma10m": 8.6972,
+      "dev": -7.74,
+      "mom3": -10.87,
+      "mom6": -8.89,
+      "dd": -17.46,
+      "score": -9.25,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -5287,22 +5287,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.04878485304834024,
+          "gap": -0.04902347913296001,
           "recent": false
         },
         "rsi": {
-          "value": 47.748350777230364,
+          "value": 47.67607905049856,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.18325548713517564,
+          "hist": -0.1838043190440085,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.18167812411660045,
-          "width": 0.27932866891038655,
+          "pctB": 0.17864773900570466,
+          "width": 0.2795918944468955,
           "squeeze": true,
           "state": "MID"
         }
@@ -5313,7 +5313,7 @@
         "corr": 0.9973,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 0.86
+        "etfVolRatio": 0.87
       }
     },
     {
@@ -5362,21 +5362,21 @@
         "corr": 0.9973,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 0.86
+        "etfVolRatio": 0.87
       }
     },
     {
       "key": "hangseng_hangsengindextrackingfund",
       "provider": "hangseng",
       "name": "Hang Seng Index Tracking Fund",
-      "date": "2026-12-11",
-      "price": 26.7706,
-      "sma10m": 29.1363,
-      "dev": -8.12,
-      "mom3": -11.65,
-      "mom6": -9.42,
-      "dd": -16.18,
-      "score": -9.83,
+      "date": "2026-12-15",
+      "price": 26.5349,
+      "sma10m": 29.1127,
+      "dev": -8.85,
+      "mom3": -12.42,
+      "mom6": -10.22,
+      "dd": -16.92,
+      "score": -10.61,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -5385,22 +5385,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.05414415242040338,
+          "gap": -0.05610393705138417,
           "recent": true
         },
         "rsi": {
-          "value": 49.40268260674404,
+          "value": 48.76085055706646,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.5615110168392652,
+          "hist": -0.5765528402010891,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.2943388996574758,
-          "width": 0.31646709820413804,
+          "pctB": 0.27066715730487245,
+          "width": 0.3180304093123337,
           "squeeze": true,
           "state": "MID"
         }
@@ -5408,7 +5408,7 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9981,
+        "corr": 0.9978,
         "months": 32,
         "matched": true,
         "etfVolRatio": null
@@ -5509,7 +5509,7 @@
         "corr": 0.8974,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -5643,14 +5643,14 @@
       "key": "hangseng_hongkongandchineseequityfund",
       "provider": "hangseng",
       "name": "Hong Kong and Chinese Equity Fund",
-      "date": "2026-12-11",
-      "price": 23.1624,
-      "sma10m": 26.2887,
-      "dev": -11.89,
-      "mom3": -14.91,
-      "mom6": -15.54,
-      "dd": -21.03,
-      "score": -14.62,
+      "date": "2026-12-15",
+      "price": 22.9793,
+      "sma10m": 26.2704,
+      "dev": -12.53,
+      "mom3": -15.58,
+      "mom6": -16.21,
+      "dd": -21.65,
+      "score": -15.29,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -5659,22 +5659,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.0856782680143805,
+          "gap": -0.08739856344607233,
           "recent": false
         },
         "rsi": {
-          "value": 45.845947583461566,
+          "value": 45.351127452439655,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.6056986338703232,
+          "hist": -0.6173836481153407,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.22074430743549317,
-          "width": 0.36712458292130207,
+          "pctB": 0.2037040335114283,
+          "width": 0.3688888732366049,
           "squeeze": false,
           "state": "MID"
         }
@@ -5682,10 +5682,10 @@
       "etf": {
         "symbol": "2800.HK",
         "name": "盈富基金",
-        "corr": 0.9746,
+        "corr": 0.9748,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.02
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -5734,7 +5734,7 @@
         "corr": 0.9746,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.02
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -5854,12 +5854,12 @@
       "key": "hangseng_mpfconservativefund",
       "provider": "hangseng",
       "name": "MPF Conservative Fund",
-      "date": "2026-12-11",
-      "price": 14.4931,
-      "sma10m": 14.3725,
+      "date": "2026-12-15",
+      "price": 14.4938,
+      "sma10m": 14.3726,
       "dev": 0.84,
       "mom3": 0.62,
-      "mom6": 1.13,
+      "mom6": 1.14,
       "dd": 0,
       "score": 0.92,
       "state": "RISING",
@@ -5870,7 +5870,7 @@
         "cross": {
           "state": "GOLDEN_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": 0.005808136949755571,
+          "gap": 0.005819456284139823,
           "recent": false
         },
         "rsi": {
@@ -5878,14 +5878,14 @@
           "state": "OVERBOUGHT"
         },
         "macd": {
-          "hist": -0.011063778057040258,
+          "hist": -0.011019105692367054,
           "dir": "DOWN",
           "above": false,
           "div": "BEAR_DIV"
         },
         "boll": {
-          "pctB": 0.8504292398289188,
-          "width": 0.04794199213415582,
+          "pctB": 0.8513013796245127,
+          "width": 0.04795565925559367,
           "squeeze": true,
           "state": "MID"
         }
@@ -5980,7 +5980,7 @@
         "corr": 0.9222,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -6053,7 +6053,7 @@
         "corr": 0.9321,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -6102,7 +6102,7 @@
         "corr": 0.9448,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -6151,7 +6151,7 @@
         "corr": 0.9481,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -6200,7 +6200,7 @@
         "corr": 0.9485,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -6249,7 +6249,7 @@
         "corr": 0.9478,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -6298,7 +6298,7 @@
         "corr": 0.944,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -6347,7 +6347,7 @@
         "corr": 0.9303,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -6396,7 +6396,7 @@
         "corr": 0.9379,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.49
+        "etfVolRatio": 0.31
       }
     },
     {
@@ -6487,7 +6487,7 @@
         "corr": 0.9889,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.22
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -6536,7 +6536,7 @@
         "corr": 0.8812,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -6585,7 +6585,7 @@
         "corr": 0.9448,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -6634,7 +6634,7 @@
         "corr": 0.9159,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.48
+        "etfVolRatio": 1.32
       }
     },
     {
@@ -6683,7 +6683,7 @@
         "corr": 0.9391,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -6774,7 +6774,7 @@
         "corr": 0.9754,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.06
+        "etfVolRatio": 1.04
       }
     },
     {
@@ -6823,7 +6823,7 @@
         "corr": 0.8891,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -6872,7 +6872,7 @@
         "corr": 0.9718,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -6921,7 +6921,7 @@
         "corr": 0.9338,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.27
+        "etfVolRatio": 0.93
       }
     },
     {
@@ -6970,7 +6970,7 @@
         "corr": 0.9852,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.06
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -7019,7 +7019,7 @@
         "corr": 0.8428,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 0.78
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -7068,7 +7068,7 @@
         "corr": 0.9851,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -7159,7 +7159,7 @@
         "corr": 0.9523,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.77
       }
     },
     {
@@ -7208,7 +7208,7 @@
         "corr": 0.7272,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 0.9
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -7257,7 +7257,7 @@
         "corr": 0.9216,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -7306,7 +7306,7 @@
         "corr": 0.8454,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 0.87
+        "etfVolRatio": 0.68
       }
     },
     {
@@ -7355,21 +7355,21 @@
         "corr": 0.9921,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
       "key": "hangseng_northamericanequityfund",
       "provider": "hangseng",
       "name": "North American Equity Fund",
-      "date": "2026-12-11",
-      "price": 39.7509,
-      "sma10m": 41.455,
-      "dev": -4.11,
-      "mom3": -8.44,
-      "mom6": -7.05,
-      "dd": -8.44,
-      "score": -6.88,
+      "date": "2026-12-15",
+      "price": 39.8331,
+      "sma10m": 41.4632,
+      "dev": -3.93,
+      "mom3": -8.25,
+      "mom6": -6.86,
+      "dd": -8.25,
+      "score": -6.69,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -7378,33 +7378,33 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.0072227967543940785,
+          "gap": -0.006761464972887432,
           "recent": true
         },
         "rsi": {
-          "value": 58.152216486644576,
+          "value": 58.46251149971899,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.2617437440935171,
+          "hist": -0.25649793212770433,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5625749053872714,
-          "width": 0.39050241738561253,
+          "pctB": 0.5677093479769129,
+          "width": 0.3905714465870458,
           "squeeze": false,
           "state": "MID"
         }
       },
       "etf": {
-        "symbol": "VTI",
-        "name": "美國全市場 ETF",
-        "corr": 0.9935,
+        "symbol": "SPY",
+        "name": "標普500 ETF",
+        "corr": 0.9926,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.91
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -7453,7 +7453,7 @@
         "corr": 0.9935,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.91
+        "etfVolRatio": 0.85
       }
     },
     {
@@ -7502,7 +7502,7 @@
         "corr": 0.9826,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -7551,7 +7551,7 @@
         "corr": 0.9538,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.77
       }
     },
     {
@@ -7600,7 +7600,7 @@
         "corr": 0.9537,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.77
       }
     },
     {
@@ -7733,7 +7733,7 @@
         "corr": 0.9868,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -7782,7 +7782,7 @@
         "corr": 0.9867,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -7831,7 +7831,7 @@
         "corr": 0.9929,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.22
+        "etfVolRatio": 1.07
       }
     },
     {
@@ -7880,7 +7880,7 @@
         "corr": 0.9489,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -7929,7 +7929,7 @@
         "corr": 0.9488,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -7978,7 +7978,7 @@
         "corr": 0.7137,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -8027,7 +8027,7 @@
         "corr": 0.7142,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -8125,7 +8125,7 @@
         "corr": 0.9194,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -8174,7 +8174,7 @@
         "corr": 0.9772,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.02
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -8223,7 +8223,7 @@
         "corr": 0.9772,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.02
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -8272,7 +8272,7 @@
         "corr": 0.9594,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.27
+        "etfVolRatio": 0.93
       }
     },
     {
@@ -8321,7 +8321,7 @@
         "corr": 0.9594,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.27
+        "etfVolRatio": 0.93
       }
     },
     {
@@ -8370,7 +8370,7 @@
         "corr": 0.9753,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.34
+        "etfVolRatio": 0.27
       }
     },
     {
@@ -8419,7 +8419,7 @@
         "corr": 0.9754,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.34
+        "etfVolRatio": 0.27
       }
     },
     {
@@ -8468,7 +8468,7 @@
         "corr": 0.9242,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -8517,7 +8517,7 @@
         "corr": 0.9239,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -8692,7 +8692,7 @@
         "corr": 0.9253,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.9
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -8741,7 +8741,7 @@
         "corr": 0.9252,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.9
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -8790,7 +8790,7 @@
         "corr": 0.9975,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -8839,7 +8839,7 @@
         "corr": 0.9976,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -8888,21 +8888,21 @@
         "corr": 0.7117,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
       "key": "hangseng_stablefund",
       "provider": "hangseng",
       "name": "Stable Fund",
-      "date": "2026-12-11",
-      "price": 13.5185,
-      "sma10m": 13.9329,
-      "dev": -2.97,
-      "mom3": -4.45,
-      "mom6": -4.84,
-      "dd": -4.84,
-      "score": -4.35,
+      "date": "2026-12-15",
+      "price": 13.4726,
+      "sma10m": 13.9283,
+      "dev": -3.27,
+      "mom3": -4.77,
+      "mom6": -5.17,
+      "dd": -5.17,
+      "score": -4.67,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -8911,22 +8911,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.018351142205127235,
+          "gap": -0.01912977658323356,
           "recent": true
         },
         "rsi": {
-          "value": 53.087827220535694,
+          "value": 52.25493321785814,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.07402822310086787,
+          "hist": -0.07695745387009806,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.47578056031010585,
-          "width": 0.16345625264648844,
+          "pctB": 0.45614979013166657,
+          "width": 0.16357600210481663,
           "squeeze": false,
           "state": "MID"
         }
@@ -8937,7 +8937,7 @@
         "corr": 0.9079,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -8986,7 +8986,7 @@
         "corr": 0.9079,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -9035,7 +9035,7 @@
         "corr": 0.9131,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.48
+        "etfVolRatio": 1.32
       }
     },
     {
@@ -9182,7 +9182,7 @@
         "corr": 0.9544,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.44
+        "etfVolRatio": 1.46
       }
     },
     {
@@ -9231,7 +9231,7 @@
         "corr": 0.97,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -9280,7 +9280,7 @@
         "corr": 0.9702,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -9329,7 +9329,7 @@
         "corr": 0.9394,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -9378,7 +9378,7 @@
         "corr": 0.9396,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -9511,7 +9511,7 @@
         "corr": 0.9849,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.06
+        "etfVolRatio": 1.03
       }
     },
     {
@@ -9560,7 +9560,7 @@
         "corr": 0.9498,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -9609,7 +9609,7 @@
         "corr": 0.9501,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -9658,7 +9658,7 @@
         "corr": 0.9419,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.49
+        "etfVolRatio": 0.31
       }
     },
     {
@@ -9707,7 +9707,7 @@
         "corr": 0.9419,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.49
+        "etfVolRatio": 0.31
       }
     },
     {
@@ -9756,7 +9756,7 @@
         "corr": 0.9544,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -9805,7 +9805,7 @@
         "corr": 0.9545,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -9854,7 +9854,7 @@
         "corr": 0.9292,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -9903,7 +9903,7 @@
         "corr": 0.9288,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -9952,7 +9952,7 @@
         "corr": 0.9815,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -10001,7 +10001,7 @@
         "corr": 0.9816,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -10050,7 +10050,7 @@
         "corr": 0.9653,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -10099,7 +10099,7 @@
         "corr": 0.9657,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -10148,7 +10148,7 @@
         "corr": 0.6299,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -10197,7 +10197,7 @@
         "corr": 0.6298,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -10246,7 +10246,7 @@
         "corr": 0.9237,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -10295,7 +10295,7 @@
         "corr": 0.9245,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -10366,14 +10366,14 @@
       "key": "hangseng_valuechoicebalancedfund",
       "provider": "hangseng",
       "name": "ValueChoice Balanced Fund",
-      "date": "2026-12-11",
-      "price": 19.6431,
-      "sma10m": 20.4957,
-      "dev": -4.16,
-      "mom3": -7.39,
-      "mom6": -6.52,
-      "dd": -7.39,
-      "score": -6.31,
+      "date": "2026-12-15",
+      "price": 19.4637,
+      "sma10m": 20.4777,
+      "dev": -4.95,
+      "mom3": -8.24,
+      "mom6": -7.37,
+      "dd": -8.24,
+      "score": -7.15,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -10382,22 +10382,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.025627471095497678,
+          "gap": -0.02770456534720711,
           "recent": true
         },
         "rsi": {
-          "value": 56.56622817761495,
+          "value": 55.07330731762291,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.17361224059187652,
+          "hist": -0.18506112948076936,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.527939752442335,
-          "width": 0.3090837068018913,
+          "pctB": 0.49962608447994905,
+          "width": 0.30912449712715084,
           "squeeze": false,
           "state": "MID"
         }
@@ -10405,10 +10405,10 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9341,
+        "corr": 0.9343,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -10457,7 +10457,7 @@
         "corr": 0.9341,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -10634,7 +10634,7 @@
         "corr": 0.9467,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.11
+        "etfVolRatio": 0.99
       }
     },
     {
@@ -10683,7 +10683,7 @@
         "corr": 0.9953,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {
@@ -10732,7 +10732,7 @@
         "corr": 0.9197,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -10781,7 +10781,7 @@
         "corr": 0.95,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -10830,7 +10830,7 @@
         "corr": 0.9499,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -10879,7 +10879,7 @@
         "corr": 0.9688,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.97
+        "etfVolRatio": 0.85
       }
     },
     {
@@ -10928,7 +10928,7 @@
         "corr": 0.9185,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.48
+        "etfVolRatio": 1.32
       }
     },
     {
@@ -10977,7 +10977,7 @@
         "corr": 0.9185,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.48
+        "etfVolRatio": 1.32
       }
     },
     {
@@ -11026,7 +11026,7 @@
         "corr": 0.9105,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.82
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -11075,7 +11075,7 @@
         "corr": 0.9104,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.82
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -11124,7 +11124,7 @@
         "corr": 0.885,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -11173,7 +11173,7 @@
         "corr": 0.8844,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -11222,7 +11222,7 @@
         "corr": 0.8792,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -11271,7 +11271,7 @@
         "corr": 0.8791,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -11320,7 +11320,7 @@
         "corr": 0.8808,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -11369,7 +11369,7 @@
         "corr": 0.8807,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -11418,7 +11418,7 @@
         "corr": 0.9689,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.82
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -11467,7 +11467,7 @@
         "corr": 0.9689,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.82
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -11600,7 +11600,7 @@
         "corr": 0.9196,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -11649,7 +11649,7 @@
         "corr": 0.9197,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.16
+        "etfVolRatio": 1.01
       }
     },
     {
@@ -11698,7 +11698,7 @@
         "corr": 0.9993,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -11747,21 +11747,21 @@
         "corr": 0.9876,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
       "key": "hangseng_valuechoiceasiapacificequitytrackerfund",
       "provider": "hangseng",
       "name": "ValueChoice Asia Pacific Equity Tracker Fund",
-      "date": "2026-12-11",
-      "price": 19.4974,
-      "sma10m": 21.0309,
-      "dev": -7.29,
-      "mom3": -12.63,
-      "mom6": -13.65,
-      "dd": -13.65,
-      "score": -12.07,
+      "date": "2026-12-15",
+      "price": 18.9467,
+      "sma10m": 20.9759,
+      "dev": -9.67,
+      "mom3": -15.1,
+      "mom6": -16.09,
+      "dd": -16.09,
+      "score": -14.51,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -11770,33 +11770,33 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.05382023887843013,
+          "gap": -0.060135915066215184,
           "recent": true
         },
         "rsi": {
-          "value": 55.1506027394987,
+          "value": 52.93592903960113,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.18930735461073733,
+          "hist": -0.22445174207512508,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5559491092601108,
-          "width": 0.5914067244109239,
+          "pctB": 0.5090887979973266,
+          "width": 0.5915102617977444,
           "squeeze": false,
           "state": "MID"
         }
       },
       "etf": {
-        "symbol": "EEM",
-        "name": "MSCI新興市場 ETF",
-        "corr": 0.9658,
+        "symbol": "AAXJ",
+        "name": "MSCI亞洲(日本除外) ETF",
+        "corr": 0.9669,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.73
       }
     },
     {
@@ -11845,21 +11845,21 @@
         "corr": 0.9658,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.84
+        "etfVolRatio": 0.77
       }
     },
     {
       "key": "hangseng_valuechoiceeuropeequitytrackerfund",
       "provider": "hangseng",
       "name": "ValueChoice Europe Equity Tracker Fund",
-      "date": "2026-12-11",
-      "price": 25.9156,
-      "sma10m": 26.1795,
-      "dev": -1.01,
-      "mom3": -5.17,
-      "mom6": -1.11,
-      "dd": -5.17,
-      "score": -2.31,
+      "date": "2026-12-15",
+      "price": 25.7392,
+      "sma10m": 26.1619,
+      "dev": -1.62,
+      "mom3": -5.82,
+      "mom6": -1.78,
+      "dd": -5.82,
+      "score": -2.96,
       "state": "WARN",
       "isEquity": true,
       "tech": {
@@ -11868,22 +11868,22 @@
         "cross": {
           "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": -0.001244685219618069,
+          "gap": -0.0028213201348434858,
           "recent": false
         },
         "rsi": {
-          "value": 62.78442113121662,
+          "value": 61.594912318392254,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.10431633526419914,
+          "hist": -0.11557377116163625,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.65403467752262,
-          "width": 0.3721266769793774,
+          "pctB": 0.6359668731825683,
+          "width": 0.37142543177104725,
           "squeeze": false,
           "state": "MID"
         }
@@ -11891,10 +11891,10 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9641,
+        "corr": 0.9657,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -11943,21 +11943,21 @@
         "corr": 0.9641,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
       "key": "hangseng_valuechoicenorthamericaequitytrackerfund",
       "provider": "hangseng",
       "name": "ValueChoice North America Equity Tracker Fund",
-      "date": "2026-12-11",
-      "price": 54.0902,
-      "sma10m": 56.1459,
-      "dev": -3.66,
-      "mom3": -8.43,
-      "mom6": -6.88,
-      "dd": -8.43,
-      "score": -6.7,
+      "date": "2026-12-15",
+      "price": 54.1954,
+      "sma10m": 56.1564,
+      "dev": -3.49,
+      "mom3": -8.25,
+      "mom6": -6.69,
+      "dd": -8.25,
+      "score": -6.52,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -11966,22 +11966,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.007243057344187176,
+          "gap": -0.006806966859915109,
           "recent": true
         },
         "rsi": {
-          "value": 57.792927491926896,
+          "value": 58.07679866789042,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.3756595833103882,
+          "hist": -0.3689459650767697,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5619955561569141,
-          "width": 0.3731263937275724,
+          "pctB": 0.5670434668656645,
+          "width": 0.3731919730901898,
           "squeeze": true,
           "state": "MID"
         }
@@ -11989,10 +11989,10 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.999,
+        "corr": 0.9987,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -12041,7 +12041,7 @@
         "corr": 0.999,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -12139,7 +12139,7 @@
         "corr": 0.9445,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.51
+        "etfVolRatio": 1.4
       }
     },
     {
@@ -12188,7 +12188,7 @@
         "corr": 0.9828,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.43
+        "etfVolRatio": 0.37
       }
     },
     {
@@ -12237,7 +12237,7 @@
         "corr": 0.9607,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -12286,7 +12286,7 @@
         "corr": 0.973,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.34
+        "etfVolRatio": 0.27
       }
     },
     {
@@ -12335,7 +12335,7 @@
         "corr": 0.9762,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -12384,7 +12384,7 @@
         "corr": 0.993,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.83
+        "etfVolRatio": 0.75
       }
     },
     {
@@ -12433,7 +12433,7 @@
         "corr": 0.925,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.31
+        "etfVolRatio": 0.9
       }
     },
     {
@@ -12531,7 +12531,7 @@
         "corr": 0.9557,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.97
+        "etfVolRatio": 0.85
       }
     },
     {
@@ -12575,7 +12575,7 @@
         "corr": 0.8908,
         "months": 32,
         "matched": false,
-        "etfVolRatio": 0.98
+        "etfVolRatio": 0.82
       }
     },
     {

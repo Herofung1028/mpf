@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T16:00:55.401Z",
+ "updated": "2026-12-15T02:15:15.178Z",
  "rule": {
   "look": 6,
   "top": 2,
@@ -11,12 +11,20 @@
    "label": "友邦精選",
    "asOfYm": "2026-11",
    "nEquity": 9,
-   "lastDaily": "2026-12-10",
+   "lastDaily": "2026-12-11",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [
     {
      "rank": 1,
+     "key": "aia_greenfund",
+     "base": "aia_greenfund",
+     "name": "Green Fund",
+     "zh": "綠色退休基金",
+     "mom": -0.01202
+    },
+    {
+     "rank": 2,
      "key": "aia_europeanequityfund",
      "base": "aia_europeanequityfund",
      "name": "European Equity Fund",
@@ -24,7 +32,7 @@
      "mom": -0.03149
     },
     {
-     "rank": 2,
+     "rank": 3,
      "key": "aia_americanfund",
      "base": "aia_americanfund",
      "name": "American Fund",
@@ -32,7 +40,7 @@
      "mom": -0.03371
     },
     {
-     "rank": 3,
+     "rank": 4,
      "key": "aia_northamericanequityfund",
      "base": "aia_northamericanequityfund",
      "name": "North American Equity Fund",
@@ -40,7 +48,7 @@
      "mom": -0.03711
     },
     {
-     "rank": 4,
+     "rank": 5,
      "key": "aia_worldfund",
      "base": "aia_worldfund",
      "name": "World Fund",
@@ -48,7 +56,7 @@
      "mom": -0.04669
     },
     {
-     "rank": 5,
+     "rank": 6,
      "key": "aia_eurasiafund",
      "base": "aia_eurasiafund",
      "name": "Eurasia Fund",
@@ -56,7 +64,7 @@
      "mom": -0.07175
     },
     {
-     "rank": 6,
+     "rank": 7,
      "key": "aia_hongkongandchinafund",
      "base": "aia_hongkongandchinafund",
      "name": "Hong Kong and China Fund",
@@ -64,7 +72,7 @@
      "mom": -0.07509
     },
     {
-     "rank": 7,
+     "rank": 8,
      "key": "aia_asianequityfund",
      "base": "aia_asianequityfund",
      "name": "Asian Equity Fund",
@@ -72,7 +80,7 @@
      "mom": -0.13894
     },
     {
-     "rank": 8,
+     "rank": 9,
      "key": "aia_greaterchinaequityfund",
      "base": "aia_greaterchinaequityfund",
      "name": "Greater China Equity Fund",
@@ -104,10 +112,10 @@
    },
    "quality": {
     "daily": true,
-    "checked": 0,
+    "checked": 8,
     "total": 9,
     "maxDiff": 0,
-    "lastCmp": null,
+    "lastCmp": "2026-11-30",
     "excluded": []
    },
    "perf": {
@@ -125,10 +133,10 @@
      "2026-02"
     ],
     "rotation": {
-     "y1": 0.15085609930790334,
-     "y3": 0.20290953516455645,
-     "y5": 0.10763944976306616,
-     "all": 0.10707713725872159,
+     "y1": 0.13015940364470202,
+     "y3": 0.19565493448452687,
+     "y5": 0.10362657867867542,
+     "all": 0.10331655423972586,
      "mdd": 0.1545099721127926
     },
     "caf": {
@@ -139,10 +147,10 @@
      "mdd": 0.20404149996609477
     },
     "ew": {
-     "y1": 0.07039542448562508,
-     "y3": 0.16414678132722926,
-     "y5": 0.0810231491141089,
-     "all": 0.07130413720388118,
+     "y1": 0.06606210005315716,
+     "y3": 0.16257370269979687,
+     "y5": 0.08014645849101809,
+     "all": 0.07048960842138952,
      "mdd": 0.2624610139054382
     },
     "switchesPerYear": 3.4
@@ -704,8 +712,8 @@
       "北美股票基金",
       "綠色退休基金"
      ],
-     "ret": -0.01715,
-     "ew": -0.02977,
+     "ret": -0.03483,
+     "ew": -0.0337,
      "months": 1
     },
     {
@@ -720,19 +728,19 @@
   },
   "fidelity": {
    "label": "富達退休集成",
-   "asOfYm": "2026-10",
+   "asOfYm": "2026-11",
    "nEquity": 6,
-   "lastDaily": "2026-12-09",
-   "asOfDate": "2026-10-31",
-   "lag": 1,
+   "lastDaily": "2026-12-10",
+   "asOfDate": "2026-11-30",
+   "lag": 0,
    "ranking": [
     {
      "rank": 1,
-     "key": "fidelity_globalequityfund",
-     "base": "fidelity_globalequityfund",
-     "name": "Global Equity Fund",
-     "zh": "環球股票基金",
-     "mom": 0.0451
+     "key": "fidelity_europeanequityfund",
+     "base": "fidelity_europeanequityfund",
+     "name": "European Equity Fund",
+     "zh": "歐洲股票基金",
+     "mom": -0.00821
     },
     {
      "rank": 2,
@@ -740,39 +748,39 @@
      "base": "fidelity_americasequityfund",
      "name": "Americas Equity Fund",
      "zh": "美洲股票基金",
-     "mom": 0.04243
+     "mom": -0.03339
     },
     {
      "rank": 3,
-     "key": "fidelity_europeanequityfund",
-     "base": "fidelity_europeanequityfund",
-     "name": "European Equity Fund",
-     "zh": "歐洲股票基金",
-     "mom": 0.03471
+     "key": "fidelity_globalequityfund",
+     "base": "fidelity_globalequityfund",
+     "name": "Global Equity Fund",
+     "zh": "環球股票基金",
+     "mom": -0.05613
     },
     {
      "rank": 4,
-     "key": "fidelity_asiapacificequityfund",
-     "base": "fidelity_asiapacificequityfund",
-     "name": "Asia Pacific Equity Fund",
-     "zh": "亞太股票基金",
-     "mom": 0.00853
-    },
-    {
-     "rank": 5,
      "key": "fidelity_fidelityhongkongtrackerfund",
      "base": "fidelity_fidelityhongkongtrackerfund",
      "name": "Fidelity Hong Kong Tracker Fund",
      "zh": "富達香港盈富基金",
-     "mom": -0.0765
+     "mom": -0.0749
     },
     {
-     "rank": 6,
+     "rank": 5,
      "key": "fidelity_hongkongequityfund",
      "base": "fidelity_hongkongequityfund",
      "name": "Hong Kong Equity Fund",
      "zh": "香港股票基金",
-     "mom": -0.09694
+     "mom": -0.10682
+    },
+    {
+     "rank": 6,
+     "key": "fidelity_asiapacificequityfund",
+     "base": "fidelity_asiapacificequityfund",
+     "name": "Asia Pacific Equity Fund",
+     "zh": "亞太股票基金",
+     "mom": -0.1408
     }
    ],
    "aliases": {},
@@ -786,32 +794,12 @@
     }
    ],
    "picks": [
-    {
-     "key": "fidelity_globalequityfund",
-     "base": "fidelity_globalequityfund",
-     "name": "Global Equity Fund",
-     "zh": "環球股票基金"
-    },
-    {
-     "key": "fidelity_americasequityfund",
-     "base": "fidelity_americasequityfund",
-     "name": "Americas Equity Fund",
-     "zh": "美洲股票基金"
-    }
+    null,
+    null
    ],
    "model": [
-    {
-     "key": "fidelity_americasequityfund",
-     "base": "fidelity_americasequityfund",
-     "name": "Americas Equity Fund",
-     "zh": "美洲股票基金"
-    },
-    {
-     "key": "fidelity_globalequityfund",
-     "base": "fidelity_globalequityfund",
-     "name": "Global Equity Fund",
-     "zh": "環球股票基金"
-    }
+    null,
+    null
    ],
    "cash": {
     "key": "fidelity_mpfconservativefund",
@@ -834,9 +822,9 @@
     "excluded": []
    },
    "perf": {
-    "months": 63,
+    "months": 64,
     "from": "2021-08",
-    "to": "2026-10",
+    "to": "2026-11",
     "gaps": [
      "2025-05",
      "2025-06",
@@ -848,27 +836,27 @@
      "2026-02"
     ],
     "rotation": {
-     "y1": 0.14133981487366087,
-     "y3": 0.20619840306810477,
-     "y5": 0.07262890967208602,
-     "all": 0.07339298084625145,
+     "y1": 0.10221206674566585,
+     "y3": 0.18922209575703697,
+     "y5": 0.0673969771119225,
+     "all": 0.06426547562753893,
      "mdd": 0.19429061269736658
     },
     "caf": {
-     "y1": 0.07002765614196815,
-     "y3": 0.13528489669426325,
-     "y5": 0.04919623380179017,
-     "all": 0.04902566576638767,
+     "y1": 0.05273726712978877,
+     "y3": 0.10513264180705018,
+     "y5": 0.047168458119253964,
+     "all": 0.0445355086600967,
      "mdd": 0.2066233238520927
     },
     "ew": {
-     "y1": 0.05758505565010075,
-     "y3": 0.16350064759600635,
-     "y5": 0.028966930874321006,
-     "all": 0.02599917115974515,
+     "y1": 0.032663752024388204,
+     "y3": 0.1356135085121699,
+     "y5": 0.032893970750790924,
+     "all": 0.0199459706526679,
      "mdd": 0.352789817784795
     },
-    "switchesPerYear": 2.3
+    "switchesPerYear": 2.5
    },
    "history": [
     {
@@ -1427,6 +1415,16 @@
       "美洲股票基金",
       "環球股票基金"
      ],
+     "ret": -0.03887,
+     "ew": -0.02899,
+     "months": 1
+    },
+    {
+     "ym": "2026-11",
+     "picks": [
+      "保守基金",
+      "保守基金"
+     ],
      "ret": null
     }
    ]
@@ -1462,73 +1460,6 @@
      "name": "North American Equity Fund",
      "zh": "北美股票基金",
      "mom": -0.03319
-    },
-    {
-     "rank": 4,
-     "key": "hangseng_valuechoicenorthamericaequitytrackerfund",
-     "base": "hangseng_valuechoicenorthamericaequitytrackerfund",
-     "name": "ValueChoice North America Equity Tracker Fund",
-     "zh": "智優逸北美股票追蹤指數基金",
-     "mom": -0.03795
-    },
-    {
-     "rank": 5,
-     "key": "hangseng_globalequityfund",
-     "base": "hangseng_globalequityfund",
-     "name": "Global Equity Fund",
-     "zh": "環球股票基金",
-     "mom": -0.05786
-    },
-    {
-     "rank": 6,
-     "key": "hangseng_hangsengchinaenterprisesindextrackingfund",
-     "base": "hangseng_hangsengchinaenterprisesindextrackingfund",
-     "name": "Hang Seng China Enterprises Index Tracking Fund",
-     "zh": "恒生中國企業指數基金",
-     "mom": -0.07836
-    },
-    {
-     "rank": 7,
-     "key": "hangseng_hangsengindextrackingfund",
-     "base": "hangseng_hangsengindextrackingfund",
-     "name": "Hang Seng Index Tracking Fund",
-     "zh": "恒指基金",
-     "mom": -0.08494
-    },
-    {
-     "rank": 8,
-     "key": "hangseng_hongkongandchineseequityfund",
-     "base": "hangseng_hongkongandchineseequityfund",
-     "name": "Hong Kong and Chinese Equity Fund",
-     "zh": "中港股票基金",
-     "mom": -0.14829
-    },
-    {
-     "rank": 9,
-     "key": "hangseng_valuechoiceasiapacificequitytrackerfund",
-     "base": "hangseng_valuechoiceasiapacificequitytrackerfund",
-     "name": "ValueChoice Asia Pacific Equity Tracker Fund",
-     "zh": "智優逸亞太股票追蹤指數基金",
-     "mom": -0.14929,
-     "aliases": [
-      "hangseng_valuechoiceasiapacificequityfund"
-     ]
-    },
-    {
-     "rank": 10,
-     "key": "hangseng_asiapacificequityfund",
-     "base": "hangseng_asiapacificequityfund",
-     "name": "Asia Pacific Equity Fund",
-     "zh": "亞太股票基金",
-     "mom": -0.18243
-    },
-    {
-     "rank": 11,
-     "key": "hangseng_chineseequityfund",
-     "base": "hangseng_chineseequityfund",
-     "name": "Chinese Equity Fund",
-     "zh": "中國股票基金",
-     "mom": -0.21794
     }
    ],
    "aliases": {
@@ -1557,11 +1488,76 @@
    },
    "quality": {
     "daily": true,
-    "checked": 0,
+    "checked": 3,
     "total": 11,
-    "maxDiff": 0,
-    "lastCmp": null,
-    "excluded": []
+    "maxDiff": 0.00416,
+    "lastCmp": "2026-11-30",
+    "excluded": [
+     {
+      "key": "hangseng_asiapacificequityfund",
+      "base": "hangseng_asiapacificequityfund",
+      "name": "Asia Pacific Equity Fund",
+      "zh": "亞太股票基金",
+      "issue": "mismatch",
+      "detail": "2026-11-30 每日價 37.7023 與積金局官方價 39.0151 相差 3.36%"
+     },
+     {
+      "key": "hangseng_chineseequityfund",
+      "base": "hangseng_chineseequityfund",
+      "name": "Chinese Equity Fund",
+      "zh": "中國股票基金",
+      "issue": "mismatch",
+      "detail": "2026-11-30 每日價 13.3028 與積金局官方價 13.4571 相差 1.15%"
+     },
+     {
+      "key": "hangseng_globalequityfund",
+      "base": "hangseng_globalequityfund",
+      "name": "Global Equity Fund",
+      "zh": "環球股票基金",
+      "issue": "mismatch",
+      "detail": "2026-11-30 每日價 32.4173 與積金局官方價 32.6284 相差 0.65%"
+     },
+     {
+      "key": "hangseng_hangsengchinaenterprisesindextrackingfund",
+      "base": "hangseng_hangsengchinaenterprisesindextrackingfund",
+      "name": "Hang Seng China Enterprises Index Tracking Fund",
+      "zh": "恒生中國企業指數基金",
+      "issue": "mismatch",
+      "detail": "2026-11-30 每日價 8.1163 與積金局官方價 8.1848 相差 0.84%"
+     },
+     {
+      "key": "hangseng_hangsengindextrackingfund",
+      "base": "hangseng_hangsengindextrackingfund",
+      "name": "Hang Seng Index Tracking Fund",
+      "zh": "恒指基金",
+      "issue": "mismatch",
+      "detail": "2026-11-30 每日價 27.0444 與積金局官方價 27.2902 相差 0.90%"
+     },
+     {
+      "key": "hangseng_hongkongandchineseequityfund",
+      "base": "hangseng_hongkongandchineseequityfund",
+      "name": "Hong Kong and Chinese Equity Fund",
+      "zh": "中港股票基金",
+      "issue": "mismatch",
+      "detail": "2026-11-30 每日價 23.3586 與積金局官方價 23.5926 相差 0.99%"
+     },
+     {
+      "key": "hangseng_valuechoiceasiapacificequitytrackerfund",
+      "base": "hangseng_valuechoiceasiapacificequitytrackerfund",
+      "name": "ValueChoice Asia Pacific Equity Tracker Fund",
+      "zh": "智優逸亞太股票追蹤指數基金",
+      "issue": "mismatch",
+      "detail": "2026-11-30 每日價 19.2091 與積金局官方價 19.8318 相差 3.14%"
+     },
+     {
+      "key": "hangseng_valuechoicenorthamericaequitytrackerfund",
+      "base": "hangseng_valuechoicenorthamericaequitytrackerfund",
+      "name": "ValueChoice North America Equity Tracker Fund",
+      "zh": "智優逸北美股票追蹤指數基金",
+      "issue": "mismatch",
+      "detail": "2026-11-30 每日價 55.879 與積金局官方價 56.254 相差 0.67%"
+     }
+    ]
    },
    "perf": {
     "months": 64,
@@ -2173,43 +2169,43 @@
   },
   "hsbc": {
    "label": "滙豐智選",
-   "asOfYm": "2026-10",
+   "asOfYm": "2026-11",
    "nEquity": 11,
-   "lastDaily": "2026-12-10",
-   "asOfDate": "2026-10-31",
-   "lag": 1,
+   "lastDaily": "2026-12-11",
+   "asOfDate": "2026-11-30",
+   "lag": 0,
    "ranking": [
     {
      "rank": 1,
-     "key": "hsbc_valuechoicenorthamericaequitytrackerfund",
-     "base": "hsbc_valuechoicenorthamericaequitytrackerfund",
-     "name": "ValueChoice North America Equity Tracker Fund",
-     "zh": "智優逸北美股票追蹤指數基金",
-     "mom": 0.05237
-    },
-    {
-     "rank": 2,
-     "key": "hsbc_northamericanequityfund",
-     "base": "hsbc_northamericanequityfund",
-     "name": "North American Equity Fund",
-     "zh": "北美股票基金",
-     "mom": 0.0485
-    },
-    {
-     "rank": 3,
      "key": "hsbc_europeanequityfund",
      "base": "hsbc_europeanequityfund",
      "name": "European Equity Fund",
      "zh": "歐洲股票基金",
-     "mom": 0.04545
+     "mom": -0.00852
     },
     {
-     "rank": 4,
+     "rank": 2,
      "key": "hsbc_valuechoiceeuropeequitytrackerfund",
      "base": "hsbc_valuechoiceeuropeequitytrackerfund",
      "name": "ValueChoice Europe Equity Tracker Fund",
      "zh": "智優逸歐洲股票追蹤指數基金",
-     "mom": 0.03544
+     "mom": -0.01208
+    },
+    {
+     "rank": 3,
+     "key": "hsbc_northamericanequityfund",
+     "base": "hsbc_northamericanequityfund",
+     "name": "North American Equity Fund",
+     "zh": "北美股票基金",
+     "mom": -0.02915
+    },
+    {
+     "rank": 4,
+     "key": "hsbc_valuechoicenorthamericaequitytrackerfund",
+     "base": "hsbc_valuechoicenorthamericaequitytrackerfund",
+     "name": "ValueChoice North America Equity Tracker Fund",
+     "zh": "智優逸北美股票追蹤指數基金",
+     "mom": -0.0315
     },
     {
      "rank": 5,
@@ -2217,50 +2213,50 @@
      "base": "hsbc_globalequityfund",
      "name": "Global Equity Fund",
      "zh": "環球股票基金",
-     "mom": 0.0292
+     "mom": -0.05172
     },
     {
      "rank": 6,
+     "key": "hsbc_hangsengchinaenterprisesindextrackingfund",
+     "base": "hsbc_hangsengchinaenterprisesindextrackingfund",
+     "name": "Hang Seng China Enterprises Index Tracking Fund",
+     "zh": "恒生中國企業指數基金",
+     "mom": -0.07059
+    },
+    {
+     "rank": 7,
+     "key": "hsbc_hangsengindextrackingfund",
+     "base": "hsbc_hangsengindextrackingfund",
+     "name": "Hang Seng Index Tracking Fund",
+     "zh": "恒指基金",
+     "mom": -0.07663
+    },
+    {
+     "rank": 8,
      "key": "hsbc_valuechoiceasiapacificequitytrackerfund",
      "base": "hsbc_valuechoiceasiapacificequitytrackerfund",
      "name": "ValueChoice Asia Pacific Equity Tracker Fund",
      "zh": "智優逸亞太股票追蹤指數基金",
-     "mom": -0.00239,
+     "mom": -0.12172,
      "aliases": [
       "hsbc_valuechoiceasiapacificequityfund"
      ]
     },
     {
-     "rank": 7,
-     "key": "hsbc_asiapacificequityfund",
-     "base": "hsbc_asiapacificequityfund",
-     "name": "Asia Pacific Equity Fund",
-     "zh": "亞太股票基金",
-     "mom": -0.03919
-    },
-    {
-     "rank": 8,
-     "key": "hsbc_hangsengchinaenterprisesindextrackingfund",
-     "base": "hsbc_hangsengchinaenterprisesindextrackingfund",
-     "name": "Hang Seng China Enterprises Index Tracking Fund",
-     "zh": "恒生中國企業指數基金",
-     "mom": -0.07679
-    },
-    {
      "rank": 9,
-     "key": "hsbc_hangsengindextrackingfund",
-     "base": "hsbc_hangsengindextrackingfund",
-     "name": "Hang Seng Index Tracking Fund",
-     "zh": "恒指基金",
-     "mom": -0.07877
-    },
-    {
-     "rank": 10,
      "key": "hsbc_hongkongandchineseequityfund",
      "base": "hsbc_hongkongandchineseequityfund",
      "name": "Hong Kong and Chinese Equity Fund",
      "zh": "中港股票基金",
-     "mom": -0.12169
+     "mom": -0.13975
+    },
+    {
+     "rank": 10,
+     "key": "hsbc_asiapacificequityfund",
+     "base": "hsbc_asiapacificequityfund",
+     "name": "Asia Pacific Equity Fund",
+     "zh": "亞太股票基金",
+     "mom": -0.15396
     },
     {
      "rank": 11,
@@ -2268,7 +2264,7 @@
      "base": "hsbc_chineseequityfund",
      "name": "Chinese Equity Fund",
      "zh": "中國股票基金",
-     "mom": -0.174
+     "mom": -0.20887
     }
    ],
    "aliases": {
@@ -2276,32 +2272,12 @@
    },
    "ended": [],
    "picks": [
-    {
-     "key": "hsbc_valuechoicenorthamericaequitytrackerfund",
-     "base": "hsbc_valuechoicenorthamericaequitytrackerfund",
-     "name": "ValueChoice North America Equity Tracker Fund",
-     "zh": "智優逸北美股票追蹤指數基金"
-    },
-    {
-     "key": "hsbc_northamericanequityfund",
-     "base": "hsbc_northamericanequityfund",
-     "name": "North American Equity Fund",
-     "zh": "北美股票基金"
-    }
+    null,
+    null
    ],
    "model": [
-    {
-     "key": "hsbc_valuechoicenorthamericaequitytrackerfund",
-     "base": "hsbc_valuechoicenorthamericaequitytrackerfund",
-     "name": "ValueChoice North America Equity Tracker Fund",
-     "zh": "智優逸北美股票追蹤指數基金"
-    },
-    {
-     "key": "hsbc_northamericanequityfund",
-     "base": "hsbc_northamericanequityfund",
-     "name": "North American Equity Fund",
-     "zh": "北美股票基金"
-    }
+    null,
+    null
    ],
    "cash": {
     "key": "hsbc_mpfconservativefund",
@@ -2324,9 +2300,9 @@
     "excluded": []
    },
    "perf": {
-    "months": 63,
+    "months": 64,
     "from": "2021-08",
-    "to": "2026-10",
+    "to": "2026-11",
     "gaps": [
      "2025-05",
      "2025-06",
@@ -2338,27 +2314,27 @@
      "2026-02"
     ],
     "rotation": {
-     "y1": 0.058552823742330284,
-     "y3": 0.26627222677974904,
-     "y5": 0.1335073035415686,
-     "all": 0.13563904647957026,
+     "y1": 0.031603955600829625,
+     "y3": 0.2177152901092927,
+     "y5": 0.12680177748781207,
+     "all": 0.12593976805013862,
      "mdd": 0.1440773263399443
     },
     "caf": {
-     "y1": 0.0725571087623591,
-     "y3": 0.13142096684973392,
-     "y5": 0.05412270461923119,
-     "all": 0.05339697106253993,
+     "y1": 0.0528637558312548,
+     "y3": 0.1015060402852681,
+     "y5": 0.05190241135998841,
+     "all": 0.048498862430468304,
      "mdd": 0.18762718762718766
     },
     "ew": {
-     "y1": 0.029547983164062153,
-     "y3": 0.168411372531301,
-     "y5": 0.04714442803627383,
-     "all": 0.0452297995203661,
+     "y1": 0.00805319882786204,
+     "y3": 0.13943128290136042,
+     "y5": 0.048754665822920984,
+     "all": 0.039298179258553834,
      "mdd": 0.3070247387822961
     },
-    "switchesPerYear": 3.1
+    "switchesPerYear": 3.2
    },
    "history": [
     {
@@ -2917,81 +2893,91 @@
       "智優逸北美股票追蹤指數基金",
       "北美股票基金"
      ],
+     "ret": -0.03454,
+     "ew": -0.02631,
+     "months": 1
+    },
+    {
+     "ym": "2026-11",
+     "picks": [
+      "保守基金",
+      "保守基金"
+     ],
      "ret": null
     }
    ]
   },
   "bct": {
    "label": "BCT積金之選",
-   "asOfYm": "2026-10",
+   "asOfYm": "2026-11",
    "nEquity": 8,
    "lastDaily": null,
-   "asOfDate": "2026-10-31",
-   "lag": 1,
+   "asOfDate": "2026-11-30",
+   "lag": 0,
    "ranking": [
     {
      "rank": 1,
-     "key": "bct_bctusequityfund",
-     "base": "bct_bctusequityfund",
-     "name": "BCT (Pro) U.S. Equity Fund",
-     "zh": "BCT 美國股票基金",
-     "mom": 0.04812
-    },
-    {
-     "rank": 2,
-     "key": "bct_bctglobalequityfund",
-     "base": "bct_bctglobalequityfund",
-     "name": "BCT (Pro) Global Equity Fund",
-     "zh": "BCT環球股票基金",
-     "mom": 0.03936
-    },
-    {
-     "rank": 3,
-     "key": "bct_bctworldequityfund",
-     "base": "bct_bctworldequityfund",
-     "name": "BCT (Pro) World Equity Fund",
-     "zh": "BCT 世界股票基金",
-     "mom": 0.03767
-    },
-    {
-     "rank": 4,
      "key": "bct_bcteuropeanequityfund",
      "base": "bct_bcteuropeanequityfund",
      "name": "BCT (Pro) European Equity Fund",
      "zh": "BCT歐洲股票基金",
-     "mom": 0.01695
+     "mom": -0.02978
+    },
+    {
+     "rank": 2,
+     "key": "bct_bctusequityfund",
+     "base": "bct_bctusequityfund",
+     "name": "BCT (Pro) U.S. Equity Fund",
+     "zh": "BCT 美國股票基金",
+     "mom": -0.03918
+    },
+    {
+     "rank": 3,
+     "key": "bct_bctglobalequityfund",
+     "base": "bct_bctglobalequityfund",
+     "name": "BCT (Pro) Global Equity Fund",
+     "zh": "BCT環球股票基金",
+     "mom": -0.04717
+    },
+    {
+     "rank": 4,
+     "key": "bct_bctworldequityfund",
+     "base": "bct_bctworldequityfund",
+     "name": "BCT (Pro) World Equity Fund",
+     "zh": "BCT 世界股票基金",
+     "mom": -0.0487
     },
     {
      "rank": 5,
-     "key": "bct_bctgreaterchinaequityfund",
-     "base": "bct_bctgreaterchinaequityfund",
-     "name": "BCT (Pro) Greater China Equity Fund",
-     "zh": "BCT大中華股票基金",
-     "mom": -0.01458
-    },
-    {
-     "rank": 6,
-     "key": "bct_bctasianequityfund",
-     "base": "bct_bctasianequityfund",
-     "name": "BCT (Pro) Asian Equity Fund",
-     "zh": "BCT亞洲股票基金",
-     "mom": -0.02186
-    },
-    {
-     "rank": 7,
      "key": "bct_bcthangsengindextrackingfund",
      "base": "bct_bcthangsengindextrackingfund",
      "name": "BCT (Pro) Hang Seng Index Tracking Fund",
      "zh": "BCT恒指基金",
-     "mom": -0.07739
+     "mom": -0.07479
     },
     {
-     "rank": 8,
+     "rank": 6,
+     "key": "bct_bctgreaterchinaequityfund",
+     "base": "bct_bctgreaterchinaequityfund",
+     "name": "BCT (Pro) Greater China Equity Fund",
+     "zh": "BCT大中華股票基金",
+     "mom": -0.11097
+    },
+    {
+     "rank": 7,
      "key": "bct_bctchinaandhongkongequityfund",
      "base": "bct_bctchinaandhongkongequityfund",
      "name": "BCT (Pro) China and Hong Kong Equity Fund",
      "zh": "BCT中國及香港股票基金",
-     "mom": -0.1132
+     "mom": -0.12189
+    },
+    {
+     "rank": 8,
+     "key": "bct_bctasianequityfund",
+     "base": "bct_bctasianequityfund",
+     "name": "BCT (Pro) Asian Equity Fund",
+     "zh": "BCT亞洲股票基金",
+     "mom": -0.15169
     }
    ],
    "aliases": {},
@@ -3005,32 +2991,12 @@
     }
    ],
    "picks": [
-    {
-     "key": "bct_bctusequityfund",
-     "base": "bct_bctusequityfund",
-     "name": "BCT (Pro) U.S. Equity Fund",
-     "zh": "BCT 美國股票基金"
-    },
-    {
-     "key": "bct_bctglobalequityfund",
-     "base": "bct_bctglobalequityfund",
-     "name": "BCT (Pro) Global Equity Fund",
-     "zh": "BCT環球股票基金"
-    }
+    null,
+    null
    ],
    "model": [
-    {
-     "key": "bct_bctusequityfund",
-     "base": "bct_bctusequityfund",
-     "name": "BCT (Pro) U.S. Equity Fund",
-     "zh": "BCT 美國股票基金"
-    },
-    {
-     "key": "bct_bctglobalequityfund",
-     "base": "bct_bctglobalequityfund",
-     "name": "BCT (Pro) Global Equity Fund",
-     "zh": "BCT環球股票基金"
-    }
+    null,
+    null
    ],
    "cash": {
     "key": "bct_bctmpfconservativefund",
@@ -3053,9 +3019,9 @@
     "excluded": []
    },
    "perf": {
-    "months": 63,
+    "months": 64,
     "from": "2021-08",
-    "to": "2026-10",
+    "to": "2026-11",
     "gaps": [
      "2025-05",
      "2025-06",
@@ -3067,27 +3033,27 @@
      "2026-02"
     ],
     "rotation": {
-     "y1": 0.07986547334427807,
-     "y3": 0.23668546450284955,
-     "y5": 0.11376291386392512,
-     "all": 0.11401679942248144,
-     "mdd": 0.09387942005774552
+     "y1": 0.05036227224355594,
+     "y3": 0.20474934725604688,
+     "y5": 0.11526593195114376,
+     "all": 0.10529165725030443,
+     "mdd": 0.09516379461495039
     },
     "caf": {
-     "y1": 0.09059097978227038,
-     "y3": 0.15419716378833948,
-     "y5": 0.06369998411429001,
-     "all": 0.06182814213019716,
+     "y1": 0.06982573053380126,
+     "y3": 0.12261836091309042,
+     "y5": 0.061338718064471776,
+     "all": 0.056870827799139434,
      "mdd": 0.20600917117240458
     },
     "ew": {
-     "y1": 0.05673744815682058,
-     "y3": 0.17412277971245205,
-     "y5": 0.04895587416152658,
-     "all": 0.04678725352999247,
+     "y1": 0.028808023770022784,
+     "y3": 0.14102916330441895,
+     "y5": 0.05201127235857794,
+     "all": 0.03992410888658471,
      "mdd": 0.3082407906799808
     },
-    "switchesPerYear": 2.8
+    "switchesPerYear": 3
    },
    "history": [
     {
@@ -3646,120 +3612,110 @@
       "BCT 美國股票基金",
       "BCT環球股票基金"
      ],
+     "ret": -0.0324,
+     "ew": -0.03079,
+     "months": 1
+    },
+    {
+     "ym": "2026-11",
+     "picks": [
+      "保守基金",
+      "保守基金"
+     ],
      "ret": null
     }
    ]
   },
   "bea": {
    "label": "東亞集成信託",
-   "asOfYm": "2026-10",
+   "asOfYm": "2026-11",
    "nEquity": 9,
-   "lastDaily": "2026-12-10",
-   "asOfDate": "2026-10-31",
-   "lag": 1,
+   "lastDaily": "2026-12-11",
+   "asOfDate": "2026-11-30",
+   "lag": 0,
    "ranking": [
     {
      "rank": 1,
-     "key": "bea_beanorthamericanequityfund",
-     "base": "bea_beanorthamericanequityfund",
-     "name": "BEA (MPF) North American Equity Fund",
-     "zh": "東亞 (強積金) 北美股票基金",
-     "mom": 0.01687
-    },
-    {
-     "rank": 2,
-     "key": "bea_beajapanequityfund",
-     "base": "bea_beajapanequityfund",
-     "name": "BEA (MPF) Japan Equity Fund",
-     "zh": "東亞 (強積金) 日本股票基金",
-     "mom": 0.01215
-    },
-    {
-     "rank": 3,
-     "key": "bea_beaglobalequityfund",
-     "base": "bea_beaglobalequityfund",
-     "name": "BEA (MPF) Global Equity Fund",
-     "zh": "東亞 (強積金) 環球股票基金",
-     "mom": 0.01123
-    },
-    {
-     "rank": 4,
      "key": "bea_beaeuropeanequityfund",
      "base": "bea_beaeuropeanequityfund",
      "name": "BEA (MPF) European Equity Fund",
      "zh": "東亞 (強積金) 歐洲股票基金",
-     "mom": 0.0051
+     "mom": -0.04605
     },
     {
-     "rank": 5,
-     "key": "bea_beagreaterchinaequityfund",
-     "base": "bea_beagreaterchinaequityfund",
-     "name": "BEA (MPF) Greater China Equity Fund",
-     "zh": "東亞 (強積金) 大中華股票基金",
-     "mom": -0.07092
+     "rank": 2,
+     "key": "bea_beanorthamericanequityfund",
+     "base": "bea_beanorthamericanequityfund",
+     "name": "BEA (MPF) North American Equity Fund",
+     "zh": "東亞 (強積金) 北美股票基金",
+     "mom": -0.06103
     },
     {
-     "rank": 6,
-     "key": "bea_beahongkongtrackerfund",
-     "base": "bea_beahongkongtrackerfund",
-     "name": "BEA Hong Kong Tracker Fund",
-     "zh": "東亞香港追蹤指數基金",
-     "mom": -0.07632
+     "rank": 3,
+     "key": "bea_beajapanequityfund",
+     "base": "bea_beajapanequityfund",
+     "name": "BEA (MPF) Japan Equity Fund",
+     "zh": "東亞 (強積金) 日本股票基金",
+     "mom": -0.06951
     },
     {
-     "rank": 7,
+     "rank": 4,
      "key": "bea_beachinatrackerfund",
      "base": "bea_beachinatrackerfund",
      "name": "BEA China Tracker Fund",
      "zh": "東亞中國追蹤指數基金",
-     "mom": -0.07858
+     "mom": -0.07272
     },
     {
-     "rank": 8,
-     "key": "bea_beaasianequityfund",
-     "base": "bea_beaasianequityfund",
-     "name": "BEA (MPF) Asian Equity Fund",
-     "zh": "東亞 (強積金) 亞洲股票基金",
-     "mom": -0.11434
+     "rank": 5,
+     "key": "bea_beahongkongtrackerfund",
+     "base": "bea_beahongkongtrackerfund",
+     "name": "BEA Hong Kong Tracker Fund",
+     "zh": "東亞香港追蹤指數基金",
+     "mom": -0.07431
     },
     {
-     "rank": 9,
+     "rank": 6,
+     "key": "bea_beaglobalequityfund",
+     "base": "bea_beaglobalequityfund",
+     "name": "BEA (MPF) Global Equity Fund",
+     "zh": "東亞 (強積金) 環球股票基金",
+     "mom": -0.07733
+    },
+    {
+     "rank": 7,
      "key": "bea_beahongkongequityfund",
      "base": "bea_beahongkongequityfund",
      "name": "BEA (MPF) Hong Kong Equity Fund",
      "zh": "東亞 (強積金) 香港股票基金",
-     "mom": -0.12386
+     "mom": -0.14956
+    },
+    {
+     "rank": 8,
+     "key": "bea_beagreaterchinaequityfund",
+     "base": "bea_beagreaterchinaequityfund",
+     "name": "BEA (MPF) Greater China Equity Fund",
+     "zh": "東亞 (強積金) 大中華股票基金",
+     "mom": -0.18398
+    },
+    {
+     "rank": 9,
+     "key": "bea_beaasianequityfund",
+     "base": "bea_beaasianequityfund",
+     "name": "BEA (MPF) Asian Equity Fund",
+     "zh": "東亞 (強積金) 亞洲股票基金",
+     "mom": -0.29275
     }
    ],
    "aliases": {},
    "ended": [],
    "picks": [
-    {
-     "key": "bea_beanorthamericanequityfund",
-     "base": "bea_beanorthamericanequityfund",
-     "name": "BEA (MPF) North American Equity Fund",
-     "zh": "東亞 (強積金) 北美股票基金"
-    },
-    {
-     "key": "bea_beajapanequityfund",
-     "base": "bea_beajapanequityfund",
-     "name": "BEA (MPF) Japan Equity Fund",
-     "zh": "東亞 (強積金) 日本股票基金"
-    }
+    null,
+    null
    ],
    "model": [
-    {
-     "key": "bea_beanorthamericanequityfund",
-     "base": "bea_beanorthamericanequityfund",
-     "name": "BEA (MPF) North American Equity Fund",
-     "zh": "東亞 (強積金) 北美股票基金"
-    },
-    {
-     "key": "bea_beajapanequityfund",
-     "base": "bea_beajapanequityfund",
-     "name": "BEA (MPF) Japan Equity Fund",
-     "zh": "東亞 (強積金) 日本股票基金"
-    }
+    null,
+    null
    ],
    "cash": {
     "key": "bea_beaconservativefund",
@@ -3782,9 +3738,9 @@
     "excluded": []
    },
    "perf": {
-    "months": 63,
+    "months": 64,
     "from": "2021-08",
-    "to": "2026-10",
+    "to": "2026-11",
     "gaps": [
      "2025-05",
      "2025-06",
@@ -3796,27 +3752,27 @@
      "2026-02"
     ],
     "rotation": {
-     "y1": 0.14601967857355103,
-     "y3": 0.29653963271006534,
-     "y5": 0.12253377440031366,
-     "all": 0.12299718872522036,
+     "y1": 0.09873026076291458,
+     "y3": 0.2531187170132121,
+     "y5": 0.1204092470808158,
+     "all": 0.11358008434348399,
      "mdd": 0.19258835643448502
     },
     "caf": {
-     "y1": 0.05862988536272229,
-     "y3": 0.13580218067963945,
-     "y5": 0.05213604966394847,
-     "all": 0.05246920542266187,
+     "y1": 0.03928732339287011,
+     "y3": 0.1040568517052709,
+     "y5": 0.049275007349568245,
+     "all": 0.04727176961784285,
      "mdd": 0.20084114267432696
     },
     "ew": {
-     "y1": 0.03542643048289795,
-     "y3": 0.1823705238356801,
-     "y5": 0.05177602277454829,
-     "all": 0.04984017826325826,
+     "y1": -0.0011659174295666208,
+     "y3": 0.15011736461676173,
+     "y5": 0.05200692323001044,
+     "all": 0.041306544703472614,
      "mdd": 0.31773364268070436
     },
-    "switchesPerYear": 2.9
+    "switchesPerYear": 3.1
    },
    "history": [
     {
@@ -4375,25 +4331,35 @@
       "東亞 (強積金) 北美股票基金",
       "東亞 (強積金) 日本股票基金"
      ],
+     "ret": -0.03463,
+     "ew": -0.03871,
+     "months": 1
+    },
+    {
+     "ym": "2026-11",
+     "picks": [
+      "保守基金",
+      "保守基金"
+     ],
      "ret": null
     }
    ]
   },
   "bocp": {
    "label": "中銀保誠簡易",
-   "asOfYm": "2026-10",
+   "asOfYm": "2026-11",
    "nEquity": 8,
-   "lastDaily": "2026-12-10",
-   "asOfDate": "2026-10-31",
-   "lag": 1,
+   "lastDaily": "2026-12-11",
+   "asOfDate": "2026-11-30",
+   "lag": 0,
    "ranking": [
     {
      "rank": 1,
-     "key": "bocp_bocprudentialjapanequityfund",
-     "base": "bocp_bocprudentialjapanequityfund",
-     "name": "BOC-Prudential Japan Equity Fund",
-     "zh": "中銀保誠日本股票基金",
-     "mom": 0.05347
+     "key": "bocp_bocprudentialeuropeanindextrackingfund",
+     "base": "bocp_bocprudentialeuropeanindextrackingfund",
+     "name": "BOC-Prudential European Index Tracking Fund",
+     "zh": "中銀保誠歐洲指數追蹤基金",
+     "mom": -0.01633
     },
     {
      "rank": 2,
@@ -4401,86 +4367,66 @@
      "base": "bocp_bocprudentialnorthamericaindextrackingfund",
      "name": "BOC-Prudential North America Index Tracking Fund",
      "zh": "中銀保誠北美指數追蹤基金",
-     "mom": 0.05081
+     "mom": -0.03327
     },
     {
      "rank": 3,
+     "key": "bocp_bocprudentialjapanequityfund",
+     "base": "bocp_bocprudentialjapanequityfund",
+     "name": "BOC-Prudential Japan Equity Fund",
+     "zh": "中銀保誠日本股票基金",
+     "mom": -0.03995
+    },
+    {
+     "rank": 4,
      "key": "bocp_bocprudentialglobalequityfund",
      "base": "bocp_bocprudentialglobalequityfund",
      "name": "BOC-Prudential Global Equity Fund",
      "zh": "中銀保誠環球股票基金",
-     "mom": 0.03265
-    },
-    {
-     "rank": 4,
-     "key": "bocp_bocprudentialeuropeanindextrackingfund",
-     "base": "bocp_bocprudentialeuropeanindextrackingfund",
-     "name": "BOC-Prudential European Index Tracking Fund",
-     "zh": "中銀保誠歐洲指數追蹤基金",
-     "mom": 0.03128
+     "mom": -0.04935
     },
     {
      "rank": 5,
-     "key": "bocp_bocprudentialasiaequityfund",
-     "base": "bocp_bocprudentialasiaequityfund",
-     "name": "BOC-Prudential Asia Equity Fund",
-     "zh": "中銀保誠亞洲股票基金",
-     "mom": -0.01845
-    },
-    {
-     "rank": 6,
      "key": "bocp_bocprudentialcsihk100trackerfund",
      "base": "bocp_bocprudentialcsihk100trackerfund",
      "name": "BOC-Prudential CSI HK 100 Tracker Fund",
      "zh": "中銀保誠中證香港100指數基金",
-     "mom": -0.0857
+     "mom": -0.0861
     },
     {
-     "rank": 7,
+     "rank": 6,
      "key": "bocp_bocprudentialhongkongequityfund",
      "base": "bocp_bocprudentialhongkongequityfund",
      "name": "BOC-Prudential Hong Kong Equity Fund",
      "zh": "中銀保誠香港股票基金",
-     "mom": -0.11611
+     "mom": -0.1158
     },
     {
-     "rank": 8,
+     "rank": 7,
      "key": "bocp_bocprudentialchinaequityfund",
      "base": "bocp_bocprudentialchinaequityfund",
      "name": "BOC-Prudential China Equity Fund",
      "zh": "中銀保誠中國股票基金",
-     "mom": -0.1421
+     "mom": -0.13093
+    },
+    {
+     "rank": 8,
+     "key": "bocp_bocprudentialasiaequityfund",
+     "base": "bocp_bocprudentialasiaequityfund",
+     "name": "BOC-Prudential Asia Equity Fund",
+     "zh": "中銀保誠亞洲股票基金",
+     "mom": -0.13964
     }
    ],
    "aliases": {},
    "ended": [],
    "picks": [
-    {
-     "key": "bocp_bocprudentialjapanequityfund",
-     "base": "bocp_bocprudentialjapanequityfund",
-     "name": "BOC-Prudential Japan Equity Fund",
-     "zh": "中銀保誠日本股票基金"
-    },
-    {
-     "key": "bocp_bocprudentialnorthamericaindextrackingfund",
-     "base": "bocp_bocprudentialnorthamericaindextrackingfund",
-     "name": "BOC-Prudential North America Index Tracking Fund",
-     "zh": "中銀保誠北美指數追蹤基金"
-    }
+    null,
+    null
    ],
    "model": [
-    {
-     "key": "bocp_bocprudentialnorthamericaindextrackingfund",
-     "base": "bocp_bocprudentialnorthamericaindextrackingfund",
-     "name": "BOC-Prudential North America Index Tracking Fund",
-     "zh": "中銀保誠北美指數追蹤基金"
-    },
-    {
-     "key": "bocp_bocprudentialjapanequityfund",
-     "base": "bocp_bocprudentialjapanequityfund",
-     "name": "BOC-Prudential Japan Equity Fund",
-     "zh": "中銀保誠日本股票基金"
-    }
+    null,
+    null
    ],
    "cash": {
     "key": "bocp_bocprudentialmpfconservativefund",
@@ -4503,9 +4449,9 @@
     "excluded": []
    },
    "perf": {
-    "months": 63,
+    "months": 64,
     "from": "2021-08",
-    "to": "2026-10",
+    "to": "2026-11",
     "gaps": [
      "2025-05",
      "2025-06",
@@ -4517,27 +4463,27 @@
      "2026-02"
     ],
     "rotation": {
-     "y1": 0.09815701549675082,
-     "y3": 0.28508846169891333,
-     "y5": 0.1199733450721161,
-     "all": 0.12042434222715048,
+     "y1": 0.06970221203956362,
+     "y3": 0.23834631223002534,
+     "y5": 0.11834360979433178,
+     "all": 0.11122167183365317,
      "mdd": 0.17979900026080964
     },
     "caf": {
-     "y1": 0.06856421605151053,
-     "y3": 0.13653214830712468,
-     "y5": 0.05215497616701548,
-     "all": 0.05192589247462864,
+     "y1": 0.050526867211109217,
+     "y3": 0.10598996735014743,
+     "y5": 0.050125597763585716,
+     "all": 0.04721868536339957,
      "mdd": 0.20138778220451548
     },
     "ew": {
-     "y1": 0.02451790074179927,
-     "y3": 0.17262140809102156,
-     "y5": 0.05350262021491137,
-     "all": 0.05307350908096553,
+     "y1": 0.0016832009184337693,
+     "y3": 0.14348760011271744,
+     "y5": 0.05695253959389168,
+     "all": 0.04679661951631209,
      "mdd": 0.3006581996680272
     },
-    "switchesPerYear": 2.7
+    "switchesPerYear": 2.9
    },
    "history": [
     {
@@ -5096,6 +5042,16 @@
       "中銀保誠北美指數追蹤基金",
       "中銀保誠日本股票基金"
      ],
+     "ret": -0.03392,
+     "ew": -0.0272,
+     "months": 1
+    },
+    {
+     "ym": "2026-11",
+     "picks": [
+      "保守基金",
+      "保守基金"
+     ],
      "ret": null
     }
    ]
@@ -5104,7 +5060,7 @@
    "label": "宏利環球精選",
    "asOfYm": "2026-11",
    "nEquity": 9,
-   "lastDaily": "2026-12-10",
+   "lastDaily": "2026-12-11",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [
@@ -5231,10 +5187,10 @@
    },
    "quality": {
     "daily": true,
-    "checked": 0,
+    "checked": 9,
     "total": 9,
     "maxDiff": 0,
-    "lastCmp": null,
+    "lastCmp": "2026-11-30",
     "excluded": []
    },
    "perf": {
@@ -5847,11 +5803,11 @@
   },
   "principal": {
    "label": "BCT 800系列（前信安800）",
-   "asOfYm": "2026-10",
+   "asOfYm": "2026-11",
    "nEquity": 6,
    "lastDaily": null,
-   "asOfDate": "2026-10-31",
-   "lag": 1,
+   "asOfDate": "2026-11-30",
+   "lag": 0,
    "ranking": [
     {
      "rank": 1,
@@ -5859,31 +5815,31 @@
      "base": "principal_principalusequityfund",
      "name": "Principal US Equity Fund - Class D",
      "zh": "信安美國股票基金 - D 類單位",
-     "mom": 0.02904
+     "mom": -0.0471
     },
     {
      "rank": 2,
-     "key": "principal_principalinternationalequityfundclassd",
-     "base": "principal_principalinternationalequityfund",
-     "name": "Principal International Equity Fund - Class D",
-     "zh": "信安國際股票基金 - D 類單位",
-     "mom": -0.01243
-    },
-    {
-     "rank": 3,
-     "key": "principal_principalasianequityfundclassd",
-     "base": "principal_principalasianequityfund",
-     "name": "Principal Asian Equity Fund - Class D",
-     "zh": "信安亞洲股票基金 - D 類單位",
-     "mom": -0.02646
-    },
-    {
-     "rank": 4,
      "key": "principal_principalhangsengindextrackingfundclassn",
      "base": "principal_principalhangsengindextrackingfund",
      "name": "Principal Hang Seng Index Tracking Fund - Class N",
      "zh": "信安恒指基金 - N 類單位",
-     "mom": -0.07769
+     "mom": -0.07563
+    },
+    {
+     "rank": 3,
+     "key": "principal_principalinternationalequityfundclassd",
+     "base": "principal_principalinternationalequityfund",
+     "name": "Principal International Equity Fund - Class D",
+     "zh": "信安國際股票基金 - D 類單位",
+     "mom": -0.07701
+    },
+    {
+     "rank": 4,
+     "key": "principal_principalchinaequityfundclassd",
+     "base": "principal_principalchinaequityfund",
+     "name": "Principal China Equity Fund - Class D",
+     "zh": "信安中國股票基金 - D 類單位",
+     "mom": -0.11078
     },
     {
      "rank": 5,
@@ -5891,35 +5847,25 @@
      "base": "principal_principalhongkongequityfund",
      "name": "Principal Hong Kong Equity Fund - Class D",
      "zh": "信安香港股票基金 - D 類單位",
-     "mom": -0.10325
+     "mom": -0.11204
     },
     {
      "rank": 6,
-     "key": "principal_principalchinaequityfundclassd",
-     "base": "principal_principalchinaequityfund",
-     "name": "Principal China Equity Fund - Class D",
-     "zh": "信安中國股票基金 - D 類單位",
-     "mom": -0.11834
+     "key": "principal_principalasianequityfundclassd",
+     "base": "principal_principalasianequityfund",
+     "name": "Principal Asian Equity Fund - Class D",
+     "zh": "信安亞洲股票基金 - D 類單位",
+     "mom": -0.12978
     }
    ],
    "aliases": {},
    "ended": [],
    "picks": [
-    {
-     "key": "principal_principalusequityfundclassd",
-     "base": "principal_principalusequityfund",
-     "name": "Principal US Equity Fund - Class D",
-     "zh": "信安美國股票基金 - D 類單位"
-    },
+    null,
     null
    ],
    "model": [
-    {
-     "key": "principal_principalusequityfundclassd",
-     "base": "principal_principalusequityfund",
-     "name": "Principal US Equity Fund - Class D",
-     "zh": "信安美國股票基金 - D 類單位"
-    },
+    null,
     null
    ],
    "cash": {
@@ -5943,9 +5889,9 @@
     "excluded": []
    },
    "perf": {
-    "months": 63,
+    "months": 64,
     "from": "2021-08",
-    "to": "2026-10",
+    "to": "2026-11",
     "gaps": [
      "2025-05",
      "2025-06",
@@ -5957,24 +5903,24 @@
      "2026-02"
     ],
     "rotation": {
-     "y1": 0.013193199237040654,
-     "y3": 0.20755692066820464,
-     "y5": 0.0815380062337141,
-     "all": 0.08643754888836974,
+     "y1": 0.009285562675656722,
+     "y3": 0.1844231425430718,
+     "y5": 0.08186225596445285,
+     "all": 0.08218066554666037,
      "mdd": 0.17826547980918206
     },
     "caf": {
-     "y1": 0.0756270527667604,
-     "y3": 0.14003876602097964,
-     "y5": 0.05290455081617629,
-     "all": 0.0527460497838006,
+     "y1": 0.053259005450425834,
+     "y3": 0.10761763139910419,
+     "y5": 0.050253773799601165,
+     "all": 0.047247957865769186,
      "mdd": 0.20615188569259557
     },
     "ew": {
-     "y1": -0.008803656500765866,
-     "y3": 0.15420175655654056,
-     "y5": 0.028249371629202935,
-     "all": 0.028260729654882244,
+     "y1": -0.02238520143189937,
+     "y3": 0.1312079147055476,
+     "y5": 0.032720867415102495,
+     "all": 0.023635716195445244,
      "mdd": 0.34907828034206756
     },
     "switchesPerYear": 2.6
@@ -6536,17 +6482,27 @@
       "信安美國股票基金 - D 類單位",
       "保守基金"
      ],
+     "ret": -0.01393,
+     "ew": -0.02149,
+     "months": 1
+    },
+    {
+     "ym": "2026-11",
+     "picks": [
+      "保守基金",
+      "保守基金"
+     ],
      "ret": null
     }
    ]
   },
   "sunlife": {
    "label": "永明彩虹",
-   "asOfYm": "2026-10",
+   "asOfYm": "2026-11",
    "nEquity": 9,
-   "lastDaily": "2026-12-10",
-   "asOfDate": "2026-10-31",
-   "lag": 1,
+   "lastDaily": "2026-12-11",
+   "asOfDate": "2026-11-30",
+   "lag": 0,
    "ranking": [
     {
      "rank": 1,
@@ -6554,7 +6510,7 @@
      "base": "sunlife_sunlifempfgloballowcarbonindexfund",
      "name": "Sun Life MPF Global Low Carbon Index Fund",
      "zh": "永明強積金環球低碳指數基金",
-     "mom": 0.09533
+     "mom": -0.00665
     },
     {
      "rank": 2,
@@ -6562,94 +6518,74 @@
      "base": "sunlife_sunlifempfusequityfund",
      "name": "Sun Life MPF US Equity Fund",
      "zh": "永明強積金美國股票基金",
-     "mom": 0.08684
+     "mom": -0.01863
     },
     {
      "rank": 3,
-     "key": "sunlife_sunlifempfmultisectorequityfundclassa",
-     "base": "sunlife_sunlifempfmultisectorequityfund",
-     "name": "Sun Life MPF Multi-Sector Equity Fund - Class A",
-     "zh": "永明強積金行業股票基金 - A 類",
-     "mom": 0.06928
-    },
-    {
-     "rank": 4,
      "key": "sunlife_sunlifempfeuropeanequityfund",
      "base": "sunlife_sunlifempfeuropeanequityfund",
      "name": "Sun Life MPF European Equity Fund",
      "zh": "永明強積金歐洲股票基金",
-     "mom": 0.01416
+     "mom": -0.03268
+    },
+    {
+     "rank": 4,
+     "key": "sunlife_sunlifempfmultisectorequityfundclassa",
+     "base": "sunlife_sunlifempfmultisectorequityfund",
+     "name": "Sun Life MPF Multi-Sector Equity Fund - Class A",
+     "zh": "永明強積金行業股票基金 - A 類",
+     "mom": -0.04173
     },
     {
      "rank": 5,
-     "key": "sunlife_sunlifempfasianequityfundclassa",
-     "base": "sunlife_sunlifempfasianequityfund",
-     "name": "Sun Life MPF Asian Equity Fund - Class A",
-     "zh": "永明強積金亞洲股票基金 - A 類",
-     "mom": -0.01467
-    },
-    {
-     "rank": 6,
      "key": "sunlife_sunlifempfushongkongequityfund",
      "base": "sunlife_sunlifempfushongkongequityfund",
      "name": "Sun Life MPF US & Hong Kong Equity Fund",
      "zh": "永明強積金美國及香港股票基金",
-     "mom": -0.01577
+     "mom": -0.08269
     },
     {
-     "rank": 7,
-     "key": "sunlife_sunlifempfgreaterchinaequityfundclassa",
-     "base": "sunlife_sunlifempfgreaterchinaequityfund",
-     "name": "Sun Life MPF Greater China Equity Fund - Class A",
-     "zh": "永明強積金大中華股票基金 - A 類",
-     "mom": -0.04644
-    },
-    {
-     "rank": 8,
+     "rank": 6,
      "key": "sunlife_sunlifeftsempfhongkongindexfundclassa",
      "base": "sunlife_sunlifeftsempfhongkongindexfund",
      "name": "Sun Life FTSE MPF Hong Kong Index Fund - Class A",
      "zh": "永明富時強積金香港指數基金 - A 類",
-     "mom": -0.10376
+     "mom": -0.10248
     },
     {
-     "rank": 9,
+     "rank": 7,
      "key": "sunlife_sunlifempfhongkongequityfundclassa",
      "base": "sunlife_sunlifempfhongkongequityfund",
      "name": "Sun Life MPF Hong Kong Equity Fund - Class A",
      "zh": "永明強積金香港股票基金 - A 類",
-     "mom": -0.10866
+     "mom": -0.11819
+    },
+    {
+     "rank": 8,
+     "key": "sunlife_sunlifempfgreaterchinaequityfundclassa",
+     "base": "sunlife_sunlifempfgreaterchinaequityfund",
+     "name": "Sun Life MPF Greater China Equity Fund - Class A",
+     "zh": "永明強積金大中華股票基金 - A 類",
+     "mom": -0.17171
+    },
+    {
+     "rank": 9,
+     "key": "sunlife_sunlifempfasianequityfundclassa",
+     "base": "sunlife_sunlifempfasianequityfund",
+     "name": "Sun Life MPF Asian Equity Fund - Class A",
+     "zh": "永明強積金亞洲股票基金 - A 類",
+     "mom": -0.17405
     }
    ],
    "aliases": {},
    "ended": [],
    "picks": [
-    {
-     "key": "sunlife_sunlifempfgloballowcarbonindexfund",
-     "base": "sunlife_sunlifempfgloballowcarbonindexfund",
-     "name": "Sun Life MPF Global Low Carbon Index Fund",
-     "zh": "永明強積金環球低碳指數基金"
-    },
-    {
-     "key": "sunlife_sunlifempfusequityfund",
-     "base": "sunlife_sunlifempfusequityfund",
-     "name": "Sun Life MPF US Equity Fund",
-     "zh": "永明強積金美國股票基金"
-    }
+    null,
+    null
    ],
    "model": [
-    {
-     "key": "sunlife_sunlifempfgloballowcarbonindexfund",
-     "base": "sunlife_sunlifempfgloballowcarbonindexfund",
-     "name": "Sun Life MPF Global Low Carbon Index Fund",
-     "zh": "永明強積金環球低碳指數基金"
-    },
-    {
-     "key": "sunlife_sunlifempfusequityfund",
-     "base": "sunlife_sunlifempfusequityfund",
-     "name": "Sun Life MPF US Equity Fund",
-     "zh": "永明強積金美國股票基金"
-    }
+    null,
+    null
    ],
    "cash": {
     "key": "sunlife_sunlifempfconservativefundclassa",
@@ -6672,9 +6608,9 @@
     "excluded": []
    },
    "perf": {
-    "months": 63,
+    "months": 64,
     "from": "2021-08",
-    "to": "2026-10",
+    "to": "2026-11",
     "gaps": [
      "2025-05",
      "2025-06",
@@ -6686,27 +6622,27 @@
      "2026-02"
     ],
     "rotation": {
-     "y1": 0.01407217183768772,
-     "y3": 0.1598475595767428,
-     "y5": 0.05098841481436445,
-     "all": 0.05164115972459715,
+     "y1": -0.017942830853234892,
+     "y3": 0.14288271732429036,
+     "y5": 0.04420929698311582,
+     "all": 0.04279351488086425,
      "mdd": 0.2007113317872088
     },
     "caf": {
-     "y1": 0.05207794447318537,
-     "y3": 0.1307402665437627,
-     "y5": 0.049720232515799934,
-     "all": 0.05026870389695204,
+     "y1": 0.026858295361715134,
+     "y3": 0.0972908781286268,
+     "y5": 0.04647243709644955,
+     "all": 0.044071990840422126,
      "mdd": 0.19786648313833433
     },
     "ew": {
-     "y1": 0.06893615763739036,
-     "y3": 0.16183853580665164,
-     "y5": 0.01906486077656644,
-     "all": 0.016160558062450203,
+     "y1": 0.03406090899390457,
+     "y3": 0.13250113692820653,
+     "y5": 0.02041978925752197,
+     "all": 0.008488035341610578,
      "mdd": 0.39403128246611985
     },
-    "switchesPerYear": 2.8
+    "switchesPerYear": 3
    },
    "history": [
     {
@@ -7265,25 +7201,35 @@
       "永明強積金環球低碳指數基金",
       "永明強積金美國股票基金"
      ],
+     "ret": -0.04004,
+     "ew": -0.03833,
+     "months": 1
+    },
+    {
+     "ym": "2026-11",
+     "picks": [
+      "保守基金",
+      "保守基金"
+     ],
      "ret": null
     }
    ]
   },
   "haitong": {
    "label": "海通退休金",
-   "asOfYm": "2026-10",
+   "asOfYm": "2026-11",
    "nEquity": 3,
    "lastDaily": null,
-   "asOfDate": "2026-10-31",
-   "lag": 1,
+   "asOfDate": "2026-11-30",
+   "lag": 0,
    "ranking": [
     {
      "rank": 1,
-     "key": "haitong_haitongkoreafundclassa",
-     "base": "haitong_haitongkoreafund",
-     "name": "Haitong Korea Fund - Class A",
-     "zh": "海通韓國基金 - A 類別",
-     "mom": -0.10675
+     "key": "haitong_haitonghongkongsarfundclassa",
+     "base": "haitong_haitonghongkongsarfund",
+     "name": "Haitong Hong Kong SAR Fund - Class A",
+     "zh": "海通香港特區基金 - A 類別",
+     "mom": -0.2114
     },
     {
      "rank": 2,
@@ -7291,15 +7237,15 @@
      "base": "haitong_haitongasiapacificfund",
      "name": "Haitong Asia Pacific Fund – Class A",
      "zh": "海通亞太基金 - A 類別",
-     "mom": -0.11106
+     "mom": -0.32849
     },
     {
      "rank": 3,
-     "key": "haitong_haitonghongkongsarfundclassa",
-     "base": "haitong_haitonghongkongsarfund",
-     "name": "Haitong Hong Kong SAR Fund - Class A",
-     "zh": "海通香港特區基金 - A 類別",
-     "mom": -0.16619
+     "key": "haitong_haitongkoreafundclassa",
+     "base": "haitong_haitongkoreafund",
+     "name": "Haitong Korea Fund - Class A",
+     "zh": "海通韓國基金 - A 類別",
+     "mom": -0.38527
     }
    ],
    "aliases": {},
@@ -7362,7 +7308,7 @@
    },
    "history": [
     {
-     "ym": "2026-10",
+     "ym": "2026-11",
      "picks": [
       "保守基金",
       "保守基金"

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:49:17.736Z",
+ "updated": "2026-12-16T01:42:52.926Z",
  "rule": {
   "look": 6,
   "top": 2,
@@ -11,7 +11,7 @@
    "label": "友邦精選",
    "asOfYm": "2026-11",
    "nEquity": 9,
-   "lastDaily": "2026-12-11",
+   "lastDaily": "2026-12-14",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [
@@ -730,7 +730,7 @@
    "label": "富達退休集成",
    "asOfYm": "2026-11",
    "nEquity": 6,
-   "lastDaily": "2026-12-10",
+   "lastDaily": "2026-12-11",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [
@@ -2171,7 +2171,7 @@
    "label": "滙豐智選",
    "asOfYm": "2026-11",
    "nEquity": 11,
-   "lastDaily": "2026-12-11",
+   "lastDaily": "2026-12-14",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [
@@ -3630,7 +3630,7 @@
    "label": "東亞集成信託",
    "asOfYm": "2026-11",
    "nEquity": 9,
-   "lastDaily": "2026-12-11",
+   "lastDaily": "2026-12-14",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [
@@ -4349,7 +4349,7 @@
    "label": "中銀保誠簡易",
    "asOfYm": "2026-11",
    "nEquity": 8,
-   "lastDaily": "2026-12-11",
+   "lastDaily": "2026-12-14",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [
@@ -5060,7 +5060,7 @@
    "label": "宏利環球精選",
    "asOfYm": "2026-11",
    "nEquity": 9,
-   "lastDaily": "2026-12-11",
+   "lastDaily": "2026-12-14",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [
@@ -6500,7 +6500,7 @@
    "label": "永明彩虹",
    "asOfYm": "2026-11",
    "nEquity": 9,
-   "lastDaily": "2026-12-11",
+   "lastDaily": "2026-12-14",
    "asOfDate": "2026-11-30",
    "lag": 0,
    "ranking": [

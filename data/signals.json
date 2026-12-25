@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T19:59:42.435Z",
+  "updated": "2026-12-25T06:48:46.764Z",
   "funds": [
     {
       "key": "aia_age65plusfund",
@@ -2706,7 +2706,7 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9947,
+        "corr": 0.9954,
         "months": 32,
         "matched": true,
         "etfVolRatio": null
@@ -5408,7 +5408,7 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9978,
+        "corr": 0.9976,
         "months": 32,
         "matched": true,
         "etfVolRatio": null
@@ -5457,7 +5457,7 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9974,
+        "corr": 0.9981,
         "months": 32,
         "matched": true,
         "etfVolRatio": null
@@ -5633,7 +5633,7 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9977,
+        "corr": 0.9984,
         "months": 32,
         "matched": true,
         "etfVolRatio": null
@@ -7404,7 +7404,7 @@
         "corr": 0.9923,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.96
+        "etfVolRatio": 0.97
       }
     },
     {
@@ -7453,7 +7453,7 @@
         "corr": 0.9932,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.96
+        "etfVolRatio": 0.97
       }
     },
     {
@@ -9081,7 +9081,7 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9889,
+        "corr": 0.9897,
         "months": 32,
         "matched": true,
         "etfVolRatio": null
@@ -9130,7 +9130,7 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9889,
+        "corr": 0.9897,
         "months": 32,
         "matched": true,
         "etfVolRatio": null
@@ -12479,7 +12479,7 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9822,
+        "corr": 0.984,
         "months": 32,
         "matched": true,
         "etfVolRatio": null

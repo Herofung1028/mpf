@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T06:48:46.764Z",
+  "updated": "2026-12-25T19:49:49.484Z",
   "funds": [
     {
       "key": "aia_age65plusfund",
@@ -2128,7 +2128,7 @@
         "corr": 0.9814,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -2415,7 +2415,7 @@
         "corr": 0.9941,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 1.01
+        "etfVolRatio": 0.84
       }
     },
     {
@@ -2758,7 +2758,7 @@
         "corr": 0.9913,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -3003,7 +3003,7 @@
         "corr": 0.9901,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.41
       }
     },
     {
@@ -3584,7 +3584,7 @@
         "corr": 0.9694,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.41
       }
     },
     {
@@ -3630,10 +3630,10 @@
       "etf": {
         "symbol": "2801.HK",
         "name": "iShares核心MSCI中國",
-        "corr": 0.9339,
+        "corr": 0.9337,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -3682,7 +3682,7 @@
         "corr": 0.922,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -5310,10 +5310,10 @@
       "etf": {
         "symbol": "2828.HK",
         "name": "恒生中國企業ETF",
-        "corr": 0.9965,
+        "corr": 0.9959,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 1.01
+        "etfVolRatio": 0.84
       }
     },
     {
@@ -5362,7 +5362,7 @@
         "corr": 0.9972,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 1.01
+        "etfVolRatio": 0.84
       }
     },
     {
@@ -5682,10 +5682,10 @@
       "etf": {
         "symbol": "2800.HK",
         "name": "盈富基金",
-        "corr": 0.9757,
+        "corr": 0.9755,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.41
       }
     },
     {
@@ -5734,7 +5734,7 @@
         "corr": 0.9744,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.41
       }
     },
     {
@@ -6872,7 +6872,7 @@
         "corr": 0.9722,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -7733,7 +7733,7 @@
         "corr": 0.9811,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -7782,7 +7782,7 @@
         "corr": 0.981,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -8174,7 +8174,7 @@
         "corr": 0.9756,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.41
       }
     },
     {
@@ -8223,7 +8223,7 @@
         "corr": 0.9756,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.6
+        "etfVolRatio": 0.41
       }
     },
     {
@@ -9952,7 +9952,7 @@
         "corr": 0.982,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -10001,7 +10001,7 @@
         "corr": 0.9821,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -11320,7 +11320,7 @@
         "corr": 0.8834,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -11369,7 +11369,7 @@
         "corr": 0.8834,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {
@@ -12188,7 +12188,7 @@
         "corr": 0.982,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 1.03
+        "etfVolRatio": 0.59
       }
     },
     {

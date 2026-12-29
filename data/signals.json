@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T23:49:28.017Z",
+  "updated": "2026-12-29T07:35:59.753Z",
   "funds": [
     {
       "key": "aia_age65plusfund",
@@ -104,13 +104,13 @@
       "provider": "hangseng",
       "name": "Age 65 Plus Fund",
       "date": "2026-12-29",
-      "price": 14.1352,
-      "sma10m": 14.2757,
-      "dev": -0.98,
-      "mom3": -1.66,
-      "mom6": -2.3,
-      "dd": -2.3,
-      "score": -1.85,
+      "price": 14.1297,
+      "sma10m": 14.2752,
+      "dev": -1.02,
+      "mom3": -1.7,
+      "mom6": -2.34,
+      "dd": -2.34,
+      "score": -1.88,
       "state": "WARN",
       "isEquity": false,
       "tech": {
@@ -119,22 +119,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.005107058559064903,
+          "gap": -0.005197411480670988,
           "recent": true
         },
         "rsi": {
-          "value": 56.93872146654086,
+          "value": 56.83471335800767,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.0446493882695555,
+          "hist": -0.04500038542055396,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5787382192726923,
-          "width": 0.10314632174487501,
+          "pctB": 0.5751430123971168,
+          "width": 0.10312419969288678,
           "squeeze": true,
           "state": "MID"
         }
@@ -142,7 +142,7 @@
       "etf": {
         "symbol": "AOK",
         "name": "保守配置 30/70 ETF",
-        "corr": 0.96,
+        "corr": 0.9603,
         "months": 26,
         "matched": true,
         "etfVolRatio": 1.15
@@ -300,13 +300,13 @@
       "provider": "hangseng",
       "name": "Asia Pacific Equity Fund",
       "date": "2026-12-29",
-      "price": 37.8581,
-      "sma10m": 42.3436,
-      "dev": -10.59,
-      "mom3": -14.24,
-      "mom6": -16.25,
-      "dd": -17.91,
-      "score": -14.51,
+      "price": 37.5365,
+      "sma10m": 42.3114,
+      "dev": -11.29,
+      "mom3": -14.97,
+      "mom6": -16.96,
+      "dd": -18.6,
+      "score": -15.23,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -315,22 +315,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.07336383663785795,
+          "gap": -0.07521697765287194,
           "recent": true
         },
         "rsi": {
-          "value": 50.14576787943209,
+          "value": 49.52709842109317,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.5258012231932163,
+          "hist": -0.5463249838769775,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.4525545430121487,
-          "width": 0.49763021896048837,
+          "pctB": 0.4367669630503089,
+          "width": 0.4982040521229642,
           "squeeze": false,
           "state": "MID"
         }
@@ -338,7 +338,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.969,
+        "corr": 0.9713,
         "months": 26,
         "matched": true,
         "etfVolRatio": 0.73
@@ -2128,7 +2128,7 @@
         "corr": 0.9814,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -2415,7 +2415,7 @@
         "corr": 0.994,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 0.87
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -2758,7 +2758,7 @@
         "corr": 0.9913,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -3003,7 +3003,7 @@
         "corr": 0.9901,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.61
+        "etfVolRatio": 0.62
       }
     },
     {
@@ -3298,13 +3298,13 @@
       "provider": "hangseng",
       "name": "Balanced Fund",
       "date": "2026-12-29",
-      "price": 27.4766,
-      "sma10m": 28.8572,
-      "dev": -4.78,
-      "mom3": -8.01,
-      "mom6": -6.37,
-      "dd": -8.01,
-      "score": -6.55,
+      "price": 27.3361,
+      "sma10m": 28.8432,
+      "dev": -5.23,
+      "mom3": -8.48,
+      "mom6": -6.85,
+      "dd": -8.48,
+      "score": -7.01,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -3313,22 +3313,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.032051103335796194,
+          "gap": -0.033209847487716826,
           "recent": true
         },
         "rsi": {
-          "value": 55.12250288204898,
+          "value": 54.335537649166625,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.25950853510866567,
+          "hist": -0.26847491687504776,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.509304446390868,
-          "width": 0.31285242224224563,
+          "pctB": 0.4937317700975163,
+          "width": 0.3129264330907071,
           "squeeze": false,
           "state": "MID"
         }
@@ -3336,7 +3336,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9481,
+        "corr": 0.9514,
         "months": 26,
         "matched": true,
         "etfVolRatio": 1.18
@@ -3584,7 +3584,7 @@
         "corr": 0.9694,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.61
+        "etfVolRatio": 0.62
       }
     },
     {
@@ -3592,13 +3592,13 @@
       "provider": "hangseng",
       "name": "Chinese Equity Fund",
       "date": "2026-12-29",
-      "price": 13.4766,
-      "sma10m": 15.5567,
-      "dev": -13.37,
-      "mom3": -15.85,
-      "mom6": -16.93,
-      "dd": -21.85,
-      "score": -15.89,
+      "price": 13.3147,
+      "sma10m": 15.5405,
+      "dev": -14.32,
+      "mom3": -16.87,
+      "mom6": -17.92,
+      "dd": -22.79,
+      "score": -16.89,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -3607,22 +3607,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.11492656441170146,
+          "gap": -0.11753103974239099,
           "recent": false
         },
         "rsi": {
-          "value": 44.25891812545105,
+          "value": 43.40712971482568,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.3952984545427043,
+          "hist": -0.40563053431478413,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.18726795851821362,
-          "width": 0.3885862816846892,
+          "pctB": 0.16383717716942986,
+          "width": 0.39153247718524786,
           "squeeze": false,
           "state": "MID"
         }
@@ -3630,10 +3630,10 @@
       "etf": {
         "symbol": "2801.HK",
         "name": "iShares核心MSCI中國",
-        "corr": 0.9159,
+        "corr": 0.9177,
         "months": 26,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -3682,7 +3682,7 @@
         "corr": 0.9212,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -3788,13 +3788,13 @@
       "provider": "hangseng",
       "name": "Core Accumulation Fund",
       "date": "2026-12-29",
-      "price": 30.824,
-      "sma10m": 31.2553,
-      "dev": -1.38,
-      "mom3": -4.22,
-      "mom6": -3.41,
-      "dd": -4.22,
-      "score": -3.25,
+      "price": 30.7856,
+      "sma10m": 31.2514,
+      "dev": -1.49,
+      "mom3": -4.33,
+      "mom6": -3.53,
+      "dd": -4.33,
+      "score": -3.36,
       "state": "WARN",
       "isEquity": false,
       "tech": {
@@ -3803,22 +3803,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.008234368509869139,
+          "gap": -0.00852228940945099,
           "recent": true
         },
         "rsi": {
-          "value": 61.474482633174595,
+          "value": 61.30168776547109,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.14315852954736252,
+          "hist": -0.14560912783796187,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6308719378383099,
-          "width": 0.27353673658857014,
+          "pctB": 0.6264518176509343,
+          "width": 0.2734215588042487,
           "squeeze": false,
           "state": "MID"
         }
@@ -3826,7 +3826,7 @@
       "etf": {
         "symbol": "VT",
         "name": "全世界股票 ETF",
-        "corr": 0.9878,
+        "corr": 0.9882,
         "months": 26,
         "matched": true,
         "etfVolRatio": 0.85
@@ -3984,13 +3984,13 @@
       "provider": "hangseng",
       "name": "European Equity Fund",
       "date": "2026-12-29",
-      "price": 22.6665,
-      "sma10m": 22.6772,
-      "dev": -0.05,
-      "mom3": -4.48,
-      "mom6": -1.7,
-      "dd": -4.48,
-      "score": -2.21,
+      "price": 22.729,
+      "sma10m": 22.6835,
+      "dev": 0.2,
+      "mom3": -4.22,
+      "mom6": -1.43,
+      "dd": -4.22,
+      "score": -1.94,
       "state": "WARN",
       "isEquity": true,
       "tech": {
@@ -3999,22 +3999,22 @@
         "cross": {
           "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": 0.0035268483558286157,
+          "gap": 0.004169927412701835,
           "recent": false
         },
         "rsi": {
-          "value": 63.282631095950194,
+          "value": 63.55713738541086,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.053948786912381586,
+          "hist": -0.04996018292377591,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6776874655860203,
-          "width": 0.37933170412513423,
+          "pctB": 0.6848505058673251,
+          "width": 0.3797026439358577,
           "squeeze": false,
           "state": "MID"
         }
@@ -4022,7 +4022,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9581,
+        "corr": 0.9569,
         "months": 26,
         "matched": true,
         "etfVolRatio": 0.85
@@ -4649,13 +4649,13 @@
       "provider": "hangseng",
       "name": "Global Bond Fund",
       "date": "2026-12-29",
-      "price": 11.4766,
-      "sma10m": 11.6739,
-      "dev": -1.69,
-      "mom3": -1.59,
-      "mom6": -2.36,
-      "dd": -4.24,
-      "score": -1.99,
+      "price": 11.472,
+      "sma10m": 11.6735,
+      "dev": -1.73,
+      "mom3": -1.63,
+      "mom6": -2.39,
+      "dd": -4.27,
+      "score": -2.03,
       "state": "WARN",
       "isEquity": false,
       "tech": {
@@ -4664,22 +4664,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.00816294932778261,
+          "gap": -0.008255600171122035,
           "recent": false
         },
         "rsi": {
-          "value": 47.565663956028814,
+          "value": 47.43962296936235,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.030331989974636805,
+          "hist": -0.030625551228197684,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.33131369363817204,
-          "width": 0.06831452608226356,
+          "pctB": 0.3259424728016082,
+          "width": 0.06837019841097457,
           "squeeze": true,
           "state": "MID"
         }
@@ -4796,13 +4796,13 @@
       "provider": "hangseng",
       "name": "Global Equity Fund",
       "date": "2026-12-29",
-      "price": 32.6958,
-      "sma10m": 33.2499,
-      "dev": -1.67,
-      "mom3": -5.47,
-      "mom6": -4.34,
-      "dd": -5.47,
-      "score": -4.15,
+      "price": 32.7136,
+      "sma10m": 33.2517,
+      "dev": -1.62,
+      "mom3": -5.42,
+      "mom6": -4.29,
+      "dd": -5.42,
+      "score": -4.1,
       "state": "WARN",
       "isEquity": true,
       "tech": {
@@ -4811,22 +4811,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.011251349560195911,
+          "gap": -0.011125998906493018,
           "recent": true
         },
         "rsi": {
-          "value": 63.44259960732303,
+          "value": 63.49736001477108,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.17526862957371447,
+          "hist": -0.1741326751577601,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6437738233803195,
-          "width": 0.4252026258396309,
+          "pctB": 0.6450417585965021,
+          "width": 0.42525708125105893,
           "squeeze": false,
           "state": "MID"
         }
@@ -4834,7 +4834,7 @@
       "etf": {
         "symbol": "ACWI",
         "name": "MSCI全球 ETF",
-        "corr": 0.9848,
+        "corr": 0.9847,
         "months": 26,
         "matched": true,
         "etfVolRatio": 0.9
@@ -5041,13 +5041,13 @@
       "provider": "hangseng",
       "name": "Growth Fund",
       "date": "2026-12-29",
-      "price": 30.6023,
-      "sma10m": 32.4349,
-      "dev": -5.65,
-      "mom3": -9.76,
-      "mom6": -7.55,
-      "dd": -9.76,
-      "score": -7.83,
+      "price": 30.4069,
+      "sma10m": 32.4154,
+      "dev": -6.2,
+      "mom3": -10.33,
+      "mom6": -8.15,
+      "dd": -10.33,
+      "score": -8.41,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -5056,22 +5056,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.03884775766404713,
+          "gap": -0.0402865570483939,
           "recent": true
         },
         "rsi": {
-          "value": 55.400000462944654,
+          "value": 54.61106253457517,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.3298689186767745,
+          "hist": -0.3423388901867468,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5186643039434269,
-          "width": 0.3878385975240534,
+          "pctB": 0.5029112775021825,
+          "width": 0.38790782925059836,
           "squeeze": false,
           "state": "MID"
         }
@@ -5079,7 +5079,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9486,
+        "corr": 0.9522,
         "months": 26,
         "matched": true,
         "etfVolRatio": 1.18
@@ -5188,13 +5188,13 @@
       "provider": "hangseng",
       "name": "Guaranteed Fund",
       "date": "2026-12-29",
-      "price": 10.4654,
-      "sma10m": 10.5955,
-      "dev": -1.23,
-      "mom3": -1.32,
-      "mom6": -1.46,
-      "dd": -2.79,
-      "score": -1.37,
+      "price": 10.4451,
+      "sma10m": 10.5935,
+      "dev": -1.4,
+      "mom3": -1.51,
+      "mom6": -1.65,
+      "dd": -2.98,
+      "score": -1.56,
       "state": "WARN",
       "isEquity": false,
       "tech": {
@@ -5203,23 +5203,23 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.007901371908727528,
+          "gap": -0.008351050023353901,
           "recent": false
         },
         "rsi": {
-          "value": 50.79538823775574,
+          "value": 49.413413111017206,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.038794552437116325,
+          "hist": -0.04009005101261509,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.31577552815277155,
-          "width": 0.048950736824979045,
-          "squeeze": true,
+          "pctB": 0.27986877921230985,
+          "width": 0.049266465654943775,
+          "squeeze": false,
           "state": "MID"
         }
       },
@@ -5272,13 +5272,13 @@
       "provider": "hangseng",
       "name": "Hang Seng China Enterprises Index Tracking Fund",
       "date": "2026-12-29",
-      "price": 8.2547,
-      "sma10m": 8.6566,
-      "dev": -4.64,
-      "mom3": -8.3,
-      "mom6": 3.65,
-      "dd": -15.09,
-      "score": -1.6,
+      "price": 8.1059,
+      "sma10m": 8.6417,
+      "dev": -6.2,
+      "mom3": -9.95,
+      "mom6": 1.78,
+      "dd": -16.62,
+      "score": -3.34,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -5287,33 +5287,33 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.04263595158851419,
+          "gap": -0.04675015060235144,
           "recent": false
         },
         "rsi": {
-          "value": 49.70946623180647,
+          "value": 48.37421399706384,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.1690752022348913,
+          "hist": -0.17857127061096023,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.26262599081277627,
-          "width": 0.2733738267694835,
+          "pctB": 0.20786636999646813,
+          "width": 0.2771800618440385,
           "squeeze": true,
           "state": "MID"
         }
       },
       "etf": {
-        "symbol": "2833.HK",
-        "name": "恒生指數ETF",
-        "corr": 0.9714,
+        "symbol": "2800.HK",
+        "name": "盈富基金",
+        "corr": 0.9749,
         "months": 26,
         "matched": true,
-        "etfVolRatio": null
+        "etfVolRatio": 0.62
       }
     },
     {
@@ -5362,7 +5362,7 @@
         "corr": 0.9972,
         "months": 27,
         "matched": true,
-        "etfVolRatio": 0.87
+        "etfVolRatio": 0.83
       }
     },
     {
@@ -5370,13 +5370,13 @@
       "provider": "hangseng",
       "name": "Hang Seng Index Tracking Fund",
       "date": "2026-12-29",
-      "price": 27.0993,
-      "sma10m": 28.9902,
-      "dev": -6.52,
-      "mom3": -10.56,
-      "mom6": 0.29,
-      "dd": -15.15,
-      "score": -4.33,
+      "price": 26.7219,
+      "sma10m": 28.9524,
+      "dev": -7.7,
+      "mom3": -11.81,
+      "mom6": -1.11,
+      "dd": -16.33,
+      "score": -5.64,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -5385,22 +5385,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.05141645837844666,
+          "gap": -0.054548816804019906,
           "recent": true
         },
         "rsi": {
-          "value": 50.3244749805542,
+          "value": 49.26868702007901,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.5405341507424031,
+          "hist": -0.5646189370671868,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.3278545056259199,
-          "width": 0.31455135892137537,
+          "pctB": 0.28942182517398246,
+          "width": 0.3167772070183219,
           "squeeze": true,
           "state": "MID"
         }
@@ -5408,7 +5408,7 @@
       "etf": {
         "symbol": "2833.HK",
         "name": "恒生指數ETF",
-        "corr": 0.9955,
+        "corr": 0.9967,
         "months": 26,
         "matched": true,
         "etfVolRatio": null
@@ -5644,13 +5644,13 @@
       "provider": "hangseng",
       "name": "Hong Kong and Chinese Equity Fund",
       "date": "2026-12-29",
-      "price": 23.3908,
-      "sma10m": 26.1822,
-      "dev": -10.66,
-      "mom3": -14.07,
-      "mom6": -7.85,
-      "dd": -20.25,
-      "score": -10.28,
+      "price": 23.0954,
+      "sma10m": 26.1526,
+      "dev": -11.69,
+      "mom3": -15.16,
+      "mom6": -9.01,
+      "dd": -21.26,
+      "score": -11.39,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -5659,22 +5659,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.08353578577074439,
+          "gap": -0.08630747524141935,
           "recent": false
         },
         "rsi": {
-          "value": 46.49218064914355,
+          "value": 45.663635181976545,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.5911226794543687,
+          "hist": -0.6099744173461055,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.24231059348804188,
-          "width": 0.3650620911260566,
+          "pctB": 0.21448264625837596,
+          "width": 0.36775879893739594,
           "squeeze": false,
           "state": "MID"
         }
@@ -5682,10 +5682,10 @@
       "etf": {
         "symbol": "2800.HK",
         "name": "盈富基金",
-        "corr": 0.9673,
+        "corr": 0.9701,
         "months": 26,
         "matched": true,
-        "etfVolRatio": 0.61
+        "etfVolRatio": 0.62
       }
     },
     {
@@ -5734,7 +5734,7 @@
         "corr": 0.9744,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.61
+        "etfVolRatio": 0.62
       }
     },
     {
@@ -5855,13 +5855,13 @@
       "provider": "hangseng",
       "name": "MPF Conservative Fund",
       "date": "2026-12-29",
-      "price": 14.5075,
-      "sma10m": 14.3781,
-      "dev": 0.9,
-      "mom3": 0.72,
-      "mom6": 1.07,
+      "price": 14.5105,
+      "sma10m": 14.3785,
+      "dev": 0.92,
+      "mom3": 0.74,
+      "mom6": 1.09,
       "dd": 0,
-      "score": 0.93,
+      "score": 0.95,
       "state": "RISING",
       "isEquity": false,
       "tech": {
@@ -5870,7 +5870,7 @@
         "cross": {
           "state": "GOLDEN_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": 0.006040969667330032,
+          "gap": 0.0060894706203535875,
           "recent": false
         },
         "rsi": {
@@ -5878,14 +5878,14 @@
           "state": "OVERBOUGHT"
         },
         "macd": {
-          "hist": -0.010144803698067306,
+          "hist": -0.009953350706612962,
           "dir": "DOWN",
           "above": false,
           "div": "BEAR_DIV"
         },
         "boll": {
-          "pctB": 0.8682176721467514,
-          "width": 0.04822998814636207,
+          "pctB": 0.871882789928894,
+          "width": 0.04829178537434589,
           "squeeze": true,
           "state": "MID"
         }
@@ -6872,7 +6872,7 @@
         "corr": 0.9721,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -7363,13 +7363,13 @@
       "provider": "hangseng",
       "name": "North American Equity Fund",
       "date": "2026-12-29",
-      "price": 41.6674,
-      "sma10m": 41.5797,
-      "dev": 0.21,
-      "mom3": -4.03,
-      "mom6": -1.9,
-      "dd": -4.03,
-      "score": -2.12,
+      "price": 41.5909,
+      "sma10m": 41.5721,
+      "dev": 0.05,
+      "mom3": -4.21,
+      "mom6": -2.08,
+      "dd": -4.21,
+      "score": -2.29,
       "state": "WARN",
       "isEquity": true,
       "tech": {
@@ -7378,22 +7378,22 @@
         "cross": {
           "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": 0.0034860912463514637,
+          "gap": 0.0030605078284438036,
           "recent": false
         },
         "rsi": {
-          "value": 65.62983137071281,
+          "value": 65.44378055088359,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.13943719138696142,
+          "hist": -0.14431924266901097,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6805047379165737,
-          "width": 0.39434521032369196,
+          "pctB": 0.6758920094465013,
+          "width": 0.3941035986648963,
           "squeeze": false,
           "state": "MID"
         }
@@ -7401,7 +7401,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9926,
+        "corr": 0.9928,
         "months": 26,
         "matched": true,
         "etfVolRatio": 0.74
@@ -7733,7 +7733,7 @@
         "corr": 0.9811,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -7782,7 +7782,7 @@
         "corr": 0.981,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -8174,7 +8174,7 @@
         "corr": 0.9756,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.61
+        "etfVolRatio": 0.62
       }
     },
     {
@@ -8223,7 +8223,7 @@
         "corr": 0.9756,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.61
+        "etfVolRatio": 0.62
       }
     },
     {
@@ -8896,13 +8896,13 @@
       "provider": "hangseng",
       "name": "Stable Fund",
       "date": "2026-12-29",
-      "price": 13.5065,
-      "sma10m": 13.931,
-      "dev": -3.05,
-      "mom3": -4.53,
-      "mom6": -4.13,
-      "dd": -4.93,
-      "score": -4.03,
+      "price": 13.4715,
+      "sma10m": 13.9275,
+      "dev": -3.27,
+      "mom3": -4.78,
+      "mom6": -4.38,
+      "dd": -5.18,
+      "score": -4.28,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -8911,22 +8911,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.01855465698187897,
+          "gap": -0.019148442992770076,
           "recent": true
         },
         "rsi": {
-          "value": 52.86752444277078,
+          "value": 52.23529333823539,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.0747940350666782,
+          "hist": -0.07702765330029715,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.4706452767603018,
-          "width": 0.16348242718574452,
+          "pctB": 0.4556797837294478,
+          "width": 0.16357952399811443,
           "squeeze": false,
           "state": "MID"
         }
@@ -8934,7 +8934,7 @@
       "etf": {
         "symbol": "EFA",
         "name": "MSCI歐澳遠東 ETF",
-        "corr": 0.9268,
+        "corr": 0.9272,
         "months": 26,
         "matched": true,
         "etfVolRatio": 0.71
@@ -9952,7 +9952,7 @@
         "corr": 0.9818,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -10001,7 +10001,7 @@
         "corr": 0.9819,
         "months": 32,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -10367,13 +10367,13 @@
       "provider": "hangseng",
       "name": "ValueChoice Balanced Fund",
       "date": "2026-12-29",
-      "price": 19.7761,
-      "sma10m": 20.4888,
-      "dev": -3.48,
-      "mom3": -6.77,
-      "mom6": -4.29,
-      "dd": -6.77,
-      "score": -4.87,
+      "price": 19.6802,
+      "sma10m": 20.4792,
+      "dev": -3.9,
+      "mom3": -7.22,
+      "mom6": -4.75,
+      "dd": -7.22,
+      "score": -5.32,
       "state": "BEAR",
       "isEquity": false,
       "tech": {
@@ -10382,22 +10382,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.02408995377444456,
+          "gap": -0.02519838302816979,
           "recent": true
         },
         "rsi": {
-          "value": 57.57632947467534,
+          "value": 56.88512176882711,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.16512449130412965,
+          "hist": -0.17124460526424357,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5488970759980378,
-          "width": 0.30918804598501587,
+          "pctB": 0.5337898637944003,
+          "width": 0.30910130334107494,
           "squeeze": false,
           "state": "MID"
         }
@@ -10405,7 +10405,7 @@
       "etf": {
         "symbol": "VWO",
         "name": "新興市場 ETF",
-        "corr": 0.9435,
+        "corr": 0.9472,
         "months": 26,
         "matched": true,
         "etfVolRatio": 1.18
@@ -11320,7 +11320,7 @@
         "corr": 0.8834,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -11369,7 +11369,7 @@
         "corr": 0.8834,
         "months": 24,
         "matched": false,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {
@@ -11755,13 +11755,13 @@
       "provider": "hangseng",
       "name": "ValueChoice Asia Pacific Equity Tracker Fund",
       "date": "2026-12-29",
-      "price": 19.2098,
-      "sma10m": 21.037,
-      "dev": -8.69,
-      "mom3": -13.92,
-      "mom6": -13.71,
-      "dd": -14.93,
-      "score": -12.77,
+      "price": 19.0345,
+      "sma10m": 21.0195,
+      "dev": -9.44,
+      "mom3": -14.7,
+      "mom6": -14.49,
+      "dd": -15.7,
+      "score": -13.55,
       "state": "BEAR",
       "isEquity": true,
       "tech": {
@@ -11770,22 +11770,22 @@
         "cross": {
           "state": "DEATH_CROSS",
           "label": "3個月 / 10個月線",
-          "gap": -0.05711440169752946,
+          "gap": -0.05912674668431339,
           "recent": true
         },
         "rsi": {
-          "value": 54.08556800846072,
+          "value": 53.31425987211151,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.20766131472469596,
+          "hist": -0.21884855119193536,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.5314988717971137,
-          "width": 0.5913241700162092,
+          "pctB": 0.5165700290735704,
+          "width": 0.5914203094549213,
           "squeeze": false,
           "state": "MID"
         }
@@ -11793,7 +11793,7 @@
       "etf": {
         "symbol": "AAXJ",
         "name": "MSCI亞洲(日本除外) ETF",
-        "corr": 0.9749,
+        "corr": 0.9769,
         "months": 26,
         "matched": true,
         "etfVolRatio": 0.73
@@ -11853,13 +11853,13 @@
       "provider": "hangseng",
       "name": "ValueChoice Europe Equity Tracker Fund",
       "date": "2026-12-29",
-      "price": 26.2061,
-      "sma10m": 26.2124,
-      "dev": -0.02,
-      "mom3": -4.11,
-      "mom6": -1.52,
-      "dd": -4.11,
-      "score": -2,
+      "price": 26.2666,
+      "sma10m": 26.2185,
+      "dev": 0.18,
+      "mom3": -3.89,
+      "mom6": -1.29,
+      "dd": -3.89,
+      "score": -1.78,
       "state": "WARN",
       "isEquity": true,
       "tech": {
@@ -11868,22 +11868,22 @@
         "cross": {
           "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": 0.001347124319511117,
+          "gap": 0.0018861748857279537,
           "recent": false
         },
         "rsi": {
-          "value": 64.10633051125133,
+          "value": 64.33812478246134,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.08577730392517058,
+          "hist": -0.08191633526420028,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.683502334881955,
-          "width": 0.3735058321684309,
+          "pctB": 0.6895898276024343,
+          "width": 0.3738278717382566,
           "squeeze": false,
           "state": "MID"
         }
@@ -11891,7 +11891,7 @@
       "etf": {
         "symbol": "VGK",
         "name": "富時歐洲 ETF",
-        "corr": 0.9681,
+        "corr": 0.9669,
         "months": 26,
         "matched": true,
         "etfVolRatio": 0.85
@@ -11951,13 +11951,13 @@
       "provider": "hangseng",
       "name": "ValueChoice North America Equity Tracker Fund",
       "date": "2026-12-29",
-      "price": 56.9675,
-      "sma10m": 56.4037,
-      "dev": 1,
-      "mom3": -3.56,
-      "mom6": -1,
-      "dd": -3.56,
-      "score": -1.37,
+      "price": 56.8717,
+      "sma10m": 56.3942,
+      "dev": 0.85,
+      "mom3": -3.72,
+      "mom6": -1.16,
+      "dd": -3.72,
+      "score": -1.53,
       "state": "WARN",
       "isEquity": true,
       "tech": {
@@ -11966,22 +11966,22 @@
         "cross": {
           "state": "NEUTRAL",
           "label": "3個月 / 10個月線",
-          "gap": 0.004626076218490205,
+          "gap": 0.004232829787642611,
           "recent": false
         },
         "rsi": {
-          "value": 64.96415939946118,
+          "value": 64.80222108625782,
           "state": "NORMAL"
         },
         "macd": {
-          "hist": -0.19203701920781935,
+          "hist": -0.19815075140155258,
           "dir": "DOWN",
           "above": false,
           "div": "NONE"
         },
         "boll": {
-          "pctB": 0.6975609026584473,
-          "width": 0.37777119192128256,
+          "pctB": 0.6931607450953329,
+          "width": 0.37752286327628626,
           "squeeze": true,
           "state": "MID"
         }
@@ -11989,7 +11989,7 @@
       "etf": {
         "symbol": "SPY",
         "name": "標普500 ETF",
-        "corr": 0.9944,
+        "corr": 0.9948,
         "months": 26,
         "matched": true,
         "etfVolRatio": 0.74
@@ -12188,7 +12188,7 @@
         "corr": 0.982,
         "months": 24,
         "matched": true,
-        "etfVolRatio": 0.94
+        "etfVolRatio": 0.72
       }
     },
     {

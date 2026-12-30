@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-29T21:13:21.591Z",
+ "updated": "2026-12-30T07:08:58.882Z",
  "states": {
   "2800.HK": {
    "name": "盈富基金",
-   "date": "2026-12-28",
-   "close": 22.54,
-   "sma200": 24.959,
+   "date": "2026-12-30",
+   "close": 22.88,
+   "sma200": 24.9425,
    "below200": true,
-   "streak": 77,
-   "dd": -0.2001,
+   "streak": 78,
+   "dd": -0.1881,
    "ddLevel": 20
   },
   "2801.HK": {
    "name": "iShares核心MSCI中國",
-   "date": "2026-12-28",
-   "close": 20.6,
-   "sma200": 23.7038,
+   "date": "2026-12-30",
+   "close": 20.86,
+   "sma200": 23.682,
    "below200": true,
-   "streak": 207,
-   "dd": -0.2797,
+   "streak": 208,
+   "dd": -0.2706,
    "ddLevel": 20
   },
   "2819.HK": {
@@ -33,62 +33,62 @@
   },
   "2823.HK": {
    "name": "iShares富時A50",
-   "date": "2026-12-28",
-   "close": 14.06,
-   "sma200": 16.2739,
+   "date": "2026-12-30",
+   "close": 14.54,
+   "sma200": 16.2675,
    "below200": true,
-   "streak": 74,
-   "dd": -0.2171,
+   "streak": 75,
+   "dd": -0.1904,
    "ddLevel": 20
   },
   "2828.HK": {
    "name": "恒生中國企業ETF",
-   "date": "2026-12-28",
-   "close": 78.4,
-   "sma200": 84.7497,
+   "date": "2026-12-30",
+   "close": 79.54,
+   "sma200": 84.7088,
    "below200": true,
-   "streak": 207,
-   "dd": -0.1949,
+   "streak": 208,
+   "dd": -0.1832,
    "ddLevel": 20
   },
   "2833.HK": {
    "name": "恒生指數ETF",
-   "date": "2026-12-24",
-   "close": 24.4843,
-   "sma200": 26.2304,
+   "date": "2026-12-28",
+   "close": 24.1449,
+   "sma200": 26.2162,
    "below200": true,
-   "streak": 73,
-   "dd": -0.1635,
+   "streak": 74,
+   "dd": -0.1751,
    "ddLevel": 0
   },
   "3033.HK": {
    "name": "南方東英恒生科技",
-   "date": "2026-12-28",
-   "close": 3.424,
-   "sma200": 4.3656,
+   "date": "2026-12-30",
+   "close": 3.456,
+   "sma200": 4.3581,
    "below200": true,
-   "streak": 223,
-   "dd": -0.4066,
+   "streak": 224,
+   "dd": -0.401,
    "ddLevel": 30
   },
   "3067.HK": {
    "name": "iShares恒生科技",
-   "date": "2026-12-28",
-   "close": 7.325,
-   "sma200": 9.3962,
+   "date": "2026-12-30",
+   "close": 7.395,
+   "sma200": 9.3816,
    "below200": true,
-   "streak": 222,
-   "dd": -0.4074,
+   "streak": 223,
+   "dd": -0.4017,
    "ddLevel": 30
   },
   "3188.HK": {
    "name": "華夏滬深300",
-   "date": "2026-12-28",
-   "close": 47.48,
-   "sma200": 54.248,
+   "date": "2026-12-30",
+   "close": 48.38,
+   "sma200": 54.2163,
    "below200": true,
-   "streak": 81,
-   "dd": -0.2204,
+   "streak": 82,
+   "dd": -0.2056,
    "ddLevel": 30
   },
   "AAXJ": {
@@ -114,8 +114,8 @@
   "AGG": {
    "name": "美國綜合債券 ETF",
    "date": "2026-12-29",
-   "close": 95.25,
-   "sma200": 97.3387,
+   "close": 95.24,
+   "sma200": 97.3386,
    "below200": true,
    "streak": 176,
    "dd": -0.0607,
@@ -134,21 +134,21 @@
   "AOA": {
    "name": "進取配置 80/20 ETF",
    "date": "2026-12-29",
-   "close": 93.4771,
-   "sma200": 95.6729,
+   "close": 93.44,
+   "sma200": 95.6727,
    "below200": true,
    "streak": 30,
-   "dd": -0.0642,
+   "dd": -0.0646,
    "ddLevel": 0
   },
   "AOK": {
    "name": "保守配置 30/70 ETF",
    "date": "2026-12-29",
-   "close": 39.875,
+   "close": 39.88,
    "sma200": 40.725,
    "below200": true,
    "streak": 68,
-   "dd": -0.0405,
+   "dd": -0.0404,
    "ddLevel": 0
   },
   "AOM": {
@@ -184,31 +184,31 @@
   "BNDX": {
    "name": "國際債券(對沖) ETF",
    "date": "2026-12-29",
-   "close": 46.885,
-   "sma200": 47.6923,
+   "close": 46.89,
+   "sma200": 47.6924,
    "below200": true,
    "streak": 8,
-   "dd": -0.0471,
+   "dd": -0.047,
    "ddLevel": 0
   },
   "BWX": {
    "name": "國際國債 ETF",
    "date": "2026-12-29",
-   "close": 20.64,
-   "sma200": 21.631,
+   "close": 20.63,
+   "sma200": 21.6309,
    "below200": true,
    "streak": 210,
-   "dd": -0.1057,
+   "dd": -0.1062,
    "ddLevel": 0
   },
   "DXJ": {
    "name": "日本(對沖匯率) ETF",
    "date": "2026-12-29",
-   "close": 58.73,
-   "sma200": 57.5871,
+   "close": 58.69,
+   "sma200": 57.5869,
    "below200": false,
    "streak": 0,
-   "dd": -0.0418,
+   "dd": -0.0425,
    "ddLevel": 0
   },
   "EEM": {
@@ -244,31 +244,31 @@
   "EPP": {
    "name": "MSCI太平洋(日本除外) ETF",
    "date": "2026-12-29",
-   "close": 51.625,
+   "close": 51.62,
    "sma200": 54.8847,
    "below200": true,
    "streak": 30,
-   "dd": -0.1183,
+   "dd": -0.1184,
    "ddLevel": 0
   },
   "EWH": {
    "name": "iShares MSCI香港",
    "date": "2026-12-29",
-   "close": 22.075,
-   "sma200": 22.5702,
+   "close": 22.1,
+   "sma200": 22.5703,
    "below200": true,
    "streak": 13,
-   "dd": -0.1008,
+   "dd": -0.0998,
    "ddLevel": 0
   },
   "EWJ": {
    "name": "MSCI日本 ETF",
    "date": "2026-12-29",
-   "close": 89.67,
+   "close": 89.66,
    "sma200": 92.0125,
    "below200": true,
    "streak": 32,
-   "dd": -0.0972,
+   "dd": -0.0973,
    "ddLevel": 0
   },
   "EWT": {
@@ -284,31 +284,31 @@
   "EWY": {
    "name": "MSCI韓國 ETF",
    "date": "2026-12-29",
-   "close": 124.88,
-   "sma200": 164.5057,
+   "close": 124.86,
+   "sma200": 164.5056,
    "below200": true,
    "streak": 42,
-   "dd": -0.4303,
+   "dd": -0.4304,
    "ddLevel": 30
   },
   "EZU": {
    "name": "MSCI歐元區 ETF",
    "date": "2026-12-29",
-   "close": 64.125,
+   "close": 64.14,
    "sma200": 67.0039,
    "below200": true,
    "streak": 32,
-   "dd": -0.1093,
+   "dd": -0.109,
    "ddLevel": 0
   },
   "FXI": {
    "name": "iShares中國大型股",
    "date": "2026-12-29",
-   "close": 31.215,
+   "close": 31.21,
    "sma200": 34.4184,
    "below200": true,
    "streak": 214,
-   "dd": -0.2346,
+   "dd": -0.2347,
    "ddLevel": 20
   },
   "IGOV": {
@@ -324,21 +324,21 @@
   "IXJ": {
    "name": "環球醫療保健 ETF",
    "date": "2026-12-29",
-   "close": 110.71,
-   "sma200": 101.4308,
+   "close": 110.68,
+   "sma200": 101.4306,
    "below200": false,
    "streak": 0,
-   "dd": -0.0417,
+   "dd": -0.042,
    "ddLevel": 0
   },
   "LQD": {
    "name": "投資級公司債 ETF",
    "date": "2026-12-29",
-   "close": 102.79,
+   "close": 102.78,
    "sma200": 106.2433,
    "below200": true,
    "streak": 204,
-   "dd": -0.0799,
+   "dd": -0.08,
    "ddLevel": 0
   },
   "MCHI": {
@@ -364,8 +364,8 @@
   "SPY": {
    "name": "標普500 ETF",
    "date": "2026-12-29",
-   "close": 736.23,
-   "sma200": 737.7703,
+   "close": 736.27,
+   "sma200": 737.7705,
    "below200": false,
    "streak": 1,
    "dd": -0.055,
@@ -384,7 +384,7 @@
   "URTH": {
    "name": "MSCI世界(已發展) ETF",
    "date": "2026-12-29",
-   "close": 198.655,
+   "close": 198.66,
    "sma200": 200.6178,
    "below200": true,
    "streak": 17,
@@ -394,31 +394,31 @@
   "VGK": {
    "name": "富時歐洲 ETF",
    "date": "2026-12-29",
-   "close": 84.735,
-   "sma200": 87.5629,
+   "close": 84.73,
+   "sma200": 87.5628,
    "below200": true,
    "streak": 29,
-   "dd": -0.0907,
+   "dd": -0.0908,
    "ddLevel": 0
   },
   "VPL": {
    "name": "太平洋 ETF",
    "date": "2026-12-29",
-   "close": 100.715,
-   "sma200": 109.5244,
+   "close": 100.68,
+   "sma200": 109.5242,
    "below200": true,
    "streak": 41,
-   "dd": -0.1658,
+   "dd": -0.1661,
    "ddLevel": 0
   },
   "VT": {
    "name": "全世界股票 ETF",
    "date": "2026-12-29",
-   "close": 150.04,
-   "sma200": 153.8123,
+   "close": 150.06,
+   "sma200": 153.8124,
    "below200": true,
    "streak": 30,
-   "dd": -0.0761,
+   "dd": -0.0759,
    "ddLevel": 0
   },
   "VTI": {
@@ -434,11 +434,11 @@
   "VWO": {
    "name": "新興市場 ETF",
    "date": "2026-12-29",
-   "close": 52.2345,
+   "close": 52.23,
    "sma200": 57.7675,
    "below200": true,
    "streak": 51,
-   "dd": -0.1498,
+   "dd": -0.1499,
    "ddLevel": 0
   },
   "XLK": {
@@ -454,11 +454,11 @@
   "XLV": {
    "name": "醫療保健 ETF",
    "date": "2026-12-29",
-   "close": 181.73,
-   "sma200": 164.0186,
+   "close": 181.71,
+   "sma200": 164.0185,
    "below200": false,
    "streak": 0,
-   "dd": -0.0418,
+   "dd": -0.0419,
    "ddLevel": 0
   }
  },

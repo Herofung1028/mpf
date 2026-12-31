@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:07:18.840Z",
+ "updated": "2026-12-31T20:56:36.334Z",
  "rule": {
   "look": 6,
   "top": 2,
@@ -13,7 +13,7 @@
    "nEquity": 9,
    "lastDaily": "2026-12-29",
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -732,7 +732,7 @@
    "nEquity": 6,
    "lastDaily": "2026-12-28",
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -1435,7 +1435,7 @@
    "nEquity": 11,
    "lastDaily": "2026-12-31",
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -2173,7 +2173,7 @@
    "nEquity": 11,
    "lastDaily": "2026-12-29",
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -2913,7 +2913,7 @@
    "nEquity": 8,
    "lastDaily": null,
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -3632,7 +3632,7 @@
    "nEquity": 9,
    "lastDaily": "2026-12-29",
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -4351,7 +4351,7 @@
    "nEquity": 8,
    "lastDaily": "2026-12-29",
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -5062,7 +5062,7 @@
    "nEquity": 9,
    "lastDaily": "2026-12-29",
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -5807,7 +5807,7 @@
    "nEquity": 6,
    "lastDaily": null,
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -6502,7 +6502,7 @@
    "nEquity": 9,
    "lastDaily": "2026-12-29",
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
@@ -7221,7 +7221,7 @@
    "nEquity": 3,
    "lastDaily": null,
    "asOfDate": "2026-11-30",
-   "lag": 0,
+   "lag": 1,
    "ranking": [
     {
      "rank": 1,
